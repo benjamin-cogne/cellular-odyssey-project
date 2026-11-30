@@ -79,14 +79,13 @@ tcol=(ci,xi,B)=>hs(ci/23,xi?.3:.62,cl((B?.36:.52)+NPS.lt,.1,.85)),      // coule
 cat=(a,b,c,d,t)=>a.map((_,i)=>.5*(2*b[i]+(c[i]-a[i])*t+(2*a[i]-5*b[i]+4*c[i]-d[i])*t*t+(3*b[i]-a[i]-3*c[i]+d[i])*t*t*t));
 // De loin (Lkf), chaque chromosome est un nuage de la couleur de son territoire, comme dans une peinture chromosomique. De près (Lk, Lkj), le nuage laisse place à la fibre :
 // fine et claire là où la chromatine est ouverte (A), épaisse, sombre et grumeleuse là où elle est compacte (B), rouge et étranglée au centromère.
-function drawChr(re){re&&[Lk,Lkj,Lkf,Lkt].forEach(clr);let L=lcg(31);
+function drawChr(re){re&&[Lk,Lkj,Lkf,Lkt].forEach(clr);let L=lcg(31),CS=NCH>46?3:2;
   CN.forEach(({ci,p,xi,B},cn)=>{let n=p.length,i,k,a,b,c,r,cen,hb,cl_;
-    for(i=0;i<n-1;i++){hb=B[i];cl_=tcol(ci,xi,hb);S(Lkf,ad(p[i],ml(L.rd(),.03)),(xi?.11:.14)*(hb?1.08:.92),cl_);      // une sphère par mégabase : le nuage reste visible du cytoplasme, à travers l'enveloppe, sans alourdir le rendu
-      
+    for(i=0;i<n-1;i++){hb=B[i];if(i%CS==0){cl_=tcol(ci,xi,B[min(n-1,i+(CS>>1))]);S(Lkf,ad(lp(p[i],p[min(n-1,i+CS)],.5),ml(L.rd(),.03)),(xi?.14:CS>2?.25:.19)*(hb?1.05:.95),cl_)}      // nuage : une sphère pour deux mégabases (trois dans le noyau tétraploïde), pour que le survol du noyau reste fluide
       if(CHS&&CHS[0]==cn&&i>=CHS[1]&&i<CHS[1]+CHS[2])continue;c=bcol(ci,i+.5,xi);      // ces mégabases sont dessinées en chaîne de nucléosomes (chrfibre.js)
       cen=c[0]>.9&&c[1]<.3;r=cen?.026:hb?NPS.rB:NPS.rA;Cy(Lkt,p[i],p[i+1],r,c);
       a=p[i];for(k=1;k<4;k++)b=k<3?cat(p[max(0,i-1)],p[i],p[i+1],p[min(n-1,i+2)],k/3):p[i+1],Cy(Lk,a,b,r,c),S(Lkj,b,r,c),a=b;
-      if(hb&&!cen)for(k=0;k<2;k++)S(Lkj,ad(lp(p[i],p[i+1],L.R()),ml(L.rd(),r*.75)),r*(.85+.4*L.R()),[c[0]*.82,c[1]*.82,c[2]*.82,1])}});
+      if(hb&&!cen)for(k=0;k<1;k++)S(Lkj,ad(lp(p[i],p[i+1],L.R()),ml(L.rd(),r*.75)),r*(.85+.4*L.R()),[c[0]*.82,c[1]*.82,c[2]*.82,1])}});
   re&&fin()}
 drawChr();
 

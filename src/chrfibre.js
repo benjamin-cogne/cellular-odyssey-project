@@ -1,12 +1,13 @@
 // ================= la fibre de chromatine le long des chromosomes =================
-// De loin, un chromosome est un tube (nucleus.js : un nœud par mégabase). Quand le vaisseau passe sous 300 nm près d'un tube, les deux mégabases voisines sont
+// De loin, un chromosome est un tube (nucleus.js : un nœud par mégabase). Quand un vaisseau de 100 nm ou moins vient tout contre un tube, les deux mégabases voisines sont
 // remplacées par leur chaîne de nucléosomes (chrOn → chrFib), que tout le reste sait déjà détailler : nucléosome et histones (nucleosome.js), ADN, atomes (nucleotides.js).
 // La chaîne de chaque mégabase est tirée au hasard, mais toujours de la même façon (graine = chromosome et mégabase) :
 //  - elle est découpée en domaines en boucle de 120 à 380 kb ; chaque boucle part d'un pied posé sur l'axe du tube et y revient (anneau de cohésine, deux CTCF) ;
 //  - dans une boucle, la chaîne suit une courbe qui remplit un globule dont le rayon suit la taille du domaine (plus petit sur le X inactif) ;
 //  - chaque unité (nucléosome et son ADN de liaison, 197 pb) est choisie parmi sept orientations, pour suivre la courbe sans traverser les nucléosomes déjà posés.
 // Ce qui est réaliste : les tailles (nucléosome, pas de 197 pb, taille des domaines) et l'absence de fibre régulière de 30 nm. Le tracé lui-même et la position des boucles sont inventés.
-// Les gènes, éléments régulateurs et îlots CpG de la fenêtre sont demandés à l'API UCSC (chrAn) : s'ils arrivent, la chaîne est recalculée avec ses couleurs et ses régions sans nucléosome.
+// En vol libre, la fenêtre n'est pas annotée (chrAn, qui demandait gènes, éléments régulateurs et îlots CpG à l'API UCSC, n'est plus appelé : deux reconstructions par fenêtre saccadaient le vol) ;
+// la chaîne est teintée d'après la bande et le compartiment de sa mégabase, nuancée d'un domaine à l'autre.
 const CHW=2;let chHi=0;
 function chrMb(c,m,U,AN){let N=CN[c],P=N.p,n=P.length,g=wyG(c*131+m*7+3),X=t=>cat(P[max(0,m-1)],P[m],P[min(n-1,m+1)],P[min(n-1,m+2)],t),a=m*1e6,b=a+1e6,cc=TG.cc,ci=0,D=[],x=a,G=new Map,
    key=q=>floor(q[0]/.012)+'_'+floor(q[1]/.012)+'_'+floor(q[2]/.012),near=q=>{let s=0,i,j,k,l;for(i=-1;i<2;i++)for(j=-1;j<2;j++)for(k=-1;k<2;k++)if(l=G.get((floor(q[0]/.012)+i)+'_'+(floor(q[1]/.012)+j)+'_'+(floor(q[2]/.012)+k)))for(let o of l)ds(o,q)<.0108&&s++;return s};
@@ -28,14 +29,14 @@ async function chrAn(T){await new Promise(r=>setTimeout(r,800));if(TG!==T)return
     say('Annotations de cette région chargées : '+T.G.length+' gènes, '+T.cc.length+' éléments régulateurs. La chaîne est recolorée.',6)}catch(e){}}
 function chrOn(c,i){let N=CN[c],n=N.p.length,ai=cl(i-1,0,max(0,n-1-CHW)),aw=min(CHW,n-1-ai),ci=N.ci,C=N.p[min(n-1,ai+1)],lab='chr'+cnm(ci)+' · '+ai+'–'+(ai+aw)+' Mb';if(aw<1)return;
   clr(Lkh);clr(Lkn);TG={lab,sub:'',c:'chr'+cnm(ci),s:ai*1e6,e:(ai+aw)*1e6,ci,a:ai*1e6,b:(ai+aw)*1e6,G:[],cc:[],cp:[],on:0,N:C,M:C,C,Rl:.14,auto:1,ac:c,ai,aw,ri:-1,xi:-1};SQC={};
-  CHS=[c,ai,aw];drawChr(1);chrFib();POI[NP]=[lab,()=>TG.M];chrAn(TG);
+  CHS=[c,ai,aw];drawChr(1);chrFib();POI[NP]=[lab,()=>TG.M];      // pas d'annotation demandée en vol : la chaîne est teintée au hasard, chromatine ouverte ou compacte selon la mégabase (les locus choisis par « Naviguer vers un gène » gardent leurs annotations)
   chHi||(chHi=1,say('Le chromosome se résout en sa chaîne de nucléosomes : un point par nucléosome, repliée en domaines en boucle. Rétrécissez encore : le nucléosome et ses histones, l\'ADN, puis les atomes.',11))}
 function chrOff(){[Lq0,Lq0c,Lq1,Lq1h,Lq1c,Lqm].forEach(clr);TG=0;CHS=0;drawChr(1);AT=0;dQ.n=0;$('lb').style.display='none'}
 // appelé par nvT : faut-il poser, déplacer ou retirer la fenêtre de chaîne ?
 function chrT(){if(PM||AP||RX||NX||SX||reg<2||ORG||ct>=0)return;let au=TG&&TG.auto,b=0,i,j,k,l;
-  if(au&&(z>.45||ds(p,TG.C)>1.2))return chrOff();if(TG.U&&!au&&ds(p,TG.C)<TG.Rl+.6||ln(p)<GR+.35)return;      // un locus choisi par le joueur, ou le locus détaillé du gène de la cellule : on n'y touche pas
+  if(au&&(z>.16||ds(p,TG.C)>1))return chrOff();if(TG.U&&!au&&ds(p,TG.C)<TG.Rl+.6||ln(p)<GR+.35)return;      // un locus choisi par le joueur, ou le locus détaillé du gène de la cellule : on n'y touche pas
   for(i=-1;i<2;i++)for(j=-1;j<2;j++)for(k=-1;k<2;k++)if(l=NH.get((floor(p[0]/.4)+i)+'_'+(floor(p[1]/.4)+j)+'_'+(floor(p[2]/.4)+k)))for(let o of l){let e=ds(o[2],p);if(!b||e<b[0])b=[e,o]}
-  if(!b||z>.3||b[0]>.4)return;
+  if(!b||z>.1||b[0]>.16+2.2*z)return;      // la chaîne n'est construite (une demi-seconde de calcul) que pour un petit vaisseau, tout près d'une fibre : le survol du noyau reste fluide
   let[c,m]=b[1];if(au&&TG.ac==c&&m>=TG.ai&&m<=TG.ai+TG.aw)return;chrOn(c,m)}
 // fiches propres à la chaîne : pied de boucle, domaine tant que le vaisseau est plus gros qu'un nucléosome, puis nucléosome (aussi dans un locus choisi par le joueur)
 {const n0=nuI,cd=()=>{let T=TG,ci=T.ci;return['Chromosome '+cnm(ci)+' · '+T.ai+'–'+(T.ai+T.aw)+' Mb : la chaîne de nucléosomes',

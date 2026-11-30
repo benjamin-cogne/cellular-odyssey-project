@@ -72,7 +72,7 @@ function mkFib(){let{a,b,cc,C,Rl}=TG,N=(b-a)/197,rh=.7*Rl,tu=N*.005*min(1,(1500/
   TG.U=U;fibGeo()}
 // géométrie fixe de la fibre (TG.U) : de loin un point par nucléosome, de près le disque d'histones et l'ADN enroulé ; H1 sur la plupart des nucléosomes ; grille TG.H pour retrouver les unités voisines
 function fibGeo(){let U=TG.U,cc=TG.cc,H=TG.H=new Map,xi=TG.auto&&CN[TG.ac].xi,au=TG.auto;[Lq0,Lq0c,Lq1,Lq1h,Lq1c,Lqm].forEach(clr);
-  U.forEach((W,i)=>{let c=W.f.f||!au?FQ[W.f.f]:kd(lp(FQ[0],bcol(TG.ci,W.g/1e6,xi),.6),[1.15,.78,.95][W.dm%3]),      // sans annotation : teinte de la bande du chromosome, nuancée d'un domaine à l'autre
+  U.forEach((W,i)=>{let c=W.f.f||!au?FQ[W.f.f]:kd(lp(FQ[0],bcol(TG.ci,W.g/1e6,xi),.6),[1.15,.78,.95][W.dm%3]*(CN[TG.ac].B[W.mb]?.72:1.08)),      // sans annotation : teinte de la bande du chromosome, nuancée d'un domaine à l'autre
       k,a,b,hk=floor(W.c[0]/.03)+'_'+floor(W.c[1]/.03)+'_'+floor(W.c[2]/.03),l=H.get(hk);l||H.set(hk,l=[]);l.push(i);
     i&&ds(U[i-1].c,W.c)<.06&&Cy(Lq0c,U[i-1].c,W.c,au?.0014:.0035,W.cr<0?c:K(0xc6f));
     if(W.ty){let A=cr(W.t,W.u);S(Lq0,W.c,.0055,c);El(Lq1h,W.c,ml(W.u,.0034),ml(A,.0027),ml(cr(W.u,A),.0034),[c[0]*.7,c[1]*.7,c[2]*.7,1]);      // octamère : s'efface près du vaisseau, où les histones sont dessinées (nucleosome.js)
