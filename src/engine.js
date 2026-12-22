@@ -28,7 +28,7 @@ K=(h,a=1)=>[(h>>8)/15,(h>>4&15)/15,(h&15)/15,a],
 hs=(h,s,l)=>{let f=n=>{let k=(n+h*12)%12;return l-s*min(l,1-l)*max(-1,min(k-3,9-k,1))};return[f(0),f(8),f(4),1]};
 
 // ================= mini-moteur WebGL2 (tout est instancié) =================
-const cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
+const cv=$('c'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 function ico(l){
   const t=(1+sqrt(5))/2,v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(nm);
   let f=[0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,1,5,9,5,11,4,11,10,2,10,7,6,7,1,8,3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,4,9,5,2,4,11,6,2,10,8,6,7,9,8,1],g=[];
@@ -39,8 +39,13 @@ function cylc(n){let o=cyl(n),c=i=>[cos(i/n*TAU),sin(i/n*TAU)];for(let i=1;i<n-1
 function cyla(n,k){let o=cyl(n),c=i=>[cos(i/n*TAU),sin(i/n*TAU)];for(let i=0;i<n;i++)for(let y of[0,1]){let[a,b]=c(i),[d,e]=c(i+1);o.push(a,y,b,d,y,e,a*k,y,b*k,a*k,y,b*k,d,y,e,d*k,y,e*k)}return o}      // cylindre dont les bouts sont des anneaux (ouvert au centre)
 function cyl(n){let o=[];for(let i=0;i<n;i++){let a=i/n*TAU,b=(i+1)/n*TAU,x=cos(a),z=sin(a),X=cos(b),Z=sin(b);o.push(x,0,z,x,1,z,X,0,Z,X,0,Z,x,1,z,X,1,Z)}return o}
 const buf=a=>{let b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,new Float32Array(a),35044);return b},
-// br : rayon englobant du maillage. t : 0 sphère (normale = position), 1 cylindre, 2 maillage à normales propres (n). s : forme tracée par rayon qui le remplace en rendu soigné (1 sphère, 2 tube) ; voir gfx.js
-mesh=(a,t,s=0,n,c)=>{a=a.flat(2);let br=1;if(t>1){br=0;for(let i=0;i<a.length;i+=3)br=max(br,hypot(a[i],a[i+1],a[i+2]))}return{br,b:buf(a),n:a.length/3,t,s,nb:n&&buf(n.flat(2)),cb:c&&buf(c)}};
+// Maillages indexés : chaque sommet n'est calculé qu'une fois par la carte graphique. I : indices fournis ; sinon les sommets identiques sont réunis ici.
+// n : nombre d'indices (3 par triangle) ; br : rayon englobant du maillage. t : 0 sphère (normale = position), 1 cylindre, 2 maillage à normales propres (n). s : forme tracée par rayon qui le remplace en rendu soigné (1 sphère, 2 tube) ; voir gfx.js
+mesh=(a,t,s=0,n,c,I)=>{a=a.flat(2);n=n&&n.flat(2);let br=1;if(t>1){br=0;for(let i=0;i<a.length;i+=3)br=max(br,hypot(a[i],a[i+1],a[i+2]))}
+  if(!I){let M=new Map,A=[],B=[],C=[],e=max(1e-9,br)/4e4,q=x=>Math.round(x/e);I=[];for(let i=0,j=0;j<a.length;i++,j+=3){let k=q(a[j])+','+q(a[j+1])+','+q(a[j+2])+(n?','+(n[j]*99|0)+','+(n[j+1]*99|0)+','+(n[j+2]*99|0):'')+(c?','+c.slice(i*4,i*4+4):''),v=M.get(k);
+      if(v==null){M.set(k,v=A.length/3);A.push(a[j],a[j+1],a[j+2]);n&&B.push(n[j],n[j+1],n[j+2]);c&&C.push(...c.slice(i*4,i*4+4))}I.push(v)}a=A;n=n&&B;c=c&&C}
+  let ib=gl.createBuffer(),w=a.length/3>65535;gl.bindVertexArray(null);gl.bindBuffer(34963,ib);gl.bufferData(34963,w?new Uint32Array(I):new Uint16Array(I),35044);
+  return{br,b:buf(a),n:I.length,nv:a.length/3,ib,it:w?5125:5123,t,s,nb:n&&buf(n),cb:c&&buf(c)}};
 // surface de révolution autour de y : P = profil fermé [[rayon, hauteur], …], n secteurs ; normales tirées du profil
 function lathe(P,n,col){let A=[],B=[],D=[],N=P.map((_,i)=>{let a=P[max(0,i-1)],b=P[min(P.length-1,i+1)];let x=b[1]-a[1],y=a[0]-b[0],l=hypot(x,y)||1;return[x/l,y/l]});
   for(let i=1;i<P.length;i++)for(let k=0;k<n;k++){let q=[[i-1,k],[i,k],[i,k+1],[i-1,k],[i,k+1],[i-1,k+1]];if(!P[i-1][0])q=q.slice(0,3);else if(!P[i][0])q=[q[0],q[1],q[5]];
@@ -65,15 +70,19 @@ function put(L,m,c){let g=L.g,k=g?floor(m[3]/g)+'_'+floor(m[7]/g)+'_'+floor(m[11
 const S=(L,p,r,c)=>put(L,[r,0,0,p[0],0,r,0,p[1],0,0,r,p[2]],c),
 El=(L,p,X,Y,Z,c)=>put(L,[X[0],Y[0],Z[0],p[0],X[1],Y[1],Z[1],p[1],X[2],Y[2],Z[2],p[2]],c),
 Cy=(L,a,b,r,c)=>{let y=sb(b,a),x=pp(y);El(L,a,ml(x,r),y,ml(cr(x,nm(y)),r),c)};
+// taille d'une instance : rayon d'une sphère (le plus grand axe), rayon d'un tube, échelle d'une protéine
+const isz=(f,o,s)=>{let x=f[o]*f[o]+f[o+4]*f[o+4]+f[o+8]*f[o+8];if(s==1)x=max(x,f[o+1]*f[o+1]+f[o+5]*f[o+5]+f[o+9]*f[o+9],f[o+2]*f[o+2]+f[o+6]*f[o+6]+f[o+10]*f[o+10]);return sqrt(x)};
 function mkch(L,a,cap,org,rad){
   let n=a?a.length/16:0,f=new Float32Array(a||cap*16),c=org||[0,0,0],r=rad||0,i,o;
   if(a){if(!org){for(i=0;i<n;i++)o=i*16,c[0]+=f[o+3]/n,c[1]+=f[o+7]/n,c[2]+=f[o+11]/n}
     for(i=0;i<n;i++){o=i*16;let x=a[o+3]-c[0],y=a[o+7]-c[1],z=a[o+11]-c[2];f[o+3]=x;f[o+7]=y;f[o+11]=z;
       r=max(r,hypot(x,y,z)+L.m.br*sqrt(max(a[o]**2+a[o+4]**2+a[o+8]**2,a[o+1]**2+a[o+5]**2+a[o+9]**2,a[o+2]**2+a[o+6]**2+a[o+10]**2)))}}
+  // r0, r1 : plus petite et plus grande taille d'instance du bloc ; op : contient un tube court ou translucide, dont on voit l'intérieur
+  let r0=1e9,r1=0,op=0;if(a&&(L.m.s||L.m.lod))for(i=0;i<n;i++){let q=isz(f,i*16,L.m.s);r0=min(r0,q);r1=max(r1,q);L.m.s>1&&(f[i*16+15]<1||hypot(f[i*16+1],f[i*16+5],f[i*16+9])<=1.6*q)&&(op=1)}
   let b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,f,a?35044:35048);
-  let h={L,n,N:n,f:a?0:f,c,r,A:1,m:0,v:[],b,cap};L.ch.push(h);return h}
-// tableau de sommets d'un bloc, créé au premier dessin : i = 0 maillage, 1 forme tracée par rayon, 2 et 3 versions allégées d'une protéine
-function vao(h,i){let v=h.v[i];if(v)return gl.bindVertexArray(v);let m=i>1?h.L.m.lod[i-2]:i?[0,MQ,MB][h.L.m.s]:h.L.m;gl.bindVertexArray(h.v[i]=gl.createVertexArray());
+  let h={L,r0,r1,op,sf:a&&r1&&n>4?f:0,be:0,lb:0,n,N:n,f:a?0:f,c,r,A:1,m:0,v:[],b,cap};L.ch.push(h);return h}
+// tableau de sommets d'un bloc, créé au premier dessin : i = niveau de détail, m = son maillage
+function vao(h,i,m=h.L.m){let v=h.v[i];if(v)return gl.bindVertexArray(v);h.vo&&(h.vo[i]=0);gl.bindVertexArray(h.v[i]=gl.createVertexArray());gl.bindBuffer(34963,m.ib);
   gl.bindBuffer(34962,m.b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,5126,false,0,0);
   if(m.nb)gl.bindBuffer(34962,m.nb),gl.enableVertexAttribArray(5),gl.vertexAttribPointer(5,3,5126,false,0,0);
   if(m.cb)gl.bindBuffer(34962,m.cb),gl.enableVertexAttribArray(6),gl.vertexAttribPointer(6,4,5126,false,0,0);

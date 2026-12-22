@@ -3,7 +3,8 @@ const MM=new Float32Array(16),VV=new Float32Array(16),TGT=[CF.fg,[.02,.08,.12],[
 OTG={mit:[.24,.08,.06],rer:[.06,.14,.26],gol:[.21,.07,.21],lys:[.17,.19,.13],dya:[.2,.16,.09],icd:[.07,.18,.2],myf:[.15,.06,.12],nol:[.08,.05,.15]},HB=new Float32Array(24);
 const ev=L=>min(L.vis,L.vz*z)*(GQ<2&&L.m.lod?.65:1);
 function vis(h){if(!h.n||h.A<=0||SX&&SX.solo&&!h.L.sx||h.L.zn&&z<h.L.zn||h.L.zx&&z>=h.L.zx)return 0;let m=h.m,d=sb(m?[m[12],m[13],m[14]]:h.c,E),l=ln(d),s=l-h.r,L=h.L;h.d=d;h.k=l+h.r;
-  let g=L.rg,q=ds(p,Nc);if(L.io&&(L.io>0)!=(ORG&&ORG.i=='nol')||L.tx&&TXH||!L.ex&&!h.ex&&!reg&&ct<1.5&&!NX||g==1&&reg>1&&q<Rn-.35||g==2&&reg<2&&q>Rn+.3||g==3&&(reg>1||q<Rn+.25))return 0;if(m)return 1;if(s>ev(L)||s>FAR||s>4.5*FR()||L.nl&&s<.85*ev(L.nl))return 0;
+  let g=L.rg,q=ds(p,Nc);if(L.io&&(L.io>0)!=(ORG&&ORG.i=='nol')||L.tx&&TXH||!L.ex&&!h.ex&&!reg&&ct<1.5&&!NX||g==1&&reg>1&&q<Rn-.35||g==2&&reg<2&&q>Rn+.3||g==3&&(reg>1||q<Rn+.25))return 0;if(m)return 1;if(L.G==3&&q>Rn+.4&&dt(d,sb(Nc,E))>q*q+.4*q)return 0;       // vue de l'extérieur, la moitié arrière de la chromatine est cachée par celle de devant
+  if(s>ev(L)||s>FAR||s>4.5*FR()||L.nl&&s<.85*ev(L.nl))return 0;
   return!(l>h.r&&acos(cl(dt(d,vf)/l,-1,1))-asin(h.r/l)>HF)}
 // programme courant et réglages communs de l'image, envoyés une fois par programme
 let PC=0,PL=[],UF=0,TRI=0;      // TRI : triangles de l'image, pour les mesures
@@ -11,20 +12,45 @@ function use(i){if(PC===PL[i])return PC.u;PC=PL[i];gl.useProgram(PC.p);let U=PC.
   if(PC.fr!=UF){PC.fr=UF;gl.uniform1i(U.X,7);gl.uniformMatrix4fv(U.V,false,VV);gl.uniform3fv(U.F,FL);gl.uniform1f(U.D,1/FR());gl.uniform1f(U.t,last/1e3%9e3);gl.uniform1f(U.px,2/(fy*cv.height));gl.uniform1f(U.N,FU.N);
     for(let k of'PCQJ')gl.uniform4fv(U[k],FU[k]);gl.uniform4fv(U.H,HB);gl.uniform4fv(U.S,SB)}
   return U}
-function dr(h,i,a,cf){let L=h.L,m=h.m,d=h.d,s=GQ?L.m.s:0,U=use(s),fc=RX&&ORG&&L.sh;if(m)MM.set(m);else MM.fill(0),MM[0]=MM[5]=MM[10]=MM[15]=1;MM[12]=d[0];MM[13]=d[1];MM[14]=d[2];
-  gl.uniformMatrix4fv(U.M,false,MM);gl.uniform1f(U.G,L.G);gl.uniform1f(U.A,h.A);gl.uniform1f(U.gs,L.gs==null?1:L.gs);gl.uniform1f(U.B,SX&&!L.sx?.22:RX&&!L.rx?.7:NX&&L.nxd?NX.dm:L.dim&&TG.on?.3:1);
-  if(s==1&&U.ic)gl.uniform1f(U.ic,ORG||ct>=0||SX||RX||NX||PM||h.m?1:.25);
-  if(s)s==1?(gl.disable(2884),gl.uniform1f(U.U,fc?1:0),gl.uniform1f(U.Z,L.pf?2:0)):(gl.enable(2884),gl.cullFace(1028),gl.uniform1f(U.Z,L.pf||0));
-  else{gl.uniform1f(U.T,L.m.t);!fc&&(L.m.t||L.al&&!cf||ORG)?gl.disable(2884):gl.enable(2884);gl.cullFace(fc||cf==1?1028:1029)}
-  let q=0,e=L.m.lod;if(e&&!m){q=L.m.ex*1.7/max(1e-6,ln(d)-h.r)*fy*cv.height/3.4;if(q>260&&GQ>1&&h.n*L.m.n<(q>900?3e5:6e4))e[2]||(e[2]=L.m.hi()),q=4;else q=q>(GQ>1?90:60)?0:q>(GQ>1?34:28)?2:3}      // taille à l'écran, en pixels
-  TRI+=h.n*(s?s==1?2:12:(q?e[q-2].n:L.m.n)/3);vao(h,s?1:q);gl.drawArraysInstanced(4,0,s?s==1?6:36:q?e[q-2].n:L.m.n,h.n)}
+// envoi d'un réglage seulement s'il change
+const u1=(P,n,v)=>{let c=P.c||(P.c={});if(c[n]!==v&&P.u[n]!==undefined)c[n]=v,gl.uniform1f(P.u[n],v)};
+let PF=1;      // pixels par unité d'angle ; réduit aux niveaux légers, qui passent plus tôt aux versions simples
+// dessine un bloc : une fois par niveau de détail présent, la carte graphique ne gardant à chaque fois que les instances de la bonne taille
+function dr(h,i,a,cf){let L=h.L,m=h.m,d=h.d,M=L.m,s=M.s,fc=RX&&ORG&&L.sh,lv=s||M.lod?lvs(M):0,x0=0,x1=1e9,k,e,lo=0;if(m)MM.set(m);else MM.fill(0),MM[0]=MM[5]=MM[10]=MM[15]=1;MM[12]=d[0];MM[13]=d[1];MM[14]=d[2];
+  if(!lv||fc)return drl(h,fc&&s?s:0,0,M,fc,cf,0,0);
+  let K=PF*(s?1:M.ex);
+  if(h.f&&!m){x0=1e9;x1=0;for(k=0;k<h.n;k++){let o=k*16,f=h.f,r=isz(f,o,s),x=d[0]+f[o+3],y=d[1]+f[o+7],w=d[2]+f[o+11],q;if(s>1){let X=f[o+1],Y=f[o+5],Z=f[o+9],t=X*X+Y*Y+Z*Z;t=t?cl(-(x*X+y*Y+w*Z)/t,0,1):0;x+=X*t;y+=Y*t;w+=Z*t}q=sqrt(x*x+y*y+w*w);if(s==1)q-=r;q=q>0?r*K/q:1e9;q<x0&&(x0=q);q>x1&&(x1=q)}x0*=.99;x1*=1.01}
+  else if(!m){let l=ln(d);x1=l>h.r?h.r1*K/(l-h.r):1e9;x0=h.r0*K/(l+h.r);
+    for(k=0;x1>=lv[k][2]&&k<lv.length-1;)k++;for(lo=0;x0>=lv[lo][2]&&lo<k;)lo++;      // du niveau lo au niveau k
+    if(lo==k||!h.sf)return x1>(lv[0][3]||0)&&drl(h,lv[k][1],k+1,lv[k][0]||(lv[k][0]=M.hi()),0,cf,0,0);
+    // plusieurs niveaux : les instances sont rangées par niveau dans le tampon du bloc ; le rangement ne sert à nouveau que si la caméra a assez bougé
+    if(!h.be||ds(h.be,E)>.07*max(l-h.r,.6*z)||h.bk!=K)lbin(h,lv,s,K);
+    for(k=0,lo=0;k<lv.length;k++){let n=h.lb[k];n&&drl(h,lv[k][1],k+1,lv[k][0]||(lv[k][0]=M.hi()),0,cf,0,0,0,lo,n);lo+=n}return}
+  for(k=0;k<lv.length;k++){e=lv[k];if(x0<e[2]&&x1>=lo)drl(h,e[1],k+1,e[0]||(e[0]=M.hi()),0,cf,k?lo:e[3]||0,k>lv.length-2?1e30:e[2],K);lo=e[2]}}
+let lbF=new Float32Array(1024),lbK=new Uint8Array(64);
+function lbin(h,lv,s,K){let f=h.sf,n=h.n,d=h.d,i,j,k,c=Array(lv.length).fill(0),o=[],t=0;if(lbF.length<n*16)lbF=new Float32Array(n*32),lbK=new Uint8Array(n*2);
+  for(i=0;i<n;i++){o=i*16;let r=isz(f,o,s),x=d[0]+f[o+3],y=d[1]+f[o+7],w=d[2]+f[o+11],q;if(s>1){let X=f[o+1],Y=f[o+5],Z=f[o+9],t=X*X+Y*Y+Z*Z;t=t?cl(-(x*X+y*Y+w*Z)/t,0,1):0;x+=X*t;y+=Y*t;w+=Z*t}
+    q=sqrt(x*x+y*y+w*w);if(s==1)q-=r;q=q>0?r*K/q:1e9;for(k=0;k<lv.length-1&&q>=lv[k][2];)k++;lbK[i]=k;c[k]++}
+  o=c.map(x=>(t+=x)-x);for(i=0;i<n;i++){j=o[lbK[i]]++*16;for(k=0;k<16;k++)lbF[j+k]=f[i*16+k]}
+  f.set(lbF.subarray(0,n*16));gl.bindBuffer(34962,h.b);gl.bufferSubData(34962,0,f);h.lb=c;h.be=E.slice();h.bk=K}
+// i : programme (0 maillage, 1 et 2 formes tracées, 3 sphère, 4 tube) ; v : rang du maillage dans le bloc
+// o, n : première instance et nombre d'instances dessinées
+function drl(h,i,v,M,fc,cf,lo,hi,K=0,o=0,n=h.n){let L=h.L,nc=!L.G&&!(L.pf>1)&&(!i||i==3||i==4&&!h.op&&!h.f&&!L.al),U=use(nc?i?i+3:5:i),P=PC;gl.uniformMatrix4fv(U.M,false,MM);gl.uniform3f(U.LR,lo,hi,K);u1(P,'G',L.G);u1(P,'A',h.A);u1(P,'gs',L.gs==null?1:L.gs);u1(P,'B',SX&&!L.sx?.22:RX&&!L.rx?.7:NX&&L.nxd?NX.dm:L.dim&&TG.on?.3:1);
+  if(i&&i!=2&&i<4)u1(P,'ic',ORG||ct>=0||SX||RX||NX||PM||h.m?1:.25);
+  if(i)u1(P,'Z',L.pf&&(i&1?L.pf>1?2:0:L.pf)||0);else u1(P,'T',M.t);
+  let c=i==1?0:i==2?1028:i==3?1029:i==4?L.al?1029:h.op||h.f?0:1029:!fc&&(M.t&&!M.lod&&!L.m.lod||L.al&&!cf||ORG&&!L.m.lod)?0:fc||cf==1?1028:1029;       // faces écartées : aucune, avant (1028) ou arrière (1029)
+  if(i==1)u1(P,'U',fc?1:0);if(c!=CFC){c?(gl.enable(2884),gl.cullFace(c)):gl.disable(2884);CFC=c}
+  TRI+=n*M.n/3;DRW++;vao(h,v,M);
+  if(((h.vo||(h.vo=[]))[v]||0)!=o){h.vo[v]=o;gl.bindBuffer(34962,h.b);for(let j=1;j<5;j++)gl.vertexAttribPointer(j,4,5126,false,64,o*64+j*16-16)}
+  gl.drawElementsInstanced(4,M.n,M.it,0,n)}
+let CFC=-1,DRW=0;
 const FL=[0,0,0],FU={P:0,C:0,Q:[0,0,0,0],J:0,N:0};
 let TXH=0;
-function draw(){TXH=reg&&(reg>1||shF(p)[1]<-2.5);let W=cv.clientWidth*Q|0,H=cv.clientHeight*Q|0,n=z*.25,fa=FAR=z*6e3,A=(fa+n)/(n-fa),B=2*fa*n/(n-fa),tl=[],L,h,a,c=vesC();
+function draw(){TXH=reg&&(reg>1||shF(p)[1]<-2.5);let W=cv.clientWidth*(Q*QM())|0,H=cv.clientHeight*(Q*QM())|0,n=z*.25,fa=FAR=z*6e3,A=(fa+n)/(n-fa),B=2*fa*n/(n-fa),tl=[],L,h,a,c=vesC();
   if(cv.width!=W||cv.height!=H)cv.width=W,cv.height=H;a=W/H;fy=1.75*min(1,a)**.6;fx=fy/a;HF=Math.atan(hypot(1/fx,1/fy))+.05;
   VV.set([fx*vr[0],fy*vu[0],-A*vf[0],vf[0],fx*vr[1],fy*vu[1],-A*vf[1],vf[1],fx*vr[2],fy*vu[2],-A*vf[2],vf[2],0,0,B,0]);
   // --- réglages de l'image
-  UF++;PC=0;TRI=0;FL[0]=FG[0]**2.2;FL[1]=FG[1]**2.2;FL[2]=FG[2]**2.2;if(SX&&SX.Q.bg)FL[0]+=.005,FL[1]+=.009,FL[2]+=.018;      // fond des vues guidées : un bleu nuit plutôt que du noir
+  UF++;PC=0;TRI=DRW=0;CFC=-1;PF=fy*H/2*[.55,.8,1][GQ];FL[0]=FG[0]**2.2;FL[1]=FG[1]**2.2;FL[2]=FG[2]**2.2;if(SX&&SX.Q.bg)FL[0]+=.005,FL[1]+=.009,FL[2]+=.018;      // fond des vues guidées : un bleu nuit plutôt que du noir
   
   if(reg>1&&AT)FU.P=FU.C=[AT[0]-E[0],AT[1]-E[1],AT[2]-E[2],AT[3]];       // ADN atomique : sphère de fondu autour du vaisseau
   else FU.P=[c[0]-E[0],c[1]-E[1],c[2]-E[2],ct>=0||!reg?rv:0],FU.C=[Ce[0]-E[0],Ce[1]-E[1],Ce[2]-E[2],Re];
@@ -32,18 +58,22 @@ function draw(){TXH=reg&&(reg>1||shF(p)[1]<-2.5);let W=cv.clientWidth*Q|0,H=cv.c
   SY.forEach((s,i)=>{SB.set(sb(s.Cp,E),i*8);SB[i*8+3]=s.Rp+.02;SB.set(sb(s.Cs,E),i*8+4);SB[i*8+7]=.3});
   FU.N=PM?max(.8,3.4*z+.5):2.2*z+.02;FU.Q=TG.U&&!TG.auto?[TG.C[0]-E[0],TG.C[1]-E[1],TG.C[2]-E[2],TG.Rl+.1]:[0,0,0,0];       // les fibres schématiques s'effacent près de la caméra et dans la poche du locus
   {let g=ma(p,f,2*z);FU.J=[g[0]-E[0],g[1]-E[1],g[2]-E[2],(NX||SX||RX||PM?26:15)*z]}      // lampe du vaisseau
-  let hq=gqOk(),rt=hq&&targets(W,H),ab=[A,B],D=1/FR(),i,o;PL=pgs(hq);
-  gl.bindFramebuffer(36160,hq?rt.f:null);gl.viewport(0,0,W,H);gl.disable(3042);gl.disable(2884);gl.depthMask(true);gl.enable(2929);gl.clearColor(0,0,0,1);gl.clear(16640);
-  gl.depthMask(false);gl.disable(2929);fsq(fsp('sky',FSKY),{},{V:VV,F:FL,t:last/1e3%9e3,lq:hq?0:1});gl.enable(2929);gl.depthMask(true);
+  let hq=gqOk(),rt=targets(W,H),ab=[A,B],D=1/FR(),i,o;PL=pgs(hq);
+  gl.bindFramebuffer(36160,rt.f);gl.viewport(0,0,W,H);gl.disable(3042);gl.disable(2884);gl.depthMask(true);gl.enable(2929);gl.clearColor(0,0,0,1);gl.clear(16640);
+  let op=[];
   // --- opaque, puis occlusion ambiante, puis translucide (du plus lointain au plus proche)
-  {let v=ev,ex=E[0],ey=E[1],ez=E[2],lim=min(FAR,4.5*FR()),so=SX&&SX.solo;for(L of LY){if(so&&!L.sx||L.zn&&z<L.zn||L.zx&&z>=L.zx||L.rg==1&&reg>1||L.rg==2&&reg<2)if(!(L.rg&&!(so&&!L.sx||L.zn&&z<L.zn||L.zx&&z>=L.zx)&&abs(ds(p,Nc)-Rn)<.5))continue;let R0=min(v(L),lim);for(h of L.ch){if(!h.n)continue;if(!h.m){let c=h.c,x=c[0]-ex,y=c[1]-ey,w=c[2]-ez,m=R0+h.r;if(x*x+y*y+w*w>m*m)continue}vis(h)&&(L.al?L.two?(tl.push([h,h.k,1]),h.k>2*h.r&&tl.push([h,h.k-2*h.r,2])):tl.push([h,h.k,0]):dr(h))}}}      // tri rapide par distance avant le test complet
+  {let v=ev,ex=E[0],ey=E[1],ez=E[2],lim=min(FAR,4.5*FR()),so=SX&&SX.solo;for(L of LY){if(so&&!L.sx||L.zn&&z<L.zn||L.zx&&z>=L.zx||L.rg==1&&reg>1||L.rg==2&&reg<2)if(!(L.rg&&!(so&&!L.sx||L.zn&&z<L.zn||L.zx&&z>=L.zx)&&abs(ds(p,Nc)-Rn)<.5))continue;let R0=min(v(L),lim);for(h of L.ch){if(!h.n)continue;if(!h.m){let c=h.c,x=c[0]-ex,y=c[1]-ey,w=c[2]-ez,m=R0+h.r;if(x*x+y*y+w*w>m*m)continue}vis(h)&&(L.al?L.two?(tl.push([h,h.k,1]),h.k>2*h.r&&tl.push([h,h.k-2*h.r,2]))  :tl.push([h,h.k,0]):op.push([h,(h.r>1e3?0:max(0,ceil(log2(max(1e-6,(h.k-2*h.r)/z))/2)))*8+(L.m.s?L.m.s:0),h.k-2*h.r]))}}}
+  // du plus proche au plus lointain, par coquilles : ce qui est caché est écarté sans être calculé ; dans une coquille, par programme
+  op.sort((a,b)=>a[1]-b[1]||a[2]-b[2]);for(let e of op)dr(e[0]);
+  gl.disable(2884);gl.depthMask(false);gl.depthFunc(515);fsq(fsp('sky',FSKY),{},{V:VV,F:FL,t:last/1e3%9e3,lq:hq?0:1});gl.depthFunc(513);      // tri rapide par distance avant le test complet
   gl.disable(2884);
-  if(hq>1){gl.disable(2929);gl.bindFramebuffer(36160,rt.fa);gl.viewport(0,0,rt.h[0],rt.h[1]);fsq(fsp('ao',FAO),{d:rt.d},{ab,f:[fx,fy],r:[1/W,1/H]});
-    gl.bindFramebuffer(36160,rt.fc);gl.viewport(0,0,W,H);gl.enable(3042);gl.blendFunc(0,768);fsq(fsp('ap',FAP),{a:rt.a,d:rt.d},{ab,r:[1/rt.h[0],1/rt.h[1]],s:[1/W,1/H],D});gl.bindFramebuffer(36160,rt.f);gl.enable(2929)}
-  gl.enable(3042);gl.blendFuncSeparate(770,771,0,1);gl.depthMask(false);PC=0;tl.sort((a,b)=>b[1]-a[1]).forEach(e=>dr(e[0],0,0,e[2]));gl.disable(2884);
+  if(hq>1){gl.disable(2929);gl.bindFramebuffer(36160,rt.fa);gl.viewport(0,0,rt.h[0],rt.h[1]);fsq(fsp('ao',FAO),{d:rt.d},{ab,f:[fx,fy],r:[1/W,1/H]});gl.bindFramebuffer(36160,rt.fb);fsq(fsp('bl',FBL),{a:rt.a},{r:[1/rt.h[0],1/rt.h[1]]});
+    gl.bindFramebuffer(36160,rt.fc);gl.viewport(0,0,W,H);gl.enable(3042);gl.blendFunc(0,768);fsq(fsp('ap',FAP),{a:rt.a2,d:rt.d},{ab,r:[1/rt.h[0],1/rt.h[1]],s:[1/W,1/H],D});gl.bindFramebuffer(36160,rt.f);gl.enable(2929)}
+  gl.enable(3042);gl.blendFuncSeparate(770,771,0,1);gl.depthMask(false);PC=0;CFC=-1;tl.sort((a,b)=>b[1]-a[1]).forEach(e=>dr(e[0],0,0,e[2]));gl.disable(2884);
   if(hq&&!RX&&!(SX&&SX.Q.bg)){let k=floor(log2(z)),q=log2(z)-k,P=fsp('pt',0)||(FP.pt=prog(VPT,FPT)),U=P.u;gl.useProgram(P.p);gl.bindVertexArray(ptv);gl.uniformMatrix4fv(U.V,false,VV);gl.uniform1f(U.t,last/1e3%9e3);gl.uniform1f(U.H,H);gl.uniform3f(U.c,FL[0]*5+.1,FL[1]*5+.12,FL[2]*5+.12);
     for(i=0;i<2;i++){let s=70*2**(k+i);gl.uniform1f(U.sz,s);gl.uniform3f(U.O,...E.map(x=>{x=-x/s;return x-floor(x)}));gl.uniform1f(U.al,.5*(i?q:1-q));gl.drawArrays(0,0,PTN)}}
-  gl.depthMask(true);gl.disable(3042);if(!hq)return;
+  gl.depthMask(true);gl.disable(3042);
+  if(!hq){gl.bindFramebuffer(36008,rt.f);gl.bindFramebuffer(36009,rt.fl);gl.blitFramebuffer(0,0,W,H,0,0,W,H,16384,9728);gl.bindFramebuffer(36008,rt.fl);gl.bindFramebuffer(36009,null);gl.blitFramebuffer(0,0,W,H,0,0,W,H,16384,9728);gl.bindFramebuffer(36160,null);return}
   // --- halo des sources lumineuses, flou de profondeur, image finale
   gl.disable(2929);let M=rt.m,dn=fsp('dn',FDN),upp=fsp('up',FUP),dof=hq>1&&DOF&&!(SX||NX||RX||PM)?1:0;      // les vues guidées sont des schémas : nettes partout
   
@@ -75,7 +105,7 @@ hg=i=>{if(i<0)return'c.-'+(CM-i);if(i>=G.L)return'+'+(i-G.L+1)+' nt après le si
 cod=i=>{let k=(i2m(i)-CM)/3|0,t=CDS.substr(k*3,3),x=c=>'TCAG'.indexOf(c);
   return' · codon '+(k+1)+' '+t+' ('+'Ala,Arg,Asn,Asp,Cys,Gln,Glu,Gly,His,Ile,Leu,Lys,Met,Phe,Pro,Ser,Thr,Trp,Tyr,Val,Stop'.split(',')['ARNDCQEGHILKMFPSTWYV*'.indexOf('FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'[x(t[0])*16+x(t[1])*4+x(t[2])])]+')'},
 mk=$('mk'),cap=$('cap');
-let hS,hI,hQ,hM,hB,Q=DPR,aT=0,aN=0,aF=0,GF=2,aP=0,aC=0;      // GF : meilleur niveau que la machine a pu tenir
+let hS,hI,hQ,hM,hB,Q=1,aT=0,aN=0;      // Q : part de la résolution maximale
 // barre d'échelle, juste à la distance du vaisseau
 function sbar(){let k=fy*cv.clientHeight/2/max(1e-9,dt(sb(p,E),vf)),m=110/k,e=10**floor(Math.log10(m)),v=m/e>=5?5*e:m/e>=2?2*e:e,s=(v>=1?v+' µm':Math.round(v*1e4)/10+' nm');if(LG!=1)s=s.replace('.',',');s=s+'|'+(v*k|0);if(s!=hB){hB=s;let[a,b]=s.split('|'),o=$('sb');o.firstChild.style.width=b+'px';o.lastChild.textContent=a}}
 $('inf').onclick=()=>$('inf').classList.toggle('op');
@@ -101,16 +131,24 @@ function hud(d){
       va=F&&[0,-1,1,-2,2].map(o=>VAR[i+o]||NT[i+o]).find(x=>x);
       q='<b>'+G.sy+' · '+fnm(i)+(F==4&&G.ir?' ('+fkb(G.I[XN[i]].n)+')':'')+(F?' · '+hg(i):'')+(F==3?cod(i):'')+'</b><br>5′ '+s+' 3′'+(va?'<br><u>'+va+'</u>':'')+kmQ(i)}}
   q=q||lqS();q!=hQ&&($('sq').innerHTML=hQ=q)}
-// aT : durée de 40 images (s) ; aP : la même avant le dernier allègement ; aC : cadence plafonnée à 30 images par seconde (économie d'énergie), alléger n'y change rien
-function adQ(aT,Q,G,GF,aF,aP,aC){
-  if(aT>1.3){aF=0;if(aC&&aT<1.45)return[Q,G,GF,aF,0,aC];
-    if(aP&&aT<1.45&&abs(aT-aP)<.06)return[min(DPR,Q/.8),G,GF,aF,0,1];
-    if(Q>.75)return[max(.7,Q*.8),G,GF,aF,aT,0];if(GA&&G>0)return[min(DPR,1),G-1,G-1,aF,aT,0];return[Q,G,GF,aF,0,0]}
-  if(aT<.75){if(Q<DPR)return[min(DPR,Q*1.15),G,GF,aF,0,0];if(GA&&G<GF&&++aF>4)return[Q,G+1,GF,0,0,0]}
-  return[Q,G,GF,aF,0,aC]}
+// Résolution maximale, en pixels par pixel CSS : un écran très fin n'a pas besoin de tous ses pixels pour ces images douces, et chaque pixel se paie
+const mobi=matchMedia('(pointer:coarse)').matches;let QM=()=>min(DPR,max(.5,sqrt((GA?mobi?[8e5,1e6,1.3e6]:[1.2e6,1.5e6,2.1e6]:[1.6e6,2.2e6,3.7e6])[GQ]/max(1,cv.clientWidth*cv.clientHeight))));
+// Réglage automatique : une échelle de paliers [niveau, part de la résolution], du plus beau au plus léger. On vise 60 images par seconde.
+const QL_=[[2,1],[2,.82],[2,.68],[1,1],[1,.82],[1,.68],[0,1],[0,.82],[0,.68],[0,.55]];
+// T : durée moyenne d'une image (ms). s = [palier, meilleur palier permis, images rapides de suite, palier avant la descente, durée avant la descente, cadence bridée, âge de la dernière montée]
+// Si trois descentes de suite n'accélèrent rien, la cadence est limitée ailleurs (économie d'énergie, processeur) : on rend la qualité et on n'insiste plus.
+function adQ(T,s,forced){let[k,lim,n,k0,T0,cap,up]=s,g=QL_[k][0],last=QL_.length-1;up++;
+  if(cap){if(abs(T-cap)<cap*.2)return[k,lim,0,k,0,cap,up];cap=0}
+  if(T>20.5){if(!T0)T0=T,k0=k;if(up<4)lim=k+1;       // montée récente trop chère : on ne la retente pas
+    if(k-k0>=3&&T0<45&&T>T0*.93)return[k0,lim,0,k0,0,T,9];
+    let e=min(last,k+(T>50?3:T>32?2:1));if(forced)while(QL_[e][0]!=g)e--;return e==k?[k,min(lim,k),0,k,0,T,up]:[e,min(lim,e),0,k0,T0,0,up]}
+  if(T<17.8&&k>lim&&(!forced||QL_[k-1][0]==g)&&++n>3)return[k-1,lim,0,k,0,0,0];
+  if(n>=0&&up>300&&lim>0)lim--,up=9;       // quelques minutes sans accroc : on s'autorise un essai de plus
+  return[k,lim,T<17.8?n:0,k,0,cap,up]}
+let AQ=0;
 function tick(t){if(gen!=GEN)return;let d=min(.05,(t-last)/1e3)||0;last=t;
-  aT+=d;if(++aN>40){       // résolution adaptative, puis niveau de rendu si elle ne suffit pas (ou s'il reste de la marge)
-    [Q,GQ,GF,aF,aP,aC]=adQ(aT,Q,GQ,GF,aF,aP,aC);aT=aN=0}
+  if(!AQ||QL_[AQ[0]][0]!=GQ)AQ=[QL_.findIndex(e=>e[0]==GQ),0,0,0,0,0,9],aN=-12,aT=0;
+  if(++aN>0)aT+=d;if(aN>39){let k=AQ[0],A=adQ(aT*1e3/aN,AQ,!GA);if(pgs(QL_[A[0]][0]).every(p=>p.ok)){AQ=A;[GQ,Q]=QL_[AQ[0]];if(GA&&k!=A[0])try{localStorage.oc_ga=GQ}catch(e){}}aT=0;aN=k==AQ[0]?0:-12}       // on ne change de niveau qu'une fois ses programmes compilés, en arrière-plan ; après un changement, les premières images (compilation, tampons) ne comptent pas
   if(go&&!NV)AP?apS(d):PM?pmS(d):RX?rxS(d):NX?nxS(d):SX?sxS(d):ct<0?ctl(d):(cine(d),ctl(d));nvT(d);
   sim(d,ln(E)<GR+1.1,ds(E,PS)<4);PM&&pmD();oT();nolT();lamT();vesi(d);bcn();flm();RX&&rxD();NX&&nxD();SX&&sxD();ntD();synT();mgD();[dA.t,dA.j,dA.s,dB,dC.t,dC.j,dC.s,dD,dV,dE,dG,dF,dQa,dQb,dQe,dLm,dLb].forEach(up);DPL.forEach(up);
   cam(d);FG=lp(FG,SX&&SX.Q.bg||ORG&&OTG[ORG.pl||ORG.i]||(reg?TGT[reg]:LU?FB:TGT[0]),min(1,d*2));draw();hud(d);requestAnimationFrame(tick)}

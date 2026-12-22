@@ -37,7 +37,8 @@ const {open}=require('./tl.js');const lang=process.argv[2]||'fr',CT=process.argv
    ok('étape 1 : le vaisseau est contre le sarcolemme, tourné vers lui',Math.abs(o.ro-8.6)<.15&&o.face>.8&&Math.abs(o.z-.02)<.003&&/^1\/5/.test(o.pmt)&&/sarcolem/i.test(o.st),{ro:o.ro,face:o.face,z:o.z,st:o.st,pmt:o.pmt});
    ok('canaux dessinés, vague recalée pour passer peu après l\'arrivée',o.prot.reduce((a,b)=>a+b,0)>40&&o.prot.filter(n=>n).length>=5&&lead<1.6,{prot:o.prot,vagueDans:+lead.toFixed(2)});
    ok('oscilloscope affiché, fiche du lieu sous le panneau, fiche du canal le plus proche',o.osc=='block'&&o.hl>=o.pmb&&o.XK&&o.it==o.XK,{osc:o.osc,hl:o.hl,pmb:o.pmb,XK:o.XK,it:o.it});
-   let rest=o,na;for(let i=0;i<6;i++){await ev(()=>{let s=dt(sb(p,Cc),A0);sT=1+(s+51)/102*.3+.1;return 1});await pg.waitForTimeout(350);na=await chan();if(/Phase 0/.test(na.cap))break}
+   // la phase 0 est très brève : on relève l'état à l'image même où sa légende paraît, quelle que soit la vitesse de la machine
+  let rest=o,na;for(let i=0;i<6;i++){await ev(()=>{let s=dt(sb(p,Cc),A0);sT=1+(s+51)/102*.3+.02;return 1});await pg.waitForFunction(()=>/Phase 0/.test(document.getElementById('cap').textContent),null,{polling:'raf',timeout:1500}).catch(()=>0);na=await chan();if(/Phase 0/.test(na.cap))break}
    await pg.screenshot({path:'gs_'+lang+'_na.png'});await ev(()=>{sT=5.5;return 1});await pg.waitForTimeout(900);rest=await chan();
    ok('au passage de la vague : le sodium entre (plus de billes et de halos qu\'au repos), légende de la phase 0',na.beads>rest.beads+80&&na.halo>rest.halo&&/Phase 0/.test(na.cap),{repos:[rest.beads,rest.halo],vague:[na.beads,na.halo],cap:na.cap.slice(0,60)});
    let S=[];for(let i=1;i<5;i++){await click('#pmo button[data-r="Yn"]');await pg.waitForTimeout(600);await land();await pg.waitForTimeout(1300);o=await chan();let e=await ent();S.push({pmt:o.pmt.slice(0,34),ent:e,osc:o.osc,z:o.z,poi:o.poi.slice(0,30)});

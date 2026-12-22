@@ -12,18 +12,18 @@ const {open}=require('./tl.js');const lang=process.argv[2]||'fr',CS=(process.arg
  for(const CT of CS){const{b,pg,errs,ev}=await open(CT,{vp:{width:640,height:360},lang:lang+(CT==1?'q1':''),go:'cyt'});await pg.waitForTimeout(1500);
   if(CT==1)ok('réglage imposé par l\'adresse : niveau 1, sans automatisme',await ev(()=>GQ==1&&GA==0),await ev(()=>[GQ,GA]));
   else if(CT==CS[0])ok('réglage automatique par défaut',await ev(()=>GA==1&&[0,1,2].includes(GQ)),await ev(()=>[GQ,GA,hero.ms()|0]));
-  if(CT==CS[0]){const o=await ev(()=>{let ga=GA;GA=1;const run=(f,n)=>{let s=[1,2,2,0,0,0],l=[];for(let i=0;i<n;i++)s=adQ(f(s),...s);return[+s[0].toFixed(2),s[1]]};
-     // f : durée de 40 images selon la résolution et le niveau. Machine rapide ; plafonnée à 30 images/s ; lente partout ; assez rapide au niveau 1 seulement
-     let r={rapide:run(()=>.66,20),plafond:run(()=>1.333,20),lente:run(()=>2,20),moyenne:run(s=>s[1]>1?1.8*max(.8,s[0]):.7,40)};GA=ga;return r});
-   ok('adaptation : rapide = 2, plafond à 30 images/s = 2 sans perte, lente = 0, moyenne = 1',o.rapide[1]==2&&o.plafond[1]==2&&o.plafond[0]==1&&o.lente[1]==0&&o.moyenne[1]==1,o)}
+  if(CT==CS[0]){const o=await ev(()=>{const run=(f,n)=>{let s=[0,0,0,0,0,0,9],m=0;for(let i=0;i<n;i++){let k=s[0];s=adQ(f(...QL_[k]),s);i>n/2&&s[0]!=k&&m++}return[...QL_[s[0]],m]};
+     // f : durée d'une image (ms) selon le niveau et la résolution. Machine rapide ; cadence bridée à 30 images/s ; lente partout ; assez rapide au niveau 1 seulement ; juste trop lente en pleine résolution
+     return{rapide:run(()=>16.7,60),bride:run(()=>33.3,60),lente:run(()=>90,60),moyenne:run(g=>g>1?40:16.7,60),juste:run((g,q)=>g>1&&q>.9?24:16.7,60)}});
+   ok('adaptation : rapide et bridée = 2 en pleine résolution, lente = 0, moyenne = 1, juste = 2 en résolution réduite ; sans va-et-vient',o.rapide+''=='2,1,0'&&o.bride+''=='2,1,0'&&o.lente[0]==0&&o.moyenne[0]==1&&o.juste[0]==2&&o.juste[1]<1&&Object.values(o).every(x=>x[2]<3),o)}
   {const o=await ev(()=>{const k=[p,reg,ORG,ct,LU,z,DM,cp0,cf0];reg=0;ORG=0;ct=-1;p=ma(TC,nm([1,.2,.4]),TR+25);phys();const r={d:+ds(p,TC).toFixed(1),TR,hors:[S0[0],e0,...(TCY?[TCY]:[]),...SY.map(s=>s.cc)].filter(q=>ds(q,TC)>TR).length};[p,reg,ORG,ct,LU,z,DM,cp0,cf0]=k;return r});
    ok('cellule '+CT+' : le vaisseau ne sort pas du tissu construit, aucun lieu au-delà',o.d<=o.TR+3&&o.hors==0,o)}
   if(CT==CS[0]){const o=await ev(()=>Object.keys(PRD).map(k=>{let m=PRM(k),h=m.hi();return[k,m.n,m.lod[0].n,m.lod[1].n,h.n,+(m.br*1e3).toFixed(1),+(h.br*1e3).toFixed(1)]})),w=o.filter(([k,n,a,b,h,r,R])=>!(n>300&&a<n&&b<=a&&h==4*n&&r>2&&r<120&&Math.abs(R-r)<r*.12));
    ok(o.length+' protéines décodées ; versions allégées et subdivisées cohérentes',o.length>30&&!w.length,w)}
   await ev(()=>{GA=0});
-  for(const g of[0,1,2]){await ev(g=>{GQ=g},g);const o=await px(ev);ok('cellule '+CT+', cytoplasme, niveau '+g,o.e==0&&o.sd>8&&o.m>4&&o.m<200&&o.GQ==g,o)}
+  for(const g of[0,1,2]){await ev(g=>{GQ=g;AQ=0},g);const o=await px(ev);ok('cellule '+CT+', cytoplasme, niveau '+g,o.e==0&&o.sd>8&&o.m>4&&o.m<200&&o.GQ==g,o)}
   await ev(()=>{GQ=0;goD(CT>2?'myf':'mit')});await pg.waitForTimeout(900);await ev(()=>{for(let i=0;i<60&&AP;i++)apS(1)});await pg.waitForTimeout(900);
-  for(const g of[0,2]){await ev(g=>{GQ=g},g);const o=await px(ev);o.org=await ev(()=>ORG&&ORG.i);ok('cellule '+CT+', intérieur d\'organite, niveau '+g,o.e==0&&o.sd>8&&!!o.org,o)}
+  for(const g of[0,2]){await ev(g=>{GQ=g;AQ=0},g);const o=await px(ev);o.org=await ev(()=>ORG&&ORG.i);ok('cellule '+CT+', intérieur d\'organite, niveau '+g,o.e==0&&o.sd>8&&!!o.org,o)}
   await ev(()=>{GQ=0});
   if(CT==CS[0]){let o=await pg.evaluate(()=>{let s=document.getElementById('st'),i=document.getElementById('inf'),a=getComputedStyle(document.getElementById('ix')).webkitLineClamp;i.click();let b=getComputedStyle(document.getElementById('ix')).display;i.click();
      return{lieu:s.querySelector('b')&&s.querySelector('b').textContent,st:s.textContent,ech:document.getElementById('sb').textContent,larg:parseFloat(document.querySelector('#sb u').style.width),a,b,rx:document.getElementById('rxb').textContent,svg:!!document.querySelector('#rxb svg'),vis:getComputedStyle(document.getElementById('hr')).visibility}});

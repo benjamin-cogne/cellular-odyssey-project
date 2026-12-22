@@ -5,7 +5,8 @@ $('cc').onclick=e=>{let b=e.target.closest('button');if(!b)return;$('ld').textCo
 
 // ================= qualité d'image : automatique (d'après la vitesse mesurée à l'accueil, puis pendant le jeu) ou choisie =================
 let GS='a';try{GS=localStorage.oc_gq||'a'}catch(e){}{let m=location.hash.match(/q([012a])/);if(m)GS=m[1]}
-const gqSet=()=>{hero.stop();GA=GS=='a'?1:0;GQ=GA?hero.tier():+GS},gqShow=()=>{$('gqs').value=GS};
+// qualité automatique : au plus le niveau que cette machine a tenu la dernière fois
+const gqSet=()=>{hero.stop();GA=GS=='a'?1:0;let m=2;try{m=+(localStorage.oc_ga||2)}catch(e){}GQ=GA?min(hero.tier(),m):+GS},gqShow=()=>{$('gqs').value=GS};
 $('gqo').onchange=()=>{GS=$('gqs').value;try{localStorage.oc_gq=GS}catch(e){}};
 // spécimen de l'accueil : celui de la carte survolée
 $('cc').onpointerover=$('cc').onfocusin=e=>{let b=e.target.closest('button');b&&hero.call(b.dataset.b?4:+b.dataset.c,1)};$('cc').onpointerleave=()=>hero.call(null,0);

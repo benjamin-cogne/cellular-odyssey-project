@@ -7,11 +7,11 @@ const PRMc={},PRM=k=>PRMc[k]||(PRMc[k]=(()=>{let[cs,b]=PRD[k],B=Uint8Array.from(
   for(i=0;i<nv;i++,q+=4){V.push([0,1,2].map(k=>(o[k]+B[q+k]*sc)*1e-3));a=B[q+3];c=K(cs[a>>4]);C.push([c[0],c[1],c[2],.3+.7*(a&15)/15])}
   for(i=0;i<nt*3;i++){let x=0,s=0,y;do y=B[q++],x|=(y&127)<<s,s+=7;while(y&128);I.push(x=h-x);h=max(h,x+1)}
   for(i=0;i<nt*3;i+=3){[a,b1,c]=[I[i],I[i+1],I[i+2]];let n=cr(sb(V[b1],V[a]),sb(V[c],V[a]));for(let j of[a,b1,c])N[j]=ad(N[j],n)}
-  N=N.map(nm);const mk=(V,N,C,I)=>mesh(I.map(i=>V[i]),2,0,I.map(i=>N[i]),I.flatMap(i=>C[i])),mn=[0,1,2].map(k=>min(...V.map(v=>v[k]))),ex=max(...[0,1,2].map(k=>max(...V.map(v=>v[k]))-mn[k])),
+  N=N.map(nm);const mk=(V,N,C,I)=>mesh(V,2,0,N,C.flat(),I),mn=[0,1,2].map(k=>min(...V.map(v=>v[k]))),ex=max(...[0,1,2].map(k=>max(...V.map(v=>v[k]))-mn[k])),
   // versions allégées, par regroupement des sommets sur une grille de g cases : dessinées quand la protéine est petite à l'écran
   lo=g=>{let M=new Map,W=[],Y=[],Z=[],J=[],id=V.map((v,i)=>{let k=v.map((x,j)=>(x-mn[j])/ex*g+.5|0).join(),a=M.get(k);if(a==null)M.set(k,a=W.length),W.push([0,0,0,0]),Y.push([0,0,0]),Z.push([0,0,0,0]);for(let j=0;j<3;j++)W[a][j]+=v[j],Y[a][j]+=N[i][j];C[i].forEach((c,j)=>Z[a][j]+=c);W[a][3]++;return a});
     for(let i=0;i<I.length;i+=3){let[a,b,c]=[id[I[i]],id[I[i+1]],id[I[i+2]]];a!=b&&b!=c&&a!=c&&J.push(a,b,c)}
-    return mk(W.map(w=>ml(w,1/w[3])),Y.map(nm),Z.map((z,i)=>z.map(c=>c/W[i][3])),J)},m=mk(V,N,C,I);m.lod=[lo(9),lo(5)];m.ex=ex;
+    return mk(W.map(w=>ml(w,1/w[3])),Y.map(nm),Z.map((z,i)=>z.map(c=>c/W[i][3])),J)},m=mk(V,N,C,I);m.lod=[lo(9),lo(5),lo(3)];m.ex=ex;
   // version très proche : une subdivision de Loop (quatre fois plus de facettes, surface lissée), calculée au premier besoin
   m.hi=()=>{let E=new Map,nb=V.map(()=>[0,0,0,0,0,0,0,0]),ed_=(a,b,c)=>{let k=a<b?a*65536+b:b*65536+a,e=E.get(k);if(e)e.o.push(c);else E.set(k,e={a,b,o:[c]});return e},T=[],W,Y;
     for(let i=0;i<I.length;i+=3){let[a,b,c]=[I[i],I[i+1],I[i+2]];T.push([a,b,c,ed_(a,b,c),ed_(b,c,a),ed_(c,a,b)])}
