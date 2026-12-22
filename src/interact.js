@@ -1,6 +1,6 @@
 // ================= fiches supplémentaires : intérieur des organites =================
 Object.assign(I,{
-mitI:['Matrice mitochondriale','Vous êtes dans la matrice (pH ≈ 7,8), entre les crêtes : cycle de Krebs, β-oxydation, pyruvate déshydrogénase, ADN mitochondrial, mitoribosomes. Les crêtes portent la chaîne respiratoire : complexes I (bleu), II (violet), III (vert), IV (rose) ; les ATP synthases (orange) s\'alignent en dimères sur leurs bords. Points jaunes : électrons ; points blancs : protons ; points verts : ATP. Touchez un complexe pour sa fiche.'],
+mitI:['Matrice mitochondriale','Vous êtes dans la matrice (pH ≈ 7,8), entre les crêtes : cycle de Krebs, β-oxydation, pyruvate déshydrogénase, ADN mitochondrial, mitoribosomes. Les crêtes portent la chaîne respiratoire : complexes I (bleu), II (violet), III (vert), IV (rose) ; les ATP synthases (orange) s\'alignent en dimères sur leurs bords. Points jaunes : électrons ; points blancs : protons ; points verts : ATP. Leurs formes sont celles des structures expérimentales, et leurs proportions, celles mesurées dans le cœur de bœuf. Les crêtes, elles, sont dessinées deux à trois fois plus espacées qu\'en réalité, pour laisser passer le vaisseau. Touchez un complexe pour sa fiche.'],
 crs:['Crête mitochondriale','Repli lamellaire de la membrane interne (lumière ≈ 20 nm), relié à la membrane interne périphérique par d\'étroites jonctions de crêtes tenues par le complexe MICOS. Membrane très riche en protéines (≈ 75 % de sa masse) et en cardiolipine. Les protons pompés s\'accumulent dans la lumière des crêtes : force proton-motrice ≈ 180–200 mV. Les transporteurs mobiles n\'apparaissent pas : ubiquinone dans la membrane, cytochrome c (12 kDa) côté lumière.'],
 c1:['Complexe I — NADH:ubiquinone oxydoréductase','45 sous-unités, ≈ 1 MDa, en forme de L. Bras matriciel : NADH → FMN → chaîne de centres fer-soufre → ubiquinone. Bras membranaire : pompe 4 H⁺ par paire d\'électrons. Sept sous-unités (ND1–ND6, ND4L) sont codées par l\'ADN mitochondrial. Associé à III₂ et IV en « respirasome ». Inhibé par la roténone ; ses déficits donnent le syndrome de Leigh ou la neuropathie optique de Leber.'],
 c2:['Complexe II — succinate déshydrogénase','Quatre sous-unités (SDHA à SDHD), toutes codées par le noyau. Seule enzyme commune au cycle de Krebs et à la chaîne respiratoire : succinate → fumarate, électrons vers le FAD, trois centres fer-soufre puis l\'ubiquinone. Ne pompe aucun proton. Variants SDHx : paragangliomes et phéochromocytomes héréditaires.'],
@@ -10,7 +10,7 @@ c5:['ATP synthase (complexe V) — dimère','Moteur rotatif : les protons traver
 mtd:['Nucléoïde — ADN mitochondrial','Cercle double brin de 16 569 pb compacté par TFAM (≈ 100 nm). 37 gènes : 13 protéines de la chaîne respiratoire, 22 ARNt, 2 ARNr ; code génétique propre (UGA = Trp). Répliqué par la polymérase γ (POLG) et l\'hélicase Twinkle. Hérédité maternelle, hétéroplasmie.'],
 mrb:['Mitoribosome','Ribosome 55S (sous-unités 28S et 39S), plus riche en protéines qu\'en ARN. Arrimé à la membrane interne, il traduit les 13 protéines codées par l\'ADN mitochondrial et les insère directement dans la membrane (OXA1L).'],
 pdh:['Pyruvate déshydrogénase','Complexe géant (≈ 9 MDa, ≈ 45 nm) : E1, cœur E2, E3. Pyruvate + CoA + NAD⁺ → acétyl-CoA + CO₂ + NADH : la porte d\'entrée du cycle de Krebs. Cofacteurs : thiamine pyrophosphate, lipoate, FAD.'],
-rerI:['Lumière du réticulum endoplasmique','Compartiment oxydant et riche en Ca²⁺ (points blancs), large d\'environ 50 nm. Les chaînes naissantes y entrent par le translocon, reçoivent leurs N-glycanes, forment leurs ponts disulfure et se replient avec l\'aide des chaperons, avant de partir vers le Golgi en vésicules COPII. Les protéines mal repliées sont renvoyées au cytosol et dégradées (ERAD).'],
+rerI:['Lumière du réticulum endoplasmique','Compartiment oxydant et riche en Ca²⁺ (points blancs), large d\'environ 50 nm. Les chaînes naissantes y entrent par le translocon, reçoivent leurs N-glycanes, forment leurs ponts disulfure et se replient avec l\'aide des chaperons, avant de partir vers le Golgi en vésicules COPII. Sur la face externe, les ribosomes sont dessinés environ cinq fois moins serrés que dans l\'hépatocyte (≈ 330 par µm²). Les protéines mal repliées sont renvoyées au cytosol et dégradées (ERAD).'],
 tlc:['Translocon Sec61 et chaîne naissante','Le ribosome, côté cytosol, est arrimé au canal Sec61 après ciblage par la SRP. La chaîne entre dépliée ; la signal-peptidase coupe le peptide signal ; l\'oligosaccharyltransférase (violet) greffe en bloc Glc₃Man₉GlcNAc₂ sur les asparagines des motifs N-X-S/T. BiP (orange), une Hsp70, tire et replie la chaîne en consommant de l\'ATP.'],
 cnx:['Calnexine','Lectine chaperon membranaire (la calréticuline est son équivalent soluble). Elle retient les glycoprotéines portant un seul glucose terminal ; l\'UGGT reglucosyle celles qui sont encore mal repliées : c\'est le cycle de contrôle qualité. ERp57 y catalyse les ponts disulfure.'],
 clp:['CLIMP-63','Protéine transmembranaire dont les domaines luminaux en superhélice se font face et maintiennent l\'écartement des deux membranes d\'une citerne (≈ 50 nm).'],
@@ -46,23 +46,25 @@ sc=(p,r,i)=>OC.push({a:p,b:p,r,i,q:p,R:r,sf:1}),
 gly=(P,n,k)=>{let o=pp(n),i,q=P,c=[0x36d,0x36d,0x3b5],m=k==4?['3b5','3b5','3b5']:k>1?['36d']:k?['36d','fd3','a4c']:['36d','fd3','a4c'];     // N-glycane, couleurs SNFG
   for(i=0;i<3;i++)q=ma(q,n,.0011),S(Lx0,q,.0006,K(c[i]));k<4&&S(Lx0,ma(P,o,.0011),.0006,K(0xe33));
   for(let s of[-1,1]){let a=q;S(Lx0,a=ad(a,ml(ad(n,ml(o,s*.9)),.0009)),.0006,K(0x3b5));m.forEach(h=>S(Lx0,a=ad(a,ml(ad(n,ml(o,s*.5)),.0009)),.0006,K(parseInt(h,16))))}};
+const mtG=lcg(808),LX=(k,v)=>LYP(k,'x',{vz0:v||.45,g0:.12,vz:110}),clX=()=>{for(let k in LYs)k.endsWith('x')&&clr(LYs[k])},dPr=dyp('frot',220,{rg:1});      // protéines des intérieurs d'organites ; rotors d'ATP synthase
 function mkMit(m){let q=m.c,x=m.X,a=m.Y,y=m.Z,w=m.s[0],L=m.s[1],k=0,t,n=0;S1=[];S5=[];
   for(t=-L+.1;t<L-.08;t+=.085){let h=w*sqrt(1-t*t/L/L)*.86,c=ma(ma(q,a,t),x,(k++%2?1:-1)*h*.18),r1=h*.8,r2=h*.95,g,s,i,j;cE(OC,c,x,a,y,[r1,.011,r2],'crs');
-    for(g=0;g<TAU;g+=.022/h){let R0=ad(ma(c,x,r1*cos(g)),ml(y,r2*sin(g))),ro=nm(ad(ml(x,r2*cos(g)),ml(y,r1*sin(g))));sc(ma(R0,ro,.008),.011,'c5');          // rangée de dimères d'ATP synthase sur le bord
-      for(s of[-1,1]){let d=nm(ad(ml(ro,.73),ml(a,s*.68))),b=ma(R0,a,s*.004),F=ma(b,d,.0125);S(Lx0,b,.0035,K(0x3a9));Cy(Lxc,b,F,.0012,K(0x9a8));S(Lx0,F,.005,K(0xfa3));S5.push([b,F,d])}}
+    for(g=0;g<TAU;g+=.0145/h){let R0=ad(ma(c,x,r1*cos(g)),ml(y,r2*sin(g))),ro=nm(ad(ml(x,r2*cos(g)),ml(y,r1*sin(g))));sc(ma(R0,ro,.008),.011,'c5');          // rangée de dimères d'ATP synthase sur le bord
+      for(s of[-1,1]){let d=nm(ad(ml(ro,.73),ml(a,s*.68))),b=ma(R0,a,s*.004),F=ma(b,d,.0125);pro(LX('f1'),b,d,a);pro(LX('fst'),b,d,a);S5.push([b,F,d,a])}}
     for(s of[-1,1])for(i=-6;i<7;i++)for(j=-6;j<7;j++){let u=i*.045+rr(-.012,.012),v=j*.045+rr(-.012,.012),e=1-(u/r1)**2-(v/r2)**2;if(e<.3)continue;
       let P0=ad(ad(ma(c,x,u),ml(y,v)),ml(a,s*.011*sqrt(e))),N=ml(a,s),g=rr(0,TAU),e1=ad(ml(x,cos(g)),ml(y,sin(g))),e2=cr(N,e1),o=(d1,d2,dn)=>ad(ad(ma(P0,e1,d1),ml(e2,d2)),ml(N,dn));
-      if(n++%5==4){S(Lx0,o(0,0,.003),.0036,K(0xa7d));S(Lx0,o(0,0,.008),.0028,K(0xc9e));sc(o(0,0,.005),.006,'c2');continue}                          // complexe II
-      for(let d of[-.004,.004,.012])S(Lx0,o(d,0,.001),.0038,K(0x48d));for(let d of[.006,.0115,.017])S(Lx0,o(-.006,0,d),.0036,K(0x6af));sc(o(0,0,.008),.012,'c1');     // complexe I en L
-      for(let d of[-.003,.003])S(Lx0,o(.004,.0085+d,.003),.0042,K(0x5b6));sc(o(.004,.0085,.003),.0065,'c3');S(Lx0,o(.013,.009,.0015),.0036,K(0xd67));sc(o(.013,.009,.0015),.005,'c4');
-      S1.push([o(-.006,0,.019),o(-.006,0,.002),o(.004,.0085,.004),o(.013,.009,.004),N])}}
+      if(n++%5==4){pro(LX('c2'),P0,N,e1);sc(o(0,0,.005),.006,'c2');continue}
+      {let L=mtG,q=(u,v)=>{let e=1-(u/r1)**2-(v/r2)**2;return e>.12&&ad(ad(ma(c,x,u),ml(y,v)),ml(a,s*.011*sqrt(e)))};for(let k=0;k<4;k++){let w=g+1.7+k*1.15+L.R()*.3,l=.0245+.004*L.R(),C=q(u+l*cos(w),v+l*sin(w));C&&(pro(LX(k==3?'c2':'c4'),C,N,L.rd()),k&1&&sc(C,.006,k==3?'c2':'c4'))}}      // complexes IV et II libres : le complexe IV est environ six fois plus abondant que le I, le II aussi abondant (Schägger 2001)                          // complexe II
+      pro(LX('c1'),P0,N,e1);sc(o(0,0,.008),.012,'c1');     // complexe I en L
+      pro(LX('c3'),o(.004,.014,0),N,e1);sc(o(.004,.014,.003),.0075,'c3');pro(LX('c4'),o(.0185,.0125,0),N,e1);sc(o(.0185,.0125,.0015),.006,'c4');
+      S1.push([o(-.006,0,.019),o(-.006,0,.002),o(.004,.014,.004),o(.0185,.0125,.004),N])}}
   for(k=0;k<34;k++){let j=floor(rr(1,(2*L-.2)/.085-1)),tt=-L+.1+.085*(j+.5),h=w*sqrt(1-tt*tt/L/L)*.6,g=rr(0,TAU),r=h*sqrt(R()),c=ad(ad(ma(q,a,tt),ml(x,r*cos(g))),ml(y,r*sin(g)));
     if(k<3){for(let i=0;i<60;i++){let f=i/60*TAU;S(Lx0,ad(ad(ma(c,x,.035*cos(f)*(1+.3*sin(5*f))),ml(y,.035*sin(f)*(1+.3*cos(3*f)))),ml(a,.012*sin(7*f))),.003,K(0xfe6))}sc(c,.04,'mtd')}
-    else if(k<9)S(Lx1,c,.021,K(0x9c6)),sc(c,.022,'pdh');else S(Lx1,c,.011,K(0xdb8)),S(Lx1,ma(c,x,.011),.008,K(0xa86)),sc(c,.014,'mrb')}
+    else if(k<9)S(Lx1,c,.021,K(0x9c6)),sc(c,.022,'pdh');else pro(LX('mrb',.5),c,rP(k),rP(k+5)),sc(c,.014,'mrb')}
   return ma(q,a,-L+.1+.085*(floor((L-.1)/.085)+.5))}
-function mkER(m){let{c,X,Y,Z}=m,i,k;
+function mkER(m){let{c,X,Y,Z}=m,i,k;m.lk=ma(c,Z,.4);
   for(i=0;i<300;i++){let s=i%2?1:-1,g=rr(0,TAU),r=.44*sqrt(R()),h=.026*sqrt(1-r*r/.23),P0=ad(ad(ma(c,X,r*cos(g)),ml(Z,r*sin(g))),ml(Y,s*h)),n=ml(Y,-s),ty=i%5;
-    if(ty<2){S(Lx0,P0,.003,K(0x4cd));S(Lx0,ma(P0,X,.006),.004,K(0xa7d));S(Lx1,ma(P0,n,-.017),.0125,K(0xdc9));S(Lx1,ma(P0,n,-.03),.009,K(0xa97));     // translocon, OST, ribosome côté cytosol
+    if(ty<2){S(Lx0,P0,.003,K(0x4cd));S(Lx0,ma(P0,X,.006),.004,K(0xa7d));pro(LX('r60',.5),ma(P0,n,-.0185),n,rP(i));pro(LX('r40',.5),ma(P0,n,-.0185),n,rP(i));     // translocon, OST, ribosome côté cytosol
       let q=P0,l=rr(6,16)|0,d=rd();for(k=0;k<l;k++)q=ad(q,ml(nm(ad(n,ml(d,.7*sin(k*.9)))),.0011)),S(Lx0,q,.0007,K(0xeee)),k==4&&!ty&&gly(q,d,4);
       S(Lx0,ma(q,d,.003),.003,K(0xf93));sc(ma(P0,n,.008),.01,'tlc')}
     else if(ty==2)Cy(Lxc,P0,ma(P0,n,.006),.0008,K(0x7c9)),S(Lx0,ma(P0,n,.0075),.0028,K(0x7c9)),sc(ma(P0,n,.006),.005,'cnx');
@@ -88,11 +90,11 @@ function btT(){if(RX||NX||SX)return;$('csb').style.display=KMS.length>1&&go&&!PM
   $('pmb').style.display=go&&!PM&&!ORG&&!AP&&reg>1&&(ln(p)<GR-.5||TG.U&&ds(p,TG.C)<TG.Rl+.5)?'block':'none'}
 $('ent').onclick=()=>{if(AP)return;pinT=0;
   if(ORG){let o=ORG,d=sb(p,o.c),h=dt(d,o.Y),B=o.i=='nol'?ma(NOL,nm(d),1.14):o.i=='mit'||o.cy?ad(ma(o.c,o.Y,h),ml(ln(sb(d,ml(o.Y,h)))>1e-5?nm(sb(d,ml(o.Y,h))):o.X,o.s[0]+(o.cy?.16:.12))):ma(p,o.Y,(h<0?-1:1)*(o.s[1]+.07)-h);ORG=0;OC=[];dO.n=0;fly(B,.02)}
-  else if(eC){let o=eC,e=ENT[o.i];[Lx0,Lx1,Lxc,Lxa].forEach(clr);OC=[];let B=e[2](o);fin();o.zm=o.zx||e[0]*(o.i=='nol'?3:2);dO.c=o.c;ORG=o;fly(B,e[0],()=>say(e[3],9))}};
+  else if(eC){let o=eC,e=ENT[o.i];[Lx0,Lx1,Lxc,Lxa].forEach(clr);clX();OC=[];let B=e[2](o);fin();o.zm=o.zx||e[0]*(o.i=='nol'?3:2);dO.c=o.c;ORG=o;fly(B,e[0],()=>{if(o.lk)f=nm(sb(o.lk,p)),u=nm(ma(o.Y,f,-dt(o.Y,f))),cf=f,cu=u;say(e[3],9)},o.lk)}};
 function oT(){dO.n=0;dO.c=p;if(ORG&&ORG.i=='mit'&&!AP){let i,s,f,q,n=0;                    // animation : électrons, protons, ATP près du vaisseau
     for(i=0;i<S1.length&&n<700;i++){s=S1[i];if(ds(s[1],p)>.09)continue;f=(sT*.7+i*.37)%1;q=f<.3?lp(s[0],s[1],f/.3):f<.65?lp(s[1],s[2],(f-.3)/.35):lp(s[2],s[3],(f-.65)/.35);dS(dO,q,.0009,[3,2.5,.3,1]);
       for(let k=1;k<4;k++)dS(dO,ma(s[k],s[4],.012*(1-(f*2+k*.3)%1)),.0006,[2.2,2.6,3,1]),n+=1}
-    for(i=0;i<S5.length&&n<850;i++){s=S5[i];if(ds(s[1],p)>.09)continue;f=(sT*.9+i*.61)%1;dS(dO,lp(s[0],s[1],f),.0006,[2.2,2.6,3,1]);dS(dO,ma(s[1],s[2],.006+.016*f),.0012,[.5,3,.8,1]);n+=2}}
+    for(i=0;i<S5.length&&n<850;i++){s=S5[i];if(ds(s[1],p)>.09)continue;f=(sT*.9+i*.61)%1;{let X=nm(ma(s[3],s[2],-dt(s[3],s[2])));dPS(dPr,s[0],s[2],rot(X,s[2],sT*3+i))}dS(dO,lp(s[0],s[1],f),.0006,[2.2,2.6,3,1]);dS(dO,ma(s[1],s[2],.006+.016*f),.0012,[.5,3,.8,1]);n+=2}}
   dO.n&&up(dO)}
 
 // ================= « Je suis l'ARN polymérase II » : transcription guidée du gène de la cellule =================

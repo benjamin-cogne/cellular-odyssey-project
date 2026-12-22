@@ -171,4 +171,4 @@ $('wyb').onclick=()=>{if(!go||reg||ct>=0||PM||RX||NX||SX||AP)return;$('pm').styl
   $('pmo').innerHTML=rxBtn('Clathrine : '+I.tfr[0],'Wc')+rxBtn('Cavéole','Sgwv')+rxBtn('Macropinocytose','Sgwm')+(CT==2?rxBtn('Endocytose ultrarapide (synapse)','Sgwu'):'')+rxBtn('Récepteurs de la surface','Sgwr')+rxBtn('Fermer','Sx')};
 {const h0=$('pmo').onclick;$('pmo').onclick=e=>{let b=e.target.closest('button');if(!b||b.dataset.r!='Wc')return h0(e);$('pm').style.display='none';$('gui').onclick()}}
 {const b0=btT;let hi=0;btT=()=>{b0();if(RX||NX||SX)return;let v=go&&!reg&&ct<0&&!AP&&!PM&&!(LU&&LU.bbb)&&ds(p,e0)<5;$('wyb').style.display=v?'block':'none';
-  v&&!hi&&ds(p,e0)<1.2&&(hi=1,say('Surface de la cellule : le bouton « ⇲ Voies d\'entrée » propose plusieurs façons d\'entrer et montre les récepteurs.',8))}}
+  v&&!hi&&ds(p,e0)<1.2&&sayT<=0&&(hi=1,say('Surface de la cellule : le bouton « ⇲ Voies d\'entrée » propose plusieurs façons d\'entrer et montre les récepteurs.',8))}}

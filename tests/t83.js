@@ -1,6 +1,7 @@
-const {open}=require('./tl.js');
+const {open,sortir}=require('./tl.js');
 (async()=>{const {b,pg,errs}=await open(1,{file:'index.html',vp:{width:844,height:390},mobile:1});
  await pg.keyboard.down('Space');await pg.waitForFunction(()=>/Liaison/.test(document.getElementById('cap').textContent),null,{timeout:400000});await pg.keyboard.up('Space');
+ await sortir(pg);
  await pg.waitForFunction(()=>document.getElementById('rxb').style.display=='block',null,{timeout:500000});
  await pg.click('#rxb');console.log('menu:',await pg.evaluate(()=>document.getElementById('pmt').textContent+' | '+document.getElementById('pmo').textContent));
  await pg.click('#pmo button[data-r="pgly"]');await pg.click('#pmo button[data-r="l1gly"]');await pg.waitForTimeout(4000);

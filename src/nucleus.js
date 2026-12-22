@@ -20,8 +20,8 @@ body(6,.14,q=>{S(Lan,q,.14,K(0xe6b,.3));cS(NU,q,.14,'pml',{sf:1,hb:1});         
   for(let i=0;i<26;i++){let d=rd();S(Lnb,ma(q,d,.13),.016,K(0xe6b));i%4||cS(NU,ma(q,d,.13),.024,'pml',{sf:1})}
   for(let i=0;i<9;i++){let c=ma(q,rd(),.08*cbrt(R()));S(Lnb,c,.011,K(0xa37));S(Lnb,ma(c,rd(),.01),.005,K(0xfe8));i%2||cS(NU,c,.02,'pmc',{sf:1})}});
 for(let i=0;i<4;i++){let s=SPL[1+i*4],q,k=0;do q=ma(s[0],rd(),s[1]+.13);while((ds(q,Nc)>Rn-.4||EX.some(e=>e[0]!=s[0]&&ds(e[0],q)<e[1]+.1))&&k++<80);EX.push([q,.1]);          // paraspeckles : ARN NEAT1 en épingles, extrémités en surface
-  cS(NU,q,.09,'psp',{sf:1,hb:1});S(Lan,q,.09,K(0x9d5,.22));
-  for(let j=0;j<16;j++){let d=rd(),e=nm(ad(d,ml(rd(),.6))),m=ma(q,nm(ad(d,e)),.03);Cy(Lnbc,ma(q,d,.085),m,.0028,K(0xad4));Cy(Lnbc,m,ma(q,e,.085),.0028,K(0xad4));S(Lnb,m,.009,K(0x5a3));j%3||cS(NU,m,.02,'nea',{sf:1})}}
+  cS(NU,q,.165,'psp',{sf:1,hb:1});S(Lan,q,.165,K(0x9d5,.22));
+  for(let j=0;j<16;j++){let d=rd(),e=nm(ad(d,ml(rd(),.6))),m=ma(q,nm(ad(d,e)),.055);Cy(Lnbc,ma(q,d,.155),m,.004,K(0xad4));Cy(Lnbc,m,ma(q,e,.155),.004,K(0xad4));S(Lnb,m,.015,K(0x5a3));j%3||cS(NU,m,.03,'nea',{sf:1})}}
 const CBP=NU.find(o=>o.i=='cb').a;
 // territoires chromosomiques (46,XX) : chaque chromosome est une fibre continue, 1 nœud par Mb
 const CHR=[248,242,198,190,182,171,159,145,138,134,135,133,114,107,102,90,83,80,59,64,47,51,156],
@@ -72,10 +72,12 @@ for(let[c,i,d]of XB)S(Lg,ma(CN[c].p[i],d,.07),.012,[2.5,.5,1.2,1]);
   for(i=0;i<NPS.rim/26;i++){d=L.rd();x=pp(d);y=cr(d,x);r=NPS.rs*(.1+.08*L.R());El(Lrim,ma(NOL,d,1.03),ml(x,r),ml(y,r),ml(d,.045),[.34,.24,.52,1]);i%3||cS(NU,ma(NOL,d,1.06),r*.8,'nhc',{sf:1})}}
 if(!CT)for(let[c,m]of[[10,26],[11,26],[0,149],[1,149]]){let q=ma(CN[c].p[m],rd(),.08);S(Lan,q,.07,K(0x6c9,.35));cS(NU,q,.07,'hlb',{sf:1});          // corps des locus d'histones : 6p22 (HIST1) et 1q21 (HIST2)
   for(let j=0;j<10;j++)S(Lnb,ma(q,rd(),.06*cbrt(R())),.008,K(j%3?0x6c9:0xfd6))}
-const bcol=(ci,mb,xi)=>{let l=.56,b=bnd(ci,mb),g;
+// teintes des 23 territoires : réparties à l'angle d'or, pour que deux numéros voisins ne se ressemblent pas ; saturation contenue
+const chu=ci=>(.02+ci*.381966)%1,
+bcol=(ci,mb,xi)=>{let l=.56,b=bnd(ci,mb),g;
   if(b){g=b[3];if(g=='acen')return[.95,.2,.3,1];if(g[1]=='v'||g[0]=='s')return[.45,.5,.6,1];l=g=='gneg'?.68:.62-.4*(+g.slice(4)||100)/100}
-  return hs(ci/23,xi?.3:.7,cl((xi?l*.6:l)+NPS.lt,.08,.9))},
-tcol=(ci,xi,B)=>hs(ci/23,xi?.3:.62,cl((B?.36:.52)+NPS.lt,.1,.85)),      // couleur du territoire vu de loin
+  return hs(chu(ci),xi?.18:.52,cl((xi?l*.6:l)+NPS.lt,.14,.86))},
+tcol=(ci,xi,B)=>hs(chu(ci),xi?.15:.42,cl((B?.4:.56)+(ci%3-1)*.05+NPS.lt,.16,.82)),      // couleur du territoire vu de loin
 cat=(a,b,c,d,t)=>a.map((_,i)=>.5*(2*b[i]+(c[i]-a[i])*t+(2*a[i]-5*b[i]+4*c[i]-d[i])*t*t+(3*b[i]-a[i]-3*c[i]+d[i])*t*t*t));
 // De loin (Lkf), chaque chromosome est un nuage de la couleur de son territoire, comme dans une peinture chromosomique. De près (Lk, Lkj), le nuage laisse place à la fibre :
 // fine et claire là où la chromatine est ouverte (A), épaisse, sombre et grumeleuse là où elle est compacte (B), rouge et étranglée au centromère.
@@ -98,25 +100,32 @@ gol=(g,a)=>{let[s1,,s2]=fr(a);occ.push([g,.8]);          // pile de Golgi : 5 ci
 mito=(q,a,L,w)=>{let[x,,y]=fr(a),k=0;El(La,q,ml(x,w),ml(a,L),ml(y,w),K(0xe64,.4));cE(CY,q,x,a,y,[w,L,w],'mit');
   for(let t=-L+.1;t<L-.08;t+=.085){let h=w*sqrt(1-t*t/L/L)*.86;El(Lcs,ma(ma(q,a,t),x,(k++%2?1:-1)*h*.18),ml(x,h*.8),ml(a,.011),ml(y,h*.95),K(0xb53))}
   S(Lv,ma(q,a,rr(-.5,.5)*L),.035,K(0xfe6));S(Lv,ma(q,a,rr(-.5,.5)*L),.035,K(0xfe6))},
+rrG=lcg(4242),RERN=74,      // ribosomes ajoutés par citerne : environ 70 par µm², contre 334 mesurés dans le foie de rat (Weibel 1969) ; au-delà, l'image ralentirait
 rerP=(d,rb)=>{let[x,,y]=fr(d),g=.82/rb;occ.push([ma(Nc,d,rb+.2),1]);          // pile de 3 citernes de RE rugueux, ribosomes sur les deux faces
   for(let k=0;k<3;k++)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){let dd=nm(ad(ad(d,ml(x,a*g)),ml(y,b*g))),c=ma(Nc,dd,rb+k*.22),[u,,v]=fr(dd);
     Dk(c,ml(u,.48),ml(dd,.028),ml(v,.48),K(0x47b));cE(CY,c,u,dd,v,[.48,.028,.48],'rer');
-    for(let m=0;m<26;m++){let g=rr(0,TAU),r=.44*sqrt(R());S(Lr,ad(ad(ma(c,u,r*cos(g)),ml(v,r*sin(g))),ml(dd,(m%2?1:-1)*(.028*sqrt(1-r*r/.23)+.011))),.0115,K(0xcb8))}}},
+    for(let m=0;m<26;m++){let g=rr(0,TAU),r=.44*sqrt(R());let s=m%2?1:-1;ribo(ad(ad(ma(c,u,r*cos(g)),ml(v,r*sin(g))),ml(dd,s*(.028*sqrt(1-r*r/.23)+.0165))),ml(dd,-s),rP(m))}
+    for(let m=0,L=rrG;m<RERN;m++){let g=L.R()*TAU,r=.45*sqrt(L.R()),s=m%2?1:-1;ribo(ad(ad(ma(c,u,r*cos(g)),ml(v,r*sin(g))),ml(dd,s*(.028*sqrt(1-r*r/.23)+.0165))),ml(dd,-s),rP(m*7))}}},
 pgl=q=>{let a=rd(),[x,,y]=fr(a);cS(CY,q,.045,'rib',{sf:1});          // polysome libre : 5 ribosomes en spirale
-  for(let k=0;k<5;k++){let g=k*1.2,c=ad(ad(ma(q,a,k*.012-.024),ml(x,cos(g)*.03)),ml(y,sin(g)*.03)),o=nm(sb(c,q));S(Lr,c,.0125,K(0xdc9));S(Lr,ma(c,o,-.012),.009,K(0xa97))}},
+  for(let k=0;k<5;k++){let g=k*1.2,c=ad(ad(ma(q,a,k*.012-.024),ml(x,cos(g)*.03)),ml(y,sin(g)*.03)),o=nm(sb(c,q));ribo(ma(c,o,.004),o,a)}},
 mtl=pts=>{for(let k=0;k<10;k++)Cy(Lt,pts[k],pts[k+1],.0125,K(0x7c6)),cC(CY,pts[k],pts[k+1],.0125,'mt');MT.push(pts)};
 occ.push([CS,.5]);
-{let ctr=(c,a)=>{let[x,,y]=fr(a);for(let k=0;k<9;k++)for(let m=0;m<3;m++){let h=k*TAU/9+m*.26,q=ad(ma(c,x,cos(h)*(.085+m*.021)),ml(y,sin(h)*(.085+m*.021)));Cy(Lt,ma(q,a,-.21),ma(q,a,.21),.0115,K(0x8d6))}};
- ctr(ma(CS,a1,-.05),a1);ctr(ad(ma(CS,a1,.3),ml(cD,.05)),a2);S(La,CS,.45,K(0xbd8,.14));cS(CY,CS,.38,'cen');
+{let ctr=(c,a)=>{let[x,,y]=fr(a);for(let k=0;k<9;k++)for(let m=0;m<3;m++){let h=k*TAU/9+m*.26,q=ad(ma(c,x,cos(h)*(.072+m*.018)),ml(y,sin(h)*(.072+m*.018)));Cy(Lt,ma(q,a,-.21),ma(q,a,.21),.0115,K(0x8d6))}};
+ ctr(ma(CS,a1,-.05),a1);ctr(CT>2?ad(ma(CS,a1,-.9),ml(a2,.8)):ad(ma(CS,a1,-.17),ml(a2,.37)),a2);CT>2||S(La,CS,.45,K(0xbd8,.14));      // le centriole fils part de la paroi du centriole père ; dans le cardiomyocyte adulte ils sont séparés
+ cS(CY,CS,.38,'cen');
  if(CT<2)for(let s=0;s<(CT?5:3);s++){let g=ad(ma(CS,cD,s<3?.25:-2*Rn-2.2),ad(ml(a1,cos(s*2.1+.5)*1.05),ml(a2,sin(s*2.1+.5)*1.05)));gol(g,nm(sb(Nc,g)))}      // Golgi près du centrosome
  else if(CT>2)for(let s=0;s<4;s++){let x=pp(A0),g=ad(ma(Nc,A0,(s<2?1:-1)*(Rn+1.25)),ml(ad(ml(x,cos(s*3.1)),ml(cr(A0,x),sin(s*3.1))),1.1));gol(g,nm(sb(Nc,g)))}      // cardiomyocyte : aux deux pôles du noyau
  else for(let s=0;s<6;s++){let x=pp(A0),g=ma(Nc,ad(ml(x,cos(s*1.05)),ml(cr(A0,x),sin(s*1.05))),Rn+1.15);gol(g,nm(sb(Nc,g)))}}                              // neurone : couronne périnucléaire
-for(let i=0;i<CF.mt;i++){let d=rd(),b=ma(Cc,d,Rc-.1),a=ma(CS,nm(sb(b,CS)),.3),m=lp(a,b,.5),pts=[],k,t;       // microtubules rayonnant du centrosome
+if(CT>2){let[x,,y]=fr(A0),L=lcg(61),H=[];      // cardiomyocyte : l'enveloppe du noyau sert de centre organisateur ; les microtubules l'entourent puis filent dans l'axe, entre les myofibrilles
+  for(let i=-3;i<4;i++)for(let j=-3;j<4;j++){let a=(i+(j&1)*.5)*1.45+.72,b=j*1.256+.42;(i+j)&1||hypot(a,b)<4.2&&H.push([a,b])}
+  for(let i=0;i<CF.mt*2;i++){let g=i&1?1:-1,[a,b]=H[(i>>1)%H.length],ds_=(s,o=0)=>ad(ma(Cc,A0,g*s),ad(ml(x,a+o),ml(y,b+o))),d=nm(ad(ml(L.rd(),.9),ad(ml(x,a*.5),ml(y,b*.5)))),e=8+16*L.R(),pts=[ma(Nc,d,Rn+.05)],k;
+    for(k=1;k<4;k++)pts.push(ma(Nc,nm(ad(ml(d,1-k*.22),ml(A0,g*k*.42))),Rn+.1+.12*k));for(k=0;k<7;k++)pts.push(ds_(Rc-1.5+k*e/6,.03*sin(k*2+i)));mtl(pts)}}
+else for(let i=0;i<CF.mt;i++){let d=rd(),b=ma(Cc,d,Rc-.1),a=ma(CS,nm(sb(b,CS)),.3),m=lp(a,b,.5),pts=[],k,t;       // microtubules rayonnant du centrosome
   if(ds(m,Nc)<Rn+1)m=ma(Nc,nm(sb(m,Nc)),Rn+1.4);let c=sb(ml(m,2),ml(ad(a,b),.5));
   for(k=0;k<11;k++)t=k/10,pts.push(ad(ad(ml(a,(1-t)**2),ml(c,2*t*(1-t))),ml(b,t*t)));
   pts.some(q=>ds(q,Nc)<Rn+.3)||mtl(pts)}
 for(let i=0;i<CF.rer[0];i++){let d;do d=rd();while(dt(d,cD)>.5);rerP(d,Rn+.3)}
-for(let i=0;i<CF.rer[1];i++)rerP(rd(),rr(Rn+1.4,Rc-ln(CF.of)-2.3));
+for(let i=0;i<CF.rer[1];i++)rerP(CT>2?nm(ad(ml(A0,i&1?1:-1),ml(rd(),.35))):rd(),rr(Rn+1.4,Rc-ln(CF.of)-2.3));
 for(let i=0;i<CF.mit;i++){let L=rr(.6,1.1),w=rr(.2,.28),q=cyp(L*.9);q&&(occ.push([q,L*.9]),mito(q,rd(),L,w))}
 const org=(n,a,b,f)=>{for(let i=0;i<n;i++){let r=rr(a,b),q=cyp(r);q&&(occ.push([q,r]),f(q,r))}};
 org(CF.lys,.15,.3,(q,r)=>{S(Lo,q,r,K(0x8b4));cS(CY,q,r,'lys')});
@@ -131,8 +140,8 @@ org(70,.03,.05,(q,r)=>{S(Lv,q,r,K(0xfc6));cS(CY,q,r,'ves')});
 for(let i=0;i<CF.pol;i++){let q=cyp(.07);q&&pgl(q)}
 
 // ================= le vaisseau (dessin original) =================
-El(Lsh,[0,0,0],[.2,0,0],[0,.15,0],[0,0,.5],K(0xeee));El(Lsh,[0,-.05,-.02],[.21,0,0],[0,.11,0],[0,0,.42],K(0xf72));
-S(Lsha,[0,.1,.12],.15,K(0x9df,.35));S(Lsh,[0,.11,.1],.065,K(0xfd4));S(Lsh,[0,.115,.15],.035,K(0x234));
-El(Lsh,[0,.17,-.3],[.012,0,0],[0,.1,0],[0,0,.12],K(0xf72));S(Lsh,[0,0,-.47],.08,[2.5,1.5,.4,1]);S(Lsh,[0,-.02,.49],.035,[3,3,2,1]);
-for(let s of[-1,1])El(Lsh,[s*.27,-.03,-.12],[.06,0,0],[0,.06,0],[0,0,.22],K(0x47a)),Cy(Lshc,[s*.14,0,-.1],[s*.25,-.03,-.1],.02,K(0x999)),S(Lsh,[s*.27,-.03,-.34],.045,[.4,2,2.5,1]);
-
+// x : droite, y : haut, z : avant. Coque et nacelles de révolution, verrière, ailettes, tuyères, phares.
+{const zf=(L,p,k=1)=>El(L,p,[k,0,0],[0,0,1],[0,-k,0],K(0xfff));zf(Lhu,[0,0,0]);for(let s of[-1,1])zf(Lhn,[s*.235,-.035,-.13]);}
+El(Lsha,[0,.078,.15],[.098,0,0],[0,.092,.02],[0,-.03,.2],K(0x7cf,.42));El(Lsh,[0,.085,.13],[.05,0,0],[0,.045,0],[0,0,.09],[.12,.16,.2,1]);S(Lsh,[-.022,.118,.19],.011,[.4,2.6,2.2,1]);S(Lsh,[.022,.118,.19],.011,[2.8,1.6,.3,1]);
+for(let s of[-1,1])El(Lsh,[s*.165,-.028,-.12],[.09,-s*.012,-s*.045],[.0015,.011,0],[0,0,.085],K(0xdee)),S(Lsh,[s*.235,-.035,-.325],.03,[.4,2.2,2.8,1]),S(Lsh,[s*.235,-.035,.055],.012,[2.6,2.8,3,1]),El(Lsh,[s*.09,.1,-.36],[.05*s,.055,-.03],[-.007*s,.006,0],[0,0,.055],K(0xf93));
+S(Lsh,[0,0,-.452],.05,[2.6,1.4,.35,1]);S(Lsh,[0,-.075,.43],.022,[3,3,2.4,1]);

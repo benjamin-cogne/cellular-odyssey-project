@@ -21,7 +21,7 @@ per:['Peroxysome','Simple membrane, pas d\'ADN. β-oxydation des acides gras à 
 end:['Endosome précoce','Compartiment de tri tubulo-vésiculaire (pH ≈ 6, Rab5). C\'est ici que le fer quitte la transferrine ; les récepteurs repartent vers la surface par les tubules de recyclage (Rab4, Rab11).'],
 mvb:['Endosome tardif — corps multivésiculaire','Les complexes ESCRT font bourgeonner vers l\'intérieur des vésicules de ≈50 nm chargées de récepteurs à éliminer. Il fusionne avec un lysosome — ou avec la membrane plasmique en libérant des exosomes : c\'est ainsi que le réticulocyte se débarrasse de TfR1.'],
 ne:['Enveloppe nucléaire',"Deux bicouches séparées par l'espace périnucléaire (30–50 nm), qui se rejoignent au bord de chaque pore. L'externe prolonge le RE et porte des ribosomes ; l'interne a ses protéines propres (LBR, émerine, LAP2, MAN1, SUN1/2) et repose sur la lamina. À chaque mitose, CDK1 phosphoryle lamines et nucléoporines : l'enveloppe se défait, puis se reforme autour des chromosomes en télophase."],
-npc:['Pore nucléaire (NPC)','≈110–120 MDa, une trentaine de nucléoporines en symétrie d\'ordre 8 : anneaux cytoplasmique, interne et nucléaire, filaments cytoplasmiques, panier nucléaire. Diamètre externe ≈120 nm ; canal central ≈40 nm empli de nucléoporines FG désordonnées. Diffusion libre jusqu\'à ≈40 kDa ; au-delà, importines/exportines et gradient Ran-GTP. Le vaisseau doit mesurer ≤ 40 nm.'],
+npc:['Pore nucléaire (NPC)','≈110–120 MDa, une trentaine de nucléoporines en symétrie d\'ordre 8 : anneaux cytoplasmique, interne et nucléaire, filaments cytoplasmiques, panier nucléaire. Diamètre externe ≈120 nm ; canal central empli de nucléoporines FG désordonnées, large de ≈55 à 60 nm dans la cellule intacte et de ≈40 nm sur les enveloppes isolées. Diffusion libre jusqu\'à ≈40 kDa ; au-delà, importines/exportines et gradient Ran-GTP. Le vaisseau doit mesurer ≤ 40 nm.'],
 nuc:['Nucléoplasme','Canaux interchromatiniens où diffusent ARN, facteurs de transcription et d\'épissage. 46 chromosomes décondensés (interphase) : 6,1 milliards de paires de bases, soit ≈2 m d\'ADN dans un noyau de 8 µm.'],
 chr:['','Chaque chromosome est une fibre continue repliée dans son propre territoire (1 nœud par mégabase, repliement schématique). Les teintes suivent les bandes G quand l\'API UCSC répond : claires = bandes R riches en gènes, sombres = bandes G, rouge = centromère. Les chromosomes riches en gènes (17, 19, 22) sont plutôt au centre du noyau, les pauvres (4, 13, 18) en périphérie.'],
 xi:['Corps de Barr — X inactif','Caryotype 46,XX : l\'un des deux X est inactivé au hasard dans chaque cellule (lyonisation). Le long ARN non codant XIST (points roses) recouvre le chromosome en cis et recrute PRC2 (H3K27me3) : chromatine compacte plaquée contre l\'enveloppe.'],
@@ -93,20 +93,25 @@ cS=(l,p,r,i,x)=>l.push(Object.assign({a:p,b:p,r,i,q:p,R:r},x)),
 cC=(l,a,b,r,i)=>l.push({a,b,r,i,q:lp(a,b,.5),R:ds(a,b)/2+r}),
 cE=(l,c,X,Y,Z,s,i)=>l.push({e:1,c,X,Y,Z,s,i,q:c,R:max(s[0],s[1],s[2])}),
 free=(p,r)=>occ.every(o=>ds(o[0],p)>o[1]+r),
-cyp=(r,x=0)=>{for(let i=0;i<300;i++){let p=ma(Cc,rd(),Rc*cbrt(R()));if(ds(p,Cc)<Rc-r-.15&&ds(p,Nc)>Rn+r+.15+x&&free(p,r))return p}};
+// cardiomyocyte : les organites du centre tiennent dans un fuseau dans l'axe de la cellule, entouré de myofibrilles
+cyp=(r,x=0)=>{for(let i=0;i<300;i++){let p=ma(Cc,rd(),Rc*cbrt(R()));if((CT<3||ln(ma(sb(p,Cc),A0,-dt(sb(p,Cc),A0)))<4.55-r)&&ds(p,Cc)<Rc-r-.15&&ds(p,Nc)>Rn+r+.15+x&&free(p,r))return p}};
 PRC.forEach(([d,r,l,k],i)=>SH.push({a:ma(Cc,d,Rc-r-.2),b:i||CT>2?ma(Cc,d,Rc+l-r):Cb,R:r,k,d}));CT==2&&SH.push({c:Cb,R:Rb,k:'btn'});
 
 // ---- couches
 // rg : 1 = décor cytoplasmique, 2 = intérieur du noyau, 3 = noyau vu de loin ; ex : visible depuis l'extérieur de la cellule
 const Lmem=Ly(M5,1e9,0,{al:1,G:1,two:1,ex:1,rg:1}),Lhd=Ly(MO,.22,.03,{G:1,ex:1,rg:1}),Lpr=Ly(M1,2.5,.4,{ex:1,rg:1}),Lmt=Ly(MW,1e9,0,{al:1,ex:1,rg:1}),Lox=Ly(M1,40,4,{ex:1,rg:1}),Lox0=Ly(M0,14,3,{ex:1,rg:1}),Loxc=Ly(MC,40,4,{ex:1,rg:1}),Lprc=Ly(MD,.7,.4,{ex:1,rg:1}),
 Lves=Ly(M3,1e9,0,{al:1,G:2,z0:1,two:1,ex:1}),Lcg=Ly(MC,1e9,0,{G:2,z0:1,ex:1}),Lcr=Ly(M1,1e9,0,{G:2,z0:1,ex:1}),
-Lo=Ly(M2,60,4,{rg:1}),Lo1=Ly(M2,2.2,2,{rg:1}),Lo0=Ly(M1,60,2,{nl:Lo1,rg:1}),Lcs=Ly(M1,3.5,2,{rg:1}),La=Ly(M2,60,4,{al:1,rg:1}),Lt=Ly(MC,25,4,{rg:1}),Lmf=Ly(MK,30,5,{rg:1}),Lmfa=Ly(MKa,30,5,{rg:1}),Lv=Ly(M1,9,3,{rg:1}),Lr=Ly(M0,2.6,1.6,{rg:1}),
-Lne=Ly(M4,1e9,0,{al:1,two:1}),Lp1=Ly(M0,1,1.2),Lp1c=Ly(MD,1,1.2),Lpa=Ly(M1,1,1.2,{al:1}),Lp0=Ly(M0,60,1.2,{nl:Lp1}),
-Lon=Ly(M2,60,0),Lan=Ly(M2,60,0,{al:1}),Lk=Ly(MC,1.3,1,{dim:1,G:3,vz:60}),Lkj=Ly(M0,1.3,1,{dim:1,G:3,vz:60}),Lkf=Ly(M0,60,1,{nl:Lk,dim:1,G:3,zn:.02}),Lkt=Ly(MD,60,1,{nl:Lk,dim:1,G:3,zx:.02}),Lkh=Ly(M0,60,1,{G:3,nl:Lk,zn:.02}),Lkn=Ly(MC,1.3,1,{G:3,vz:60}),Lrim=Ly(M0,3.2,1,{rg:2}),      // chromosomes : fibre de près (Lk, Lkj), nuage du territoire de loin (Lkf) — remplacé par un tube fin (Lkt) quand le vaisseau fait moins de 20 nm, pour ne pas boucher la vue ; surbrillance de loin et de près ; hétérochromatine sous la lamina
+Lo=Ly(M2,60,4,{rg:1}),Lo1=Ly(M2,2.2,2,{rg:1}),Lo0=Ly(M1,60,2,{nl:Lo1,rg:1}),Lcs=Ly(M1,3.5,2,{rg:1}),La=Ly(M2,60,4,{al:1,rg:1}),Lt=Ly(MC,25,4,{rg:1,pf:1}),Lmf=Ly(MK,30,5,{rg:1}),Lmfa=Ly(MKa,30,5,{rg:1}),Lv=Ly(M1,9,3,{rg:1}),LYs={},LYP=(k,u='',o={})=>LYs[k+u]||(LYs[k+u]=Ly(PRM(k),o.vz0||.5,o.g0==null?.4:o.g0,Object.assign({rg:1},o))),      // protéine de forme réelle : une couche par protéine et par usage
+Lrb0=Ly(M0,2.6,.4,{rg:1,nl:LYP('r60','',{vz0:.35})}),
+Lr=Ly(M0,2.6,1.6,{rg:1}),
+Lne=Ly(M4,1e9,0,{al:1,two:1,gs:.5}),Lp1=Ly(M0,1,1.2),Lp1c=Ly(MD,1,1.2),Lpa=Ly(M1,1,1.2,{al:1}),Lp0=Ly(M0,60,1.2,{nl:Lp1}),
+Lon=Ly(M2,60,0),Lan=Ly(M2,60,0,{al:1}),Lk=Ly(MC,1.3,1,{dim:1,G:3,vz:60,pf:2,gs:.12}),Lkj=Ly(M0,1.3,1,{dim:1,G:3,vz:60,pf:2,gs:.12}),Lkf=Ly(M0,60,1,{nl:Lk,dim:1,G:3,zn:.02,pf:1,gs:.12}),Lkt=Ly(MD,60,1,{nl:Lk,dim:1,G:3,zx:.02,pf:2,gs:.12}),Lkh=Ly(M0,60,1,{G:3,nl:Lk,zn:.02}),Lkn=Ly(MC,1.3,1,{G:3,vz:60}),Lrim=Ly(M0,3.2,1,{rg:2,pf:1,gs:.1}),      // chromosomes : fibre de près (Lk, Lkj), nuage du territoire de loin (Lkf) — remplacé par un tube fin (Lkt) quand le vaisseau fait moins de 20 nm, pour ne pas boucher la vue ; surbrillance de loin et de près ; hétérochromatine sous la lamina
 
 Lq1=Ly(M1,.16,.15,{rg:2,vz:60}),Lq1h=Ly(M1,.16,.15,{rg:2,vz:60,G:1}),Lq1c=Ly(MD,.16,.15,{rg:2,vz:60,G:1}),Lq0=Ly(M0,12,.25,{rg:2,nl:Lq1}),Lq0c=Ly(MD,12,.25,{rg:2,nl:Lq1}),Lqm=Ly(M0,.8,.25,{rg:2,vz:200}),Ldq=Ly(MD,1e9,0,{G:2}),Lg=Ly(M0,3.5,1,{rg:2}),
 Ld=Ly(MD,.26,.03,{vz:40,rg:2}),Ldf=Ly(MD,6,.03,{nl:Ld,rg:2}),Lh=Ly(M1,1.2,.1,{vz:150,rg:2}),Lhf=Ly(M0,8,.1,{nl:Lh,rg:2}),Lm=Ly(M0,.45,.1,{vz:60,rg:2}),
-Lsh=Ly(M2,1e9,0,{z0:1,ex:1}),Lshc=Ly(MC,1e9,0,{z0:1,ex:1}),Lsha=Ly(M2,1e9,0,{al:1,z0:1,ex:1}),Ldb=Ly(MO,.6,0,{vz:120}),Ldm=Ly(M1,12,0),
+Lhu=Ly(MHU,1e9,0,{z0:1,ex:1,gs:3}),Lhn=Ly(MNA,1e9,0,{z0:1,ex:1,gs:3}),Lsh=Ly(M2,1e9,0,{z0:1,ex:1,gs:2}),Lsha=Ly(M2,1e9,0,{al:1,z0:1,ex:1,gs:3}),Ldb=Ly(MO,.6,0,{vz:120}),Ldm=Ly(M1,12,0),
+// ribosome 80S : de près, les deux sous-unités de la structure 4UG0 ; de loin, deux billes. y va de la petite vers la grande sous-unité (dont le tunnel de sortie est à l'opposé de la petite)
+ribo=(q,y,x)=>{pro(LYP('r60'),q,y,x);pro(LYP('r40','',{vz0:.35}),q,y,x);S(Lrb0,ma(q,y,.003),.0135,K(0xcb8));S(Lrb0,ma(q,y,-.009),.0095,K(0xa9c))},
 Dk=(p,X,Y,Z,c)=>{El(Lo1,p,X,Y,Z,c);El(Lo0,p,X,Y,Z,c)};
 
 // ================= membrane plasmique et site d'entrée =================
@@ -115,7 +120,10 @@ const onM=(x,y,h)=>{let d=nm(ad(ad(ml(v0,Re),ml(tX,x)),ml(tZ,y)));return[ma(Ce,d
 for(let i=-80;i<81;i++)for(let j=-80;j<81;j++){let x=.00085*(i+j/2),y=.00085*.866*j,r=hypot(x,y),c=R()<.85?K(0xfb6):R()<.5?K(0xfe9):K(0xe74);   // têtes polaires
   if(r>.041&&r<.058)S(Lhd,onM(x,y,.0021)[0],.00052,c);
   if(r>.041&&r<.049)S(Lhd,onM(x,y,-.0021)[0],.00052,K(0xda5))}
-function tfr(L,Lc,q,d,ld){let s=pp(d),t=cr(s,d),k;     // récepteur d'entrée : TfR1 (dimère), LDLR ou TrkB (dimère), avec ou sans ligand
+const tfL=(k,L)=>L==Lcr?LYP(k,'v',{vz0:1e9,g0:0,G:2,z0:1,ex:1,rg:0}):LYP(k,'',{ex:1});      // récepteur et transferrine : sur la membrane, ou dans la vésicule d'entrée
+function tfr(L,Lc,q,d,ld){let s=pp(d),t=cr(s,d),k;
+  if(!CT){let F=prF(d,s),y=ma(q,d,.0095),l=tfL('tfr',L);Lc&&Cy(Lc,ma(q,d,-.0025),ma(q,d,.0058),.001,K(0x4a9));El(l,y,F[0],F[1],F[2],K(0xfff));if(ld)for(k of[1,-1])El(tfL('tf',L),y,ml(F[0],k),F[1],ml(F[2],k),K(0xfff));return}
+      // récepteur d'entrée : TfR1 (dimère), LDLR ou TrkB (dimère), avec ou sans ligand
   if(CT==1){Lc&&Cy(Lc,ma(q,d,-.0025),ma(q,d,.006),.0007,K(0x7a5));S(L,ma(q,d,.007),.0024,K(0x4b8));for(k=0;k<4;k++)S(L,ad(ma(q,d,.0095+k*.0013),ml(s,.001*k)),.0011,K(0x8d6));ld&&tf(L,ad(ma(q,d,.025),ml(s,.004)),d,t);return}
   for(k of[-1,1]){
     Lc&&Cy(Lc,ma(ma(q,d,-.0025),s,k*.0012),ma(ma(q,d,.0045),s,k*.002),.0007,K(CT?0x86c:0x4a9));
@@ -125,7 +133,7 @@ function tfr(L,Lc,q,d,ld){let s=pp(d),t=cr(s,d),k;     // récepteur d'entrée :
 function tf(L,q,d,t){
   if(CT==1){S(L,q,.011,K(0xec5));for(let k=0;k<9;k++)S(L,ad(q,ml(ad(ml(t,cos(k*.7)),ml(cr(d,t),sin(k*.7))),.0105)),.0022,K(0xb53));return}      // LDL et sa ceinture d'apoB-100
   if(CT){S(L,ma(q,t,.0014),.0017,K(0xfd6));S(L,ma(q,t,-.0014),.0017,K(0xeb4));return}                                                  // dimère de BDNF
-  S(L,ma(ma(q,d,.0016),t,.0014),.0024,K(0xdb6));S(L,ma(ma(q,d,-.0016),t,-.0014),.0024,K(0xc95));
+  pro(tfL('tf',L),q,d,t);
   S(L,ma(q,d,.0016),.0008,[3,.4,.2,1]);S(L,ma(q,d,-.0016),.0008,[3,.4,.2,1])}
 for(let i=0;i<CF.nr;i++){let r=.06+.5*sqrt(R()),a=rr(0,TAU),[q,d]=onM(r*cos(a),r*sin(a),0);tfr(Lpr,Lprc,q,d,R()<.6)}
 for(let i=0;i<max(60,CF.nr);i++){let d=rd();tf(Lpr,ad(ad(ma(e0,v0,rr(.02,.5)),ml(tX,rr(-.5,.5))),ml(tZ,rr(-.5,.5))),d,pp(d))}
@@ -140,13 +148,14 @@ S(Lves,[0,0,0],rv,K(CF.mc,.6));
 
 // ================= noyau : enveloppe, pores =================
 S(Lne,Nc,Rn,K(0x86d,.5));S(Lne,Nc,Rn-.04,K(0x548,.45));
-const PD=[];
+const PD=[],Lpn=LYP('npc','',{vz0:1,g0:1.2,rg:0}),rP=i=>{let a=i*2.4,b=i*1.3;return[cos(a),sin(b),sin(a)*cos(b)]};      // pore : huit exemplaires d'un rayon de la structure 7R5J ; rP : orientation sans tirage au hasard
+
 for(let i=0;i<1500;i++){let y=1-2*(i+.5)/1500,r=sqrt(1-y*y),a=i*2.399963,d=nm(ad([r*cos(a),y,r*sin(a)],ml(rd(),.012))),c=ma(Nc,d,Rn-.02),[x,,w]=fr(d);PD.push(d);
   El(Lp0,c,ml(x,.058),ml(d,.035),ml(w,.058),K(0x325));El(Lpa,c,ml(x,.026),ml(d,.032),ml(w,.026),K(0xfff,.2));
   for(let k=0;k<8;k++){let g=k*TAU/8,h=ad(ml(x,cos(g)),ml(w,sin(g))),tw=ad(ml(x,cos(g+.5)),ml(w,sin(g+.5))),e=ad(ma(c,d,-.105),ml(h,.02));
-    S(Lp1,ad(ma(c,d,.03),ml(h,.047)),.0135,K(0xcaf));S(Lp1,ma(c,h,.04),.0125,K(0x86c));S(Lp1,ad(ma(c,d,-.03),ml(h,.047)),.0135,K(0xa8d));
+    pro(Lpn,c,d,h);
     Cy(Lp1c,ad(ma(c,d,.04),ml(h,.047)),ad(ma(c,d,.085),ml(tw,.055)),.003,K(0xdbf));Cy(Lp1c,ad(ma(c,d,-.04),ml(h,.045)),e,.003,K(0x97c));S(Lp1,e,.006,K(0x97c))}}
-for(let i=0;i<2200;i++){let d=rd();PD.every(q=>dt(q,d)<.9998)&&S(Lr,ma(Nc,d,Rn+.0115),.0115,K(0xcb8))}      // ribosomes de la membrane externe
+for(let i=0;i<2200;i++){let d=rd();PD.every(q=>dt(q,d)<.9998)&&ribo(ma(Nc,d,Rn+.0165),ml(d,-1),rP(i))}      // ribosomes de la membrane externe
 const d0=PD.reduce((a,b)=>dt(a,Nc)<dt(b,Nc)?a:b),PS=ma(Nc,d0,Rn+(G.sec?.05:.42));       // pore d'export le plus proche du gène
 
 // ================= locus du gène : modèle, chemin de l'ADN =================

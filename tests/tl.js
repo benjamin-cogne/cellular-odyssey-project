@@ -16,3 +16,5 @@ exports.open=async(ct,opts={})=>{
  const ev=(fn,arg)=>pg.evaluate(([s,a])=>__ev('('+s+')('+JSON.stringify(a===undefined?null:a)+')'),[fn.toString(),arg]);
  return{b,pg,errs,ev,boot:Date.now()-t0,ld,mlog};
 };
+// Le joueur quitte lui-même l'endosome : attend le bouton de sortie puis le touche
+exports.sortir=async pg=>{await pg.waitForFunction(()=>{let e=document.getElementById('ent');return e.style.display!='none'&&/endosome/i.test(e.textContent)},null,{timeout:400000});await pg.evaluate(()=>document.getElementById('ent').click())};

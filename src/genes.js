@@ -110,7 +110,7 @@ async function goT(t){let ci=c2i(t.c),L=t.e-t.s,fl=cl(L*.15,1e4,1e5)|0,a=max(0,t
 function fly(B,zb,cb,L){if(ORG&&ORG.i=='nol'&&ds(B,NOL)>1)ORG=0,OC=[];let d=ds(p,B);AP={A:p,B,M:ad(lp(p,B,.5),ml(pp(sb(B,p)),d*.12)),za:z,zb,T:cl(1.5+d*1.1,2,6),t:0,cb,L}}
 function apS(d){let a=AP,k,q,v;a.t+=d;k=ss(a.t/a.T);q=lp(lp(a.A,a.M,k),lp(a.M,a.B,k),k);v=a.L&&k>.5?sb(a.L,q):sb(lp(a.M,a.B,k),lp(a.A,a.M,k));
   if(ln(v)>1e-9)f=nm(lp(f,nm(v),min(1,d*4))),u=nm(cr(cr(f,u),f));p=q;z=a.za*(a.zb/a.za)**k;vel=0;nI=0;
-  if(a.t>=a.T)AP=0,a.cb&&a.cb()}
+  if(a.t>=a.T)AP=0,hT=0,LU=-1,a.cb&&a.cb()}       // LU=-1 : l'arrivée en vol automatique ne compte pas comme une traversée de paroi, dont le message effacerait celui de l'arrivée
 function lbA(a){let m=TG.main||TG.G[0],g,q,s;if(!TG.U||AP)return;
   if(a[0]=='r'){if(!TG.cc.length)return;let l=TG.rl||(TG.rl=TG.cc.map((c,i)=>[m?abs((c.s+c.e>>1)-tss(m)):c.s,i]).sort((x,y)=>x[0]-y[0])),n=l.length,e;TG.ri=(TG.ri+(a[1]=='+'?1:n-1)+(TG.ri<0&&a[1]=='-'))%n;e=TG.cc[l[TG.ri][1]];g=e.s+e.e>>1;s=e.n+' · '+(EL[e.t]||'DNase–H3K4me3')}
   else if(!m)return;

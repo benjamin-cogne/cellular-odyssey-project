@@ -93,13 +93,15 @@ const hbBuild=()=>{if(HG.vo)return;
     for(let A of[[[2.2,-.45],[2.9,-.3],[3.6,-.12]],[[2.2,-.45],[1.75,-.2],[1.5,.1]],[[2.2,-.45],[2.4,0],[2.5,.3]]]){let[B,tb]=arc(ERV,A,.93,t,.45,5);tw(ERV,A[1][0],A[1][1],.93,(t+tb)/2,1)}}
    HL.pu=[W(eQ(ELV,.2,-.45,.62)),'Réseau de Purkinje',1];
    // billes qui porteront la vague : endocarde et épicarde du ventricule gauche, ventricule droit, oreillettes. [position, 0 ventricule / 1 oreillette, heure d'activation, de repolarisation, position au-dessus de la surface]
-   let bd=(q,ch,ta,ep,qo)=>HP.push([W(q),ch,ta,ch?ta+190:ta+300-.85*(ta-160)-(ep?18:0),qo?W(qo):0]),n,th,v,q,h,se;
+   // chacune est dessinée comme un faisceau de fibres couché sur la paroi. Dans les ventricules, sa direction tourne de +66° (endocarde) à −41° (épicarde), moyenne de dix cœurs humains : Lombaert et al., 2012.
+   let bd=(q,ch,ta,ep,qo,e)=>{let N=nm(hR(eN(e,q))),c=nm(cr(hLy,N)),m=cr(N,c),a=ch?.3*sin(th*3+v*4):ep?-.716:1.152,F=ad(ml(c,cos(a)),ml(m,sin(a))),k=ch?.8:1;
+     HP.push([W(q),ch,ta,ch?ta+190:ta+300-.85*(ta-160)-(ep?18:0),qo?W(qo):0,ml(F,3500*k),ml(N,520*k),ml(cr(F,N),850*k)])},n,th,v,q,h,se;
    for(i=0;i<22;i++){v=-.97+1.47*i/21;h=i/21;n=Math.round(44*sqrt(1-v*v))+1;for(j=0;j<n;j++){th=j/n*TAU+i*.3;q=eQ(ELV,th,v,.74);se=eF(ERV,eQ(ELV,th,v,1))<1;let te=se?160+16*h:163+30*h**1.1;
-     bd(q,0,te,0);bd(eQ(ELV,th,v,1),0,te+(se?14:30),1,se?0:eQ(ELV,th,v,1.045))}}
-   for(i=0;i<18;i++){v=-.95+1.45*i/17;h=i/17;n=Math.round(42*sqrt(1-v*v))+1;for(j=0;j<n;j++){th=j/n*TAU+i*.3;q=eQ(ERV,th,v,1);if(eF(ELV,q)<1.03||eF(ECO,q)<1)continue;bd(q,0,178+26*h,1,eQ(ERV,th,v,1.05))}}
-   for(i=0;i<7;i++){v=-.3+1.2*i/6;n=Math.round(20*sqrt(1-v*v))+1;for(j=0;j<n;j++){th=j/n*TAU;q=eQ(ECO,th,v,1);if(eF(ELV,q)<1||eF(ERV,q)<1)continue;bd(q,0,224+10*i/6,1,eQ(ECO,th,v,1.08))}}
+     bd(q,0,te,0,0,ELV);bd(eQ(ELV,th,v,1),0,te+(se?14:30),1,se?0:eQ(ELV,th,v,1.045),ELV)}}
+   for(i=0;i<18;i++){v=-.95+1.45*i/17;h=i/17;n=Math.round(42*sqrt(1-v*v))+1;for(j=0;j<n;j++){th=j/n*TAU+i*.3;q=eQ(ERV,th,v,1);if(eF(ELV,q)<1.03||eF(ECO,q)<1)continue;bd(q,0,178+26*h,1,eQ(ERV,th,v,1.05),ERV)}}
+   for(i=0;i<7;i++){v=-.3+1.2*i/6;n=Math.round(20*sqrt(1-v*v))+1;for(j=0;j<n;j++){th=j/n*TAU;q=eQ(ECO,th,v,1);if(eF(ELV,q)<1||eF(ERV,q)<1)continue;bd(q,0,224+10*i/6,1,eQ(ECO,th,v,1.08),ECO)}}
    for(let[e,o,dl]of[[ERA,ELA,0],[ELA,ERA,8]])for(i=0;i<13;i++){v=-.92+1.84*i/12;n=Math.round(26*sqrt(1-v*v))+1;for(j=0;j<n;j++){th=j/n*TAU+i*.4;q=eQ(e,th,v,1);if(eF(o,q)<1||eF(ELV,q)<1||eF(ERV,q)<1)continue;
-     bd(q,1,dl+1.15*hypot(...sb(q,sa))/.8,1,eQ(e,th,v,1.06))}}}
+     bd(q,1,dl+1.15*hypot(...sb(q,sa))/.8,1,eQ(e,th,v,1.06),e)}}}
   HL.vg=[hW(eQ(ELV,.5,-.72,1.2)),'Ventricule gauche',1];HL.vd=[hW(eQ(ERV,2.3,-.2,1.15)),'Ventricule droit',1];HL.od=[hW(eQ(ERA,2.6,.1,1.2)),'Oreillette droite',2];HL.og=[hW(eQ(ELP,.4,.3,1.6)),'Oreillette gauche',2];
   HL.us=[HBO,'Notre cellule',1];
   gK('vo',vo,PV,0,HM_V);gK('vg',vg,PV,1,HM_V);gK('ao',ao,PA,0,HM_A);gK('ag',ag,PA,1,HM_A);gK('xo',xo,HC0);gK('xg',xg,HC0,1);gK('pk',pk,PV,0,HM_V);gK('nd',nd,PA,0,HM_A)},
@@ -111,8 +113,8 @@ hbH=(t,G,lab,o)=>{o=o||{};let cv=cVe(t),ca=cAt(t),st=1-.13*cv,sl=1-.07*cv,sa=1-.
   HM_V.set([st+k*y[0]*y[0],k*y[0]*y[1],k*y[0]*y[2],0,k*y[1]*y[0],st+k*y[1]*y[1],k*y[1]*y[2],0,k*y[2]*y[0],k*y[2]*y[1],st+k*y[2]*y[2],0,PV[0],PV[1],PV[2],1]);
   HM_A.set([sa,0,0,0,0,sa,0,0,0,0,sa,0,PA[0],PA[1],PA[2],1]);
   for(let n in HG)HG[n].forEach(h=>h.A=(G?o.nb?/g$/:/g$|pk|nd/:/o$/).test(n)?1:0);
-  if(!o.nb)for(let P of HP){let[q,ch,ta,tr,qo]=P,d=t-ta,T=ch?aT:vT,r=ch?800:950;
-    if(G){let c=ch?[.56,.3,.3,1]:R0;c=d<0?c:d<14?mix(c,FL,d/14):d<50?mix(FL,PL,(d-14)/36):t<tr?PL:t<tr+50?mix(PL,c,(t-tr)/50):c;hB(T(q),d>0&&d<30?r*1.25:r,o.dim?bri(c,.75):c)}
+  if(!o.nb)for(let P of HP){let[q,ch,ta,tr,qo,F,N,X]=P,d=t-ta,T=ch?aT:vT,w;
+    if(G){let c=ch?[.56,.3,.3,1]:R0;c=d<0?c:d<14?mix(c,FL,d/14):d<50?mix(FL,PL,(d-14)/36):t<tr?PL:t<tr+50?mix(PL,c,(t-tr)/50):c;w=d>0&&d<30?1.15:1;hE(dHb,T(q),ml(X,w),ml(F,w),ml(N,w),o.dim?bri(c,.75):c)}
     else if(qo&&d>0&&d<36)hB(T(qo),1250*(1-d/36)+200,FL)}
   if(G&&!o.nb){for(let s of HCS){if(t<s.t0)continue;let e=1-ss((t-s.t1-25)/70);if(e>0)hLn(vT(s.a),vT(s.b),s.r*1.7,mix([.8,.62,.2,1],[2,1.8,.7,1],e));if(t<s.t1)hS(vT(lp(s.a,s.b,(t-s.t0)/(s.t1-s.t0))),1300,[2,2,1.2,1])}
     let pS=t>640?.7*((t-640)/220)**2:t<40?1-t/40:0,pA=t>40&&t<140?bmp(t,95,40):0;      // le nœud sinusal s'allume peu à peu, puis décharge ; le nœud auriculo-ventriculaire retient l'influx
@@ -122,15 +124,16 @@ hbH=(t,G,lab,o)=>{o=o||{};let cv=cVe(t),ca=cAt(t),st=1-.13*cv,sl=1-.07*cv,sa=1-.
 
 // ================= scènes à l'échelle de la cellule =================
 // ---- un morceau de membrane en coupe : canaux, pompe, ions ; t : instant du potentiel d'action (ms) ; hi : canaux mis en avant ; cu : courant venu de la cellule voisine ----
+hbP=(o=>{for(let[k,m,n]of[['k1','kir',4],['pp','nak',4],['na','nav',30],['to','kv4',4],['ca','cav',10],['kr','herg',4],['ks','kcq',4],['nx','ncx',4],['ry','ryr',20],['se','serca',10],['cx','cx',40]])o[k]=dyp(m,n,{sx:1,ex:1});return o})({}),      // canaux, pompes et jonctions : formes tirées de structures (protein-data.js)
 hbCh=[['k1',-66,'Kir2.1 (IK1)',[.62,.42,1,1]],['pp',-44,'Pompe Na⁺/K⁺',[.95,.75,.25,1]],['na',-22,'Nav1.5',[1,.85,.2,1]],['to',0,'Kv4.3 (Ito)',[.8,.6,1,1]],['ca',22,'Cav1.2 (ICaL)',[1,.5,.12,1]],['kr',44,'hERG (IKr)',[.55,.4,.95,1]],['ks',66,'KCNQ1 (IKs)',[.45,.5,1,1]]],
 hbMe=(t,hi,cu)=>{let V=vAP(t),dep=V>-30,op={k1:1-ss((V+78)/14),pp:.35,na:ss(t/.25)*(1-ss((t-1.1)/.6)),to:ss((t-1.5)/1.5)*(1-ss((t-12)/14)),ca:ss((t-2)/3)*(1-ss((t-205)/80)),kr:ss((t-30)/130)*(1-ss((t-318)/22)),ks:.75*ss((t-60)/170)*(1-ss((t-312)/22))},
    io=(x,dir,n,c,sd,v)=>{for(let j=0;j<n;j++){let a=(hbC*(v||1.2)+j/n+nh(sd+j))%1,w=abs(a-.5)*11,g=nh(sd+j*7+3)*TAU;hS(nq(x+w*cos(g),dir*(17-34*a),w*sin(g)),.001,c)}},j;
-  hE(dHo,nq(0,0,0),ml(fA,.086),ml(fB,.0027),ml(fN,.034),[.8,.63,.36,1]);
+  hE(dHe,nq(0,0,0),ml(fA,.086),ml(fB,.0027),ml(fN,.034),[.8,.63,.36,.5]);      // membrane translucide : on voit les protéines qui la traversent
   for(j=0;j<14;j++){let x=-77+11*j;hS(nq(x+5,5.2,0),.0008,dep?[.35,.55,1,1]:[1,.95,.75,1]);hS(nq(x+5,-5.2,0),.0008,dep?[1,.95,.75,1]:[.35,.55,1,1])}      // charges portées par les deux faces
   for(j=0;j<64;j++){let up=j&1,x=-82+164*nh(j*3.1),w=6.5+19*nh(j*5.7),ww=-26+52*nh(j*9.3),k=nh(j*1.7),c=up?(k<.72?IC.na:k<.86?IC.ca:IC.k):(k<.85?IC.k:IC.na);      // ions de part et d'autre : Na⁺ et Ca²⁺ surtout dehors, K⁺ surtout dedans
-    hS(nq(x+1.5*sin(hbC*.9+j),(up?w:-w)+1.2*sin(hbC*1.3+j*2),ww),.0009,c)}
+    hS(nq(x+1.5*sin(hbC*.9+j),(up?w:-w)+1.2*sin(hbC*1.3+j*2),ww),.0012,c)}
   for(let[k,x,n,c]of hbCh){let o=op[k],R=k=='pp'?3:2.5+1.7*o,cc=o>.3?bri(c,1.35):bri(c,.8),pl=k=='na'&&t>1.1&&V>-72;
-    for(j=0;j<4;j++){let g=j*TAU/4+.785;for(let w of[-2.3,2.3])hS(nq(x+R*cos(g),w,R*sin(g)),k=='pp'?.0032:.0026,cc)}
+    dPS(hbP[k],nq(x,0,0),fB,fA,o>.3&&k!='pp'?[1.5,1.45,1.45,1]:[1,1,1,1]);
     pl&&hS(nq(x,-5.6,0),.002,[1,.5,.12,1]);                                                                              // bouchon d'inactivation du canal sodique
     sxL(nq(x,(x/22&1?19:12)+(hi.includes(k)?2:0),0),pl?n+(LG?' · inactivated':' · inactivé'):n,hi.includes(k)?'e':'r');
     if(k=='pp'){io(x-1.5,-1,3,IC.na,11,.35);io(x+1.5,1,2,IC.k,17,.35)}else if(o>.25)io(x,k=='na'||k=='ca'?1:-1,Math.round((k=='na'?9:k=='k1'?3:5)*o),k=='na'?IC.na:k=='ca'?IC.ca:IC.k,x,k=='na'?2.2:1.2)}
@@ -140,11 +143,11 @@ hbMe=(t,hi,cu)=>{let V=vAP(t),dep=V>-30,op={k1:1-ss((V+78)/14),pp:.35,na:ss(t/.2
 hbDy=(t,rel)=>{let fl=bmp(t,1.5,2.5),op=!rel&&t>6&&t<48,cav=!rel&&t>1.5&&t<60,j,k,Y=[-46,-15.5,15.5,46],ry=[],sk=[];
   hT(nq(-112,-210,0),nq(-112,210,0),.112,mix([.8,.63,.36,1],[1.7,1.5,.7,1],fl));                                                              // tubule T (il s'allume au passage du potentiel d'action)
   hE(dHo,nq(36,0,0),ml(fA,.021),ml(fB,.118),ml(fN,.095),[.5,.72,.55,1]);                                                                      // citerne du réticulum jonctionnel
-  for(let s of[-1,1]){hT(nq(50,s*74,0),nq(230,s*74,0),.017,[.5,.72,.55,1]);for(k=0;k<3;k++){let q=nq(95+k*48,s*57,0);sk.push(q);hS(q,.0048,[.35,.6,1.2,1]);hS(nq(102+k*48,s*54,6),.0022,[1.2,.6,.85,1])}}      // réticulum longitudinal, SERCA2a et phospholamban
-  for(j=0;j<4;j++)for(k=0;k<4;k++){if((j==0||j==3)&&k==3)continue;let q=nq(8.5,Y[j],Y[k]);ry.push([Y[j],Y[k]]);hS(q,.0118,op?[.5,1.5,.7,1]:[.3,.62,.4,1])}                                  // amas de 14 récepteurs de la ryanodine
-  for(let[a,b]of[[-31,-31],[31,-31],[0,0],[-31,31],[31,31]]){for(k=0;k<4;k++){let g=k*TAU/4,R=cav?3.6:2.6;hS(nq(-.5,a+R*cos(g),b+R*sin(g)),.0024,cav?[1.3,.65,.2,1]:[.8,.4,.1,1])}
+  for(let s of[-1,1]){hT(nq(50,s*74,0),nq(230,s*74,0),.017,[.5,.72,.55,1]);for(k=0;k<3;k++){let q=nq(95+k*48,s*57,0);sk.push(q);dPS(hbP.se,nq(95+k*48,s*58,0),ml(fB,-s),fA);hS(nq(102+k*48,s*54,6),.0022,[1.2,.6,.85,1])}}      // réticulum longitudinal, SERCA2a et phospholamban
+  for(j=0;j<4;j++)for(k=0;k<4;k++){if((j==0||j==3)&&k==3)continue;let q=nq(8.5,Y[j],Y[k]);ry.push([Y[j],Y[k]]);dPS(hbP.ry,nq(15,Y[j],Y[k]),ml(fA,-1),fB,op?[1.4,1.8,1.4,1]:[1,1,1,1])}                                  // amas de 14 récepteurs de la ryanodine
+  for(let[a,b]of[[-31,-31],[31,-31],[0,0],[-31,31],[31,31]]){dPS(hbP.ca,nq(-.5,a,b),ml(fA,-1),fB,cav?[1.6,1.5,1.4,1]:[1,1,1,1]);
     if(cav)for(k=0;k<2;k++){let a2=(hbC*1.6+k/2+nh(a+b))%1;hS(nq(-1+8*a2,a,b),.0009,IC.ca)}}                                                                                                 // quelques Ca²⁺ entrent par les canaux du tubule
-  let nx=nq(0,-165,0);for(k=0;k<4;k++){let g=k*TAU/4;hS(nq(-.5,-165+4*cos(g),4*sin(g)),.003,[.95,.45,1,1])}                                                                                   // échangeur NCX
+  let nx=nq(0,-165,0);dPS(hbP.nx,nq(-.5,-165,0),ml(fA,-1),fB);                                                                                   // échangeur NCX
   for(j=0;j<230;j++){let h1=nh(j*1.3),g=nh(j*3.7)*TAU,q;
     if(!rel){let age=t-(6+h1*34);if(age<0)continue;let d=9*age**.78,[a,b]=ry[j%14],x=8+4*(nh(j*5.1)-.5)+(d>88?(nh(j*7.7)-.35)*(d-88)*1.5:0);q=nq(x,a*.6+d*cos(g),b*.6+d*sin(g))}
     else{let d=70+200*nh(j*5.1),tc=165+h1*225,q0=nq(30+(nh(j*7.7)-.3)*150,d*cos(g),d*sin(g)*.7),s=j%7<5?sk[j%6]:nx,e=ss((t-tc+35)/35);if(t>tc)continue;q=lp(ad(q0,[.004*sin(hbC*2+j),0,.004*cos(hbC*1.7+j)]),s,e)}
@@ -177,10 +180,10 @@ hbSa=a=>{let c=cFo(400*a)/.9,h=1.1-.13*c,d=.15,i,j,k,L=[],Tn={};
   sxL(lc(-(h+.8)/2,-.6,0),LG?'I band: shortens':'Bande I : rétrécit','e');sxL(lc(-(h+.8)/2,.62,0),LG?'titin':'titine','r');sxL(lc(0,.95,0),(LG?'Sarcomere: ':'Sarcomère : ')+(2*h).toFixed(2).replace('.',LG?'.':',')+' µm','e')},
 // ---- plaque de jonction communicante entre deux cellules ; t (ms) ----
 hbGj=t=>{let dV=cl((vAP(t)-vAP(t-.25))/60,0,1),o2=t>.25&&t<1.6,i,j,k;
-  for(let s of[-1,1])hE(dHo,nq(s*4.3,0,0),ml(fA,.0025),ml(fB,.082),ml(fN,.05),[.8,.63,.36,1]);
-  for(i=-2;i<=2;i++)for(j=-2;j<=2;j++){if(abs(i+j)>2)continue;let y=9.5*(i+j/2)-8,w=9.5*j*.866;for(k=0;k<6;k++){let g=k*TAU/6;for(let x of[-6.2,-2.3,2.3,6.2])hS(nq(x,y+3.1*cos(g),w+3.1*sin(g)),.0016,x<0?[.2,.85,.8,1]:[.25,.7,.95,1])}
+  for(let s of[-1,1])hE(dHe,nq(s*4.3,0,0),ml(fA,.0025),ml(fB,.082),ml(fN,.05),[.8,.63,.36,.5]);
+  for(i=-2;i<=2;i++)for(j=-2;j<=2;j++){if(abs(i+j)>2)continue;let y=9.5*(i+j/2)-8,w=9.5*j*.866;dPS(hbP.cx,nq(0,y,w),fA,fB);
     if(dV>.05)for(k=0;k<2;k++){let a=(hbC*1.5+k/2+nh(i*7+j*3))%1;hS(nq(-22+44*a,y,w),.001,nh(i+j*5+k)<.8?IC.k:IC.na)}}
-  for(k=0;k<4;k++){let g=k*TAU/4,R=o2?4.2:2.6;for(let x of[2.2,6.4])hS(nq(x,58+R*cos(g),R*sin(g)),.0026,o2?[1.35,1.15,.3,1]:[.8,.68,.16,1])}                                              // un canal Nav1.5 de la cellule suivante
+  dPS(hbP.na,nq(4.3,58,0),ml(fA,-1),fB,o2?[1.5,1.45,1.3,1]:[1,1,1,1]);                                              // un canal Nav1.5 de la cellule suivante
   if(o2)for(k=0;k<6;k++){let a=(hbC*2.2+k/6)%1;hS(nq(-3+26*a,58+2*sin(k*2.1),2*cos(k*2.1)),.001,IC.na)}
   sxL(nq(-34,72,0),t>0?(LG?'Cell 1: depolarised (+)':'Cellule 1 : dépolarisée (+)'):(LG?'Cell 1: at rest (−)':'Cellule 1 : au repos (−)'));sxL(nq(36,-72,0),t>.5?(LG?'Cell 2: depolarised (+)':'Cellule 2 : dépolarisée (+)'):(LG?'Cell 2: at rest (−)':'Cellule 2 : au repos (−)'));
   sxL(nq(0,-36,0),LG?'Connexin 43 channels':'Canaux de connexine 43','e');sxL(nq(24,60,0),'Nav1.5',o2?'e':'r');sxL(nq(0,84,0),LG?'gap: a few nanometres':'espace : quelques nanomètres','r')},
@@ -252,7 +255,7 @@ HBT=[
  [`Le nœud sinusal : l'étincelle`,`Oreillette droite, au pied de la veine cave supérieure`,`D'où vient le courant qui a excité notre cellule ? De ce petit amas de cellules (doré), dans la paroi de l'oreillette droite. Les cellules du nœud sinusal n'ont pas de potentiel de repos stable : après chaque battement, le courant « funny » If (canal HCN4) et une horloge calcique interne les dépolarisent lentement jusqu'au seuil (la pente douce, sur l'oscilloscope). Au centre du nœud, la montée du potentiel d'action est portée par des canaux calciques, non sodiques : elle est lente. Livré à lui-même, le nœud battrait à une centaine de coups par minute chez l'adulte jeune (118 − 0,57 × l'âge) ; au repos, le nerf vague le freine, et à l'effort le système sympathique l'accélère.`],
  [`Les oreillettes, puis le nœud auriculo-ventriculaire`,`Les deux oreillettes · onde P`,`L'influx gagne les deux oreillettes de proche en proche, à 0,7–1 m/s : c'est l'onde P de l'électrocardiogramme. Les oreillettes se contractent et achèvent de remplir les ventricules. Entre oreillettes et ventricules, un anneau de tissu fibreux ne conduit pas l'électricité : le seul passage est le nœud auriculo-ventriculaire (doré, à la base de la cloison). Ses cellules conduisent très lentement et retiennent l'influx 80 à 100 ms. Ce retard — le segment plat entre P et QRS — laisse aux ventricules le temps de se remplir. De l'onde P au QRS, l'intervalle PR dure 120 à 200 ms.`],
  [`Faisceau de His et réseau de Purkinje`,`Cloison et ventricules · complexe QRS`,`Sorti du nœud, l'influx s'engage dans le faisceau de His, qui se divise le long de la cloison en une branche droite et une branche gauche (celle-ci en deux faisceaux, antérieur et postérieur). Elles se ramifient sous l'endocarde en réseau de Purkinje : des cellules pauvres en myofibrilles, riches en connexine 40, qui conduisent plusieurs fois plus vite que le muscle. En quelques dizaines de millisecondes, tout l'endocarde est atteint. La vague traverse ensuite la paroi de l'intérieur vers l'extérieur ; les dernières régions excitées sont la base du ventricule gauche et la sortie du ventricule droit. Le tout dure 80 ms environ : c'est le complexe QRS. Notre cellule (point turquoise) vient d'être excitée.`],
- [`Plateau, contraction, repolarisation`,`Les ventricules · segment ST et onde T`,`Toutes les cellules des ventricules sont maintenant sur leur plateau (orangé) : le tracé revient à zéro, c'est le segment ST. Le calcium est libéré partout, les ventricules se contractent ensemble et chassent le sang dans l'aorte et le tronc pulmonaire. Puis les cellules se repolarisent : c'est l'onde T. La repolarisation ne retrace pas simplement l'activation : les régions dont le potentiel d'action est le plus court repolarisent tôt, si bien que l'onde T pointe dans le même sens que le QRS. Du début du QRS à la fin de T, l'intervalle QT : environ 360 à 460 ms une fois corrigé pour la fréquence.`],
+ [`Plateau, contraction, repolarisation`,`Les ventricules · segment ST et onde T`,`Toutes les cellules des ventricules sont maintenant sur leur plateau (orangé) : le tracé revient à zéro, c'est le segment ST. Le calcium est libéré partout, les ventricules se contractent ensemble et chassent le sang dans l'aorte et le tronc pulmonaire. Puis les cellules se repolarisent : c'est l'onde T. La repolarisation ne retrace pas simplement l'activation : les régions dont le potentiel d'action est le plus court repolarisent tôt, si bien que l'onde T pointe dans le même sens que le QRS. Du début du QRS à la fin de T, l'intervalle QT : environ 360 à 460 ms une fois corrigé pour la fréquence. Les faisceaux dessinés suivent la direction moyenne des fibres du muscle, mesurée sur dix cœurs humains : de l'intérieur à l'extérieur de la paroi, elle tourne d'une centaine de degrés.`],
  [`Le cœur entier`,`Un battement, 100 000 fois par jour`,`Voici le cœur vu de face, battant au ralenti, avec son électrocardiogramme ; la lueur jaune est le passage de l'influx. À 70 battements par minute, il bat environ 100 000 fois par jour. À chaque battement, le ventricule gauche éjecte près de 80 mL de sang, un peu plus de la moitié de ce qu'il contient (fraction d'éjection voisine de 60 %) : environ 5 litres par minute au repos. Le muscle se nourrit par les artères coronaires (rouge vif), nées de l'aorte : l'interventriculaire antérieure et la circonflexe à gauche, la coronaire droite. Le ventricule gauche extrait déjà au repos 70 à 80 % de l'oxygène qu'elles apportent. Un cœur adulte pèse environ 330 g chez l'homme, 250 g chez la femme. Faites-le tourner.`]];
 HM_V.set([1,0,0,0,0,1,0,0,0,0,1,0,PV[0],PV[1],PV[2],1]);HM_A.set([1,0,0,0,0,1,0,0,0,0,1,0,PA[0],PA[1],PA[2],1]);
 HBS.forEach(S=>{S.c=[0,0]});

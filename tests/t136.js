@@ -47,8 +47,8 @@ const {open}=require('./tl.js');const lang=process.argv[2]||'fr',lc=+(process.ar
   if(what=='icd'){
    await ev(()=>{let q=ma(Cc,A0,Rc+41.6);p=ad(q,ml(pp(A0),1.2));f=A0.slice();u=pp(f);cf=f;cu=u;z=.03;vel=0;reg=1;ct=-1;AP=0;hT=0;chV.A=0;chG.n=chR.n=0;return 1});await pg.waitForTimeout(1500);
    o=await ev(()=>$('ent').style.display+'|'+$('ent').textContent);ok('bouton d\'entrée du disque intercalaire',/^block\|.*(disque|disc)/i.test(o),o);await click('#ent');await fly();
-   o=await ev(()=>{let n=k=>OC.filter(c=>c.i==k).length;return{org:ORG&&ORG.pl,st:$('st').textContent.split(' · ')[0],gjp:n('gjp'),nav:n('nvp'),dcd:n('dcd'),dpl:n('dpl'),ncd:n('ncd'),nca:n('nca'),beads:LY.flatMap(L=>L.ch).filter(h=>!h.cap&&h.L.vz==110).reduce((a,h)=>a+h.n,0)}});
-   ok('entré dans le disque : plaque, Nav1.5, desmosome, jonction adhérente',o.org=='icd'&&o.gjp==10&&o.nav==7&&o.dcd>8&&o.dpl==2&&o.ncd>5&&o.nca>10&&o.beads>2500,o);
+   o=await ev(()=>{let n=k=>OC.filter(c=>c.i==k).length;return{org:ORG&&ORG.pl,st:$('st').textContent.split(' · ')[0],gjp:n('gjp'),nav:n('nvp'),dcd:n('dcd'),dpl:n('dpl'),ncd:n('ncd'),nca:n('nca'),cx:LY.filter(L=>L.m===PRM('cx')).flatMap(L=>L.ch).reduce((a,h)=>a+h.n,0),beads:LY.flatMap(L=>L.ch).filter(h=>!h.cap&&h.L.vz==110).reduce((a,h)=>a+h.n,0)}});
+   ok('entré dans le disque : plaque, Nav1.5, desmosome, jonction adhérente',o.org=='icd'&&o.gjp==10&&o.nav==9&&o.cx>80&&o.dcd>8&&o.dpl==2&&o.ncd>5&&o.nca>10&&o.beads>1500,o);
    let seen={};for(const[y,u,v]of[[0,-.03,.02],[0,.1,.06],[.03,.1,.06],[0,.02,-.12],[-.035,.02,-.12],[0,-.18,.02]])seen[await at(y,u,v,.004)]=1;
    ok('fiches : plaque, cadhérines, plaque du desmosome, N-cadhérine, actine, Nav1.5',['gjp','dcd','dpl','ncd','nca','nvp'].every(k=>seen[k]),Object.keys(seen));
    await ev(()=>{p=ma(ORG.c,ORG.Y,1);return 1});await pg.waitForTimeout(700);o=await ev(()=>+dt(sb(p,ORG.c),ORG.Y).toFixed(3));ok('confinement dans l\'épaisseur du disque',o<.047,o);

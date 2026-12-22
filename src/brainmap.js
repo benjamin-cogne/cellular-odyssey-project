@@ -44,7 +44,7 @@ BNI={bn0:['Carte du cerveau','Une maquette de l\'hémisphère droit, vu par sa f
  lu:['Poumon','Le diaphragme, commandé par le nerf phrénique, le remplit à chaque inspiration. Sous l\'effet de l\'adrénaline, les bronches se dilatent. Parcours : Stress ; Tenir le corps en équilibre.'],
  mu:['Muscle','À la jonction neuromusculaire, l\'acétylcholine déclenche la contraction. Parcours : Bouger.']},
 BNK=Object.keys(BNI).slice(1);
-[Lsh,Lshc,Lsha].forEach(L=>L.sx=1);      // le vaisseau reste visible dans cette vue
+[Lhu,Lhn,Lsh,Lsha].forEach(L=>L.sx=1);      // le vaisseau reste visible dans cette vue
 {let c=(a,b,r,i,s)=>BNC.push({a,b,r,i,s}),g=[.62,.56,.52,1],i;
  for(let e of BRM)S(Lbm0,bnA(e[0]),e[1],BRC[e[2]]);
  [[[-.6,-1.6,0],[-.9,-3,0],1,'tc'],[[-.9,-3,0],[-1.2,-4.7,0],1.3,'tc'],[[-1.2,-4.7,0],[-2,-6.9,0],.8,'tc'],[[-2,-6.9,0],[-2.3,-34,0],.45,'me']].forEach(([a,b,r,k])=>{Cy(Lbm1,bnA(a),bnA(b),r,g);c(a,b,r,k)});

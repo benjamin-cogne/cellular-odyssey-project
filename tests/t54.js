@@ -1,8 +1,9 @@
-const {open}=require('./tl.js');
+const {open,sortir}=require('./tl.js');
 (async()=>{for(const ct of [1]){const {b,pg,errs}=await open(ct,{file:'index.html',vp:{width:360,height:300}});
  await pg.keyboard.down('Space');
  await pg.waitForFunction(()=>/Liaison au récepteur|Invagination/.test(document.getElementById('cap').textContent),null,{timeout:400000}).catch(e=>console.log('no dock'));
  await pg.keyboard.up('Space');console.log(ct,'docked:',await pg.evaluate(()=>document.getElementById('cap').textContent.slice(0,60)));
+ await sortir(pg);
  await pg.waitForFunction(()=>document.getElementById('xit').style.display=='block',null,{timeout:500000});
  console.log('inside:',await pg.evaluate(()=>document.getElementById('st').textContent+' | '+document.getElementById('atb').textContent));
  await pg.click('#xit');await pg.waitForTimeout(2500);console.log('outside:',await pg.evaluate(()=>document.getElementById('st').textContent+' | '+document.getElementById('cap').textContent.slice(0,50)));

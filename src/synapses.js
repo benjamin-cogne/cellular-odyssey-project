@@ -5,6 +5,7 @@ let NX=0,nxl=0,SX=0;        // mode « influx nerveux » (pi.js)
 const SY=[],SYX=[],SYI=[],SB=new Float32Array(16),AIS={nav:[],kv:[],nka:[],k2p:[]},
 Lsm=[4,5,6,7].map(G=>Ly(M4,60,0,{al:1,two:1,ex:1,rg:1,G})),Lsa=Ly(M3,60,3,{al:1,ex:1,rg:1}),Ls0=Ly(M1,1.6,.7,{ex:1,rg:1}),Ls1=Ly(M2,5,.9,{ex:1,rg:1}),Ls2=Ly(M2,1.6,.7,{ex:1,rg:1}),Lsc=Ly(MD,1.6,.7,{ex:1,rg:1}),
 Lsd=Ly(M2,1e9,0,{ex:1,rg:1}),Lsdc=Ly(MD,1e9,0,{ex:1,rg:1});
+const LYS1=k=>LYP(k,'s',{vz0:1.6,g0:.7,ex:1});
 function mkSyn(Cp,Rp,n,own,lat){
   let[x,,y]=fr(n),id=SY.length,sd=911+id*57,rn=()=>(sd=Math.imul(sd,1103515245)+12345>>>0)/4294967296,k,j,
    D=(r,g)=>nm(ad(ml(n,sqrt(Rp*Rp-r*r)),ml(ad(ml(x,cos(g)),ml(y,sin(g))),r))),P=(r,g,h)=>ma(Cp,D(r,g),Rp+h),
@@ -29,8 +30,8 @@ function mkSyn(Cp,Rp,n,own,lat){
       j<2&&rod(L(.017*cos(w+1),.017*sin(w+1),-.001),L(.0195*cos(w+1),.0195*sin(w+1),-.021),.0016,0x6c6,'m13',1);
       b0(L(.024*cos(w+1.6),.024*sin(w+1.6),-.007),.0038,0x4c8,'rim',1);j&&b0(L(.029*cos(w+2),.029*sin(w+2),-.0055),.003,0x8cf,'rbp',1)}
     b0(L(.024*cos(k),.024*sin(k),-.007),.0038,0x4c8,'rim',1);
-    for(j=0;j<5;j++){let w=j*1.257+k*.7,a=.027+.004*(j%2),q=L(a*cos(w),a*sin(w),0);b2(q,.0048,0xd4d,'cav',1);b0(L(a*cos(w),a*sin(w),-.006),.0035,0xa3a);s.cav.push(q)}        // canaux Cav2.1 : à 20–30 nm de la vésicule
-    if(k){b1(c,.02,0xfe8,'dv',1);b0(ma(c,e,-.0235),.0055,0x99f,'vat',1)}}
+    for(j=0;j<5;j++){let w=j*1.257+k*.7,a=.027+.004*(j%2),q=L(a*cos(w),a*sin(w),0);pro(LYS1('cav2'),q,D(r,g),rP(j+k*5));ci(q,.0048,'cav',1);s.cav.push(q)}        // canaux Cav2.1 : à 20–30 nm de la vésicule
+    if(k){b1(c,.02,0xfe8,'dv',1);pro(LYS1('vat'),ma(c,e,-.021),ml(e,-1),rP(k));ci(ma(c,e,-.0275),.0075,'vat',1)}}
   for(k=0;k<10;k++){let[r,g]=dk(0,.11),L=Lc(r,g),a=L(0,0,-.002),b,w=rn()*TAU;for(j=1;j<4;j++)b=L(.012*j*cos(w+j),.012*j*sin(w+j),-.03*j),rod(a,b,.0014,0x997,j==2&&'bsn',1),a=b}        // Bassoon et Piccolo
   for(k=0;k<14;k++){let[r,g]=dk(0,.115);b0(P(r,g,-.012),.0035,0x9a7,'lip',1)}
   for(k=0;k<7;k++){let[r,g]=dk(.02,.1),q=P(r,g,-.075-.03*rn());own?(S(Lv,q,.02,K(0xbdf)),cS(CY,q,.02,'sv',{sf:1})):b1(q,.02,0xbdf,'sv');rod(P(r,g,-.004),ma(q,D(r,g),.02),.0012,0x997)}
@@ -45,18 +46,18 @@ function mkSyn(Cp,Rp,n,own,lat){
   for(k=0;k<26;k++){let[r,g]=dk(0,.12);rod(P(r,g,0),P(r,g,.0095),.0012,0xf96,'nrx');rod(P(r,g,.0095),P(r,g,.02),.002,0x6cf,'nlg')}
   for(k=0;k<14;k++){let[r,g]=dk(.118,.15),h=.014/r;rod(P(r,g,0),P(r,g+h,.012),.0013,0xcc6,'cad');rod(P(r,g+h*.6,.008),P(r,g+h*1.6,.02),.0013,0xba5,'cad')}
   // ---- côté postsynaptique : récepteurs, puis échafaudage en couches
-  {let rc=[],ok=q=>rc.every(o=>ds(o,q)>.0095)&&(rc.push(q),1),
-     amp=(L,dx,dy,nd)=>{let q=L(dx,dy,.02);if(!ok(q))return;b2(L(dx,dy,.0125),.004,0x4cf,'amp');b2(L(dx,dy,.0165),.0042,0x39d);b2(q,.004,0x27a);b0(L(dx+.005,dy,.0215),.0022,0x8df,'trp');
+  {let rc=[],ok=q=>rc.every(o=>ds(o,q)>.0125)&&(rc.push(q),1),
+     amp=(L,dx,dy,nd)=>{let q=L(dx,dy,.02);if(!ok(q))return;{let u=nm(sb(L(0,0,0),L(0,0,1)));pro(LYS1('amp'),L(dx,dy,.0215),u,rP(rc.length));ci(L(dx,dy,.0125),.0045,'amp')}b0(L(dx+.005,dy,.0215),.0022,0x8df,'trp');
        rod(L(dx+.005,dy,.0235),L(dx+.007,dy+.002,.036),.0012,0xfc4,'p95');s.amp.push({q,nd})};
     for(k of[0,1,3]){let[r,g]=s.st[k],L=Lc(r,g);for(j=0;j<40&&s.amp.filter(o=>o.nd==k).length<13;j++){let a=.032*sqrt(rn()),w=rn()*TAU;amp(L,a*cos(w),a*sin(w),k)}}        // nanodomaines alignés sur les sites de libération
-    for(k=0;k<14;k++){let[r,g]=dk(0,.055),L=Lc(r,g),q=L(0,0,.02);if(!ok(q))continue;b2(L(0,0,.0135),.0055,0xf8c,'nmd');b2(q,.005,0xc5a);b0(L(0,0,.027),.003,0xc5a);rod(L(.003,0,.0235),L(.005,.002,.036),.0012,0xfc4,'p95');s.nmd.push(q)}
+    for(k=0;k<14;k++){let[r,g]=dk(0,.055),L=Lc(r,g),q=L(0,0,.02);if(!ok(q))continue;pro(LYS1('nmd'),L(0,0,.0215),nm(sb(L(0,0,0),L(0,0,1))),rP(k));ci(L(0,0,.0135),.0055,'nmd');rod(L(.003,0,.0235),L(.005,.002,.036),.0012,0xfc4,'p95');s.nmd.push(q)}
     for(k=0;k<16;k++){let[r,g]=dk(0,.11);amp(Lc(r,g),0,0,-1)}
     for(k=0;k<10;k++){let[r,g]=dk(.125,.155),L=Lc(r,g);b2(L(.003,0,.014),.0032,0xb8f,'mgl');b2(L(-.003,0,.014),.0032,0xb8f);b0(L(0,0,.021),.0038,0x86c)}}
   for(k=0;k<50;k++){let[r,g]=dk(0,.115),L=Lc(r,g);rod(L(0,0,.0235),L(.002,.002,.036),.0012,0xfc4,k%2?0:'p95')}
   for(k=0;k<60;k++){let[r,g]=dk(0,.115);b0(P(r,g,.041+.004*rn()),.003,0xe84,'gkp')}
   for(k=0;k<45;k++){let[r,g]=dk(0,.115),L=Lc(r,g),a=rn()*.012-.006;rod(L(0,0,.046),L(a,-a,.066),.0016,0xc6e,'shk')}
   for(k=0;k<36;k++){let[r,g]=dk(0,.12);b0(P(r,g,.07+.004*rn()),.0032,0x9e9,'hmr')}
-  for(k=0;k<28;k++){let[r,g]=dk(0,.13),q=P(r,g,.045+.08*rn());b1(q,.0095,0xd7b,'cmk');s.cmk.push(q)}        // CaMKII : dodécamères de ≈ 20 nm
+  for(k=0;k<28;k++){let[r,g]=dk(0,.13),q=P(r,g,.045+.08*rn());pro(LYS1('cmk'),q,rP(k),rP(k+3));ci(q,.0095,'cmk');s.cmk.push(q)}        // CaMKII : dodécamères de ≈ 20 nm
   for(k=0;k<14;k++){let[r,g]=dk(0,.12),a=P(r,g,.08+.03*rn());rod(a,ad(lp(a,ma(Cs,n,.12),.55),[.06*rn()-.03,.06*rn()-.03,.06*rn()-.03]),.0035,0xe66,'sac')}
   for(k=0;k<3;k++)El(Ls1,ma(Cs,n,.11+.034*k),ml(x,.09-.012*k),ml(n,.008),ml(y,.09-.012*k),K(0x7a8));cS(OX,ma(Cs,n,.14),.05,'spa',{sf:1});SYX.push(OX[OX.length-1]);
   // ---- prolongement astrocytaire périsynaptique et ses transporteurs GLT-1
@@ -88,10 +89,10 @@ if(CT==2){let[x,,y]=fr(A0),g=14.4,ns=ad(ml(x,cos(g)),ml(y,sin(g))),B=ad(ma(Cc,A0
   {let r=.4,sd=5,rn=()=>(sd=Math.imul(sd,1103515245)+12345>>>0)/4294967296,pt=(a,v,h)=>ad(ma(Cc,dax,Rc+6.5+a),ml(ad(ml(x,cos(v/r)),ml(y,sin(v/r))),r+h)),ps=[],
      ci=(q,rr,i)=>{cS(CY,q,rr,i,{sf:1});SYI.push(CY[CY.length-1])},tet=(a,v,c,d)=>{for(let j=0;j<4;j++)S(Ls0,pt(a+d*cos(j*PI/2+.8),v+d*sin(j*PI/2+.8),0),d*.9,K(c))},
      nw=()=>{for(let j=0;j<60;j++){let q=[rn()*.3-.15,rn()*.26-.13];if(ps.every(o=>hypot(o[0]-q[0],o[1]-q[1])>.017))return ps.push(q),q}return[9,9]};
-    AIS.c=pt(0,0,0);AIS.n=x;AIS.pt=pt;
-    for(k=0;k<38;k++){let[a,v]=nw();tet(a,v,0xe44,.0034);S(Ls0,pt(a,v,-.0065),.0022,K(0xfd5));ci(pt(a,v,0),.006,'nav');AIS.nav.push([a,v]);k%3||(Cy(Lsc,pt(a,v,-.008),pt(a+.004,v,-.03),.0013,K(0x999)),ci(pt(a,v,-.02),.005,'ank'))}
-    for(k=0;k<16;k++){let[a,v]=nw();tet(a,v,k<8?0x5c7:0x3aa,.003);ci(pt(a,v,0),.0055,'kvc');AIS.kv.push([a,v])}
-    for(k=0;k<8;k++){let[a,v]=nw();S(Ls0,pt(a,v,-.003),.005,K(0xfb5));S(Ls0,pt(a,v,.004),.003,K(0xc83));ci(pt(a,v,0),.006,'nka');AIS.nka.push([a,v])}
+    const up3=(a,v)=>nm(sb(pt(a,v,1),pt(a,v,0)));AIS.c=pt(0,0,0);AIS.n=x;AIS.pt=pt;
+    for(k=0;k<38;k++){let[a,v]=nw();pro(LYS1('nav'),pt(a,v,0),up3(a,v),A0);ci(pt(a,v,0),.006,'nav');AIS.nav.push([a,v]);k%3||(Cy(Lsc,pt(a,v,-.008),pt(a+.004,v,-.03),.0013,K(0x999)),ci(pt(a,v,-.02),.005,'ank'))}
+    for(k=0;k<16;k++){let[a,v]=nw();k<8?tet(a,v,0x5c7,.003):pro(LYS1('kcq'),pt(a,v,0),up3(a,v),rP(k));ci(pt(a,v,0),.0055,'kvc');AIS.kv.push([a,v])}
+    for(k=0;k<8;k++){let[a,v]=nw();pro(LYS1('nak'),pt(a,v,0),up3(a,v),rP(k));ci(pt(a,v,0),.006,'nka');AIS.nka.push([a,v])}
     for(k=0;k<6;k++){let[a,v]=nw();S(Ls0,pt(a-.0025,v,0),.003,K(0x8d8));S(Ls0,pt(a+.0025,v,0),.003,K(0x8d8));ci(pt(a,v,0),.005,'k2p');AIS.k2p.push([a,v])}
     for(k=-3;k<4;k++)Cy(Lsc,pt(-.19,k*.045,-.032),pt(.19,k*.045,-.032),.0016,K(0xcdf)),ci(pt(0,k*.045,-.032),.01,'ank')}}
 

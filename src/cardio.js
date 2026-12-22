@@ -16,6 +16,14 @@ if(CT>2){$('nxb').textContent=LG?'⚡ Follow the cardiac impulse':'⚡ Suivre l\
       for(k=0;k<18;k++){s=1+k*CSL;Cy(Lmfa,P(s+.3,a,b),P(s+1.9,a,b),.5,cA);Cy(Lmfa,P(s+1.06,a,b),P(s+1.14,a,b),.505,cM);Cy(Lmf,P(s-.04,a,b),P(s+.04,a,b),.56,cZ)}Cy(Lmf,P(40.56,a,b),P(40.64,a,b),.56,cZ);
       if((i+j)&1)for(k=(i&1);k<18;k+=2)mito(P(1+k*CSL+1.1,a+.72,b+.42),d,.75,.2);                           // mitochondries en files entre les myofibrilles
       if(n%4==0){for(k=0;k<4;k++){let g=k*TAU/4+.4;Cy(Lt,P(1.2,a+.6*cos(g),b+.6*sin(g)),P(40.4,a+.6*cos(g),b+.6*sin(g)),.03,cS2)}cC(CY,P(1.2,a+.6,b),P(40.4,a+.6,b),.08,'sel')}}      // réticulum longitudinal (quelques manchons)
+    // de part et d'autre du noyau, les myofibrilles vont d'un disque à l'autre sans s'interrompre : seul le fuseau central (rayon ≈ 5 µm) porte le noyau et les organites (Fawcett et McNutt, 1969)
+    if(!ai){let s0=sd,E=2*(Rc+1)/9;for(i=-6;i<=6;i++)for(j=-6;j<=6;j++){let a=(i+(j&1)*.5)*1.45,b=j*1.256,h=hypot(a,b);if(h>r-.75||h<5)continue;
+        Cy(Lmf,P(1,a,b),P(1-9*E,a,b),.4,cI);cC(CY,P(1-9*E,a,b),P(1,a,b),.5,'myf');
+        for(k=1;k<10;k++){s=1-k*E;Cy(Lmfa,P(s+.3,a,b),P(s+E-.3,a,b),.5,cA);Cy(Lmfa,P(s+E/2-.04,a,b),P(s+E/2+.04,a,b),.505,cM);k<9&&Cy(Lmf,P(s-.04,a,b),P(s+.04,a,b),.56,cZ)}
+        if((i+j)&1)for(k=1+(i&1);k<9;k+=2){let q=P(1-k*E+1.1,a+.72,b+.42),w=sb(q,Cc),e=dt(w,d);ln(ma(w,d,-e))<r-.5&&ds(q,ECN)>1.3&&mito(q,d,.75,.2)}}
+      for(k=1;k<9;k++)for(j=0;j<5;j++){let g=j*TAU/5+k*.9+.6,c=cos(g),sn=sin(g);s=1-k*E;let e=s+Rc,R0=min(r+.4,sqrt(max(0,Rc*Rc-e*e)))-.03,a=P(s,c*R0,sn*R0),b=P(s,c*4.9,sn*4.9);if(ds(a,ECN)<1.2)continue;Cy(Lt,a,b,.1,cT);(j+k)%2||cC(CY,a,b,.1,'ttu');
+        for(let h of[.82,.64]){let q=P(s+.135,c*r*h,sn*r*h);El(Lo,q,ml(x,.26),ml(d,.02),ml(y,.26),K(0xec6));CDL.push([q,d,nm(ad(ml(x,c),ml(y,sn)))]);h<.7&&cS(CY,q,.3,'dya',{sf:1})}}
+      sd=s0}
     // tubules T et dyades, à chaque strie Z ; costamères sous la membrane
     for(k=0;k<19;k++){s=1+k*CSL;for(j=0;j<5;j++){let g=j*TAU/5+k*.7,c=cos(g),sn=sin(g),a=P(s,c*r,sn*r),b=P(s,c*r*.3,sn*r*.3);Cy(Lt,a,b,.1,cT);(j+k)%2||cC(CY,a,b,.1,'ttu');
         for(let h of[.82,.6,.4]){let q=P(s+.135,c*r*h,sn*r*h);El(Lo,q,ml(x,.26),ml(d,.02),ml(y,.26),K(0xec6));      // citerne du réticulum jonctionnel : son bord est à 15 nm du tubule T
@@ -24,7 +32,7 @@ if(CT>2){$('nxb').textContent=LG?'⚡ Follow the cardiac impulse':'⚡ Suivre l\
     for(i=0;i<260;i++){let g=rr(0,TAU),q=P(rr(1,40),cos(g)*(r-.02),sin(g)*(r-.02));S(Lr,q,.035,K(0xfc8));i%9||cS(CY,q,.12,'cvl',{sf:1})}      // cavéoles
     // disque intercalaire : plaque, jonctions adhérentes au bout des myofibrilles, desmosomes, plaques de jonctions communicantes
     El(Lox,Ee,ml(x,r),ml(d,.06),ml(y,r),K(0x634));cS(CY,ma(Ee,d,-.3),2.5,'icd',{sf:1});
-    for(i=0;i<46;i++){let g=i*2.4,h=r*.93*sqrt((i+.5)/46),q=P(l-.1,cos(g)*h,sin(g)*h);i%3==0?(El(Lo,q,ml(x,.5),ml(d,.04),ml(y,.32),K(0x3cb)),cS(CY,q,.4,'gjn',{sf:1})):i%3==1?(S(Lo,q,.14,K(0x412)),cS(CY,q,.2,'dsm',{sf:1})):(El(Lo,q,ml(x,.45),ml(d,.05),ml(y,.45),K(0xb65)),cS(CY,q,.4,'fad',{sf:1}))}});
+    for(i=0;i<46;i++){let g=i*2.4,h=r*.93*sqrt((i+.5)/46),q=P(l-.1,cos(g)*h,sin(g)*h);i%3==0?(El(Lo,q,ml(ad(ml(x,cos(g)),ml(y,sin(g))),.16),ml(d,.04),ml(ad(ml(x,-sin(g)),ml(y,cos(g))),.8),K(0x3cb)),cS(CY,q,.4,'gjn',{sf:1})):i%3==1?(S(Lo,q,.14,K(0x412)),cS(CY,q,.2,'dsm',{sf:1})):(El(Lo,q,ml(x,.45),ml(d,.05),ml(y,.45),K(0xb65)),cS(CY,q,.4,'fad',{sf:1}))}});
   org(9,.15,.3,(q,r)=>{S(Lo,q,r,K(0x862));cS(CY,q,r,'lf')})}                                                                                // lipofuscine, aux pôles du noyau
 // ---------------- myocarde : capillaires, cellules voisines, fibroblastes, collagène, macrophage, fibre sympathique ----------------
 function cdTis(){let X=A0,Y=v0,Z=nm(cr(A0,v0)),o=(a,b,c)=>ad(Cc,ad(ad(ml(X,a),ml(Y,b)),ml(Z,c))),V=vsl(o(0,13.2,0),X,2.6,.22,0xb65,'tvs',{bbb:1}),k,q,d,g,s,cm=0x934;
@@ -33,7 +41,7 @@ function cdTis(){let X=A0,Y=v0,Z=nm(cr(A0,v0)),o=(a,b,c)=>ad(Cc,ad(ad(ml(X,a),ml
   for(let[b,c]of[[-7.5,12],[-7.5,-12]])vsl(o(0,b,c),X,2.5,.22,0xb65,'tvs',{bbb:1});                                                     // deux autres capillaires : environ un par cellule
   VS.forEach((v,i)=>{for(k=-5;k<6;k++){d=nm(ad(ml(Y,cos(k*2.3+i)),ml(Z,sin(k*2.3+i))));q=vq(v,k*11+3,d,v.R+.05);El(Ltn,q,ml(X,2.6),ml(d,.4),ml(cr(X,d),1.5),K(0x957))}});      // noyaux des cellules endothéliales
   d=nm(ad(Y,ml(Z,.8)));q=vq(V,-14,d,3.05);El(Ltn,q,ml(X,1.7),ml(d,.6),ml(cr(X,d),1.1),K(0xc85));OX.push({a:q,b:q,r:1,i:'tpc'});pth([vq(V,-14,d,2.9),vq(V,-26,d,2.9)],.24,0xc85,'tpc');pth([vq(V,-14,d,2.9),vq(V,-3,d,2.9)],.24,0xc85,'tpc');      // péricyte
-  lum(V,10,.25,q=>rbc(q,X,.85));lum(V,4,1.2,plt);
+  lum(V,10,.25,q=>rbp(q,X));lum(V,4,1.2,plt);
   // cardiomyocytes voisins : dans le prolongement (au-delà des disques intercalaires) et sur les côtés ; stries, noyaux, disques
   let fib=(a,b,nu)=>{let ab=sb(b,a),L=ln(ab),e=ml(ab,1/L);Cy(Ltk,a,b,8.6,K(cm));OX.push({a,b,r:8.6,i:'tcm'});for(s=1;s<L;s+=CSL)Cy(Ltk,ma(a,e,s),ma(a,e,s+.3),8.63,K(0x612));
      nu.forEach(t=>El(Ltn,ma(a,e,t),ml(e,5.5),ml(pp(e),3),ml(cr(e,pp(e)),3),K(0x537)))};

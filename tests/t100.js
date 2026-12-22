@@ -1,8 +1,9 @@
 // version minifiée en anglais, uniquement par l'interface
-const {open}=require('./tl.js');
+const {open,sortir}=require('./tl.js');
 (async()=>{const {b,pg,errs}=await open(1,{file:'index.html',vp:{width:844,height:390},lang:'en'});
  console.log('start',await pg.evaluate(()=>document.getElementById('st').textContent+' | '+document.getElementById('cap').textContent.slice(0,80)));
  await pg.keyboard.down('Space');await pg.waitForFunction(()=>/Binding/.test(document.getElementById('cap').textContent),null,{timeout:400000});await pg.keyboard.up('Space');
+ await sortir(pg);
  await pg.waitForFunction(()=>document.getElementById('rxb').style.display=='block',null,{timeout:500000});
  console.log('inside',await pg.evaluate(()=>document.getElementById('st').textContent+' | '+document.getElementById('cap').textContent.slice(0,90)));
  await pg.click('#rxb');console.log('menu',await pg.evaluate(()=>document.getElementById('pmt').textContent+' | '+document.getElementById('pmo').textContent));

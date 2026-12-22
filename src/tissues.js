@@ -1,15 +1,15 @@
 // ================= tissu : voisinage de la cellule, vaisseau sanguin, sang =================
 // Tailles réelles. Licence assumée : les cellules sont écartées les unes des autres pour qu'on puisse circuler entre elles.
-const Ltc=Ly(M4,1e9,14,{al:1,two:1,ex:1,rg:1,tx:1}),Ltn=Ly(M3,1e9,14,{ex:1,rg:1,tx:1}),Ltw=Ly(MW,1e9,0,{al:1,ex:1,rg:1,tx:1}),Ltr=Ly(M2,150,12,{ex:1,rg:1,tx:1}),Ltk=Ly(MC,120,12,{ex:1,rg:1,tx:1}),Lts=Ly(M1,70,6,{ex:1,rg:1,tx:1}),VS=[],      // tx : couche masquée quand on est au cœur de la cellule
+const Ltc=Ly(M4,1e9,14,{al:1,two:1,ex:1,rg:1,tx:1}),Ltn=Ly(M3,1e9,14,{ex:1,rg:1,tx:1}),Ltw=Ly(MW,1e9,0,{al:1,ex:1,rg:1,tx:1}),Ltr=Ly(M2,150,12,{ex:1,rg:1,tx:1}),Ltk=Ly(MC,120,12,{ex:1,rg:1,tx:1}),Lts=Ly(M1,70,6,{ex:1,rg:1,tx:1}),VS=[],Lrb=Ly(MRB,1e9,14,{ex:1,rg:1,tx:1}),Lrp=Ly(MRP,1e9,14,{ex:1,rg:1,tx:1}),      // tx : couche masquée quand on est au cœur de la cellule
 cel=(c,r,col,i,nr,nc,no)=>{S(Ltc,c,r,K(col,.55));OX.push({a:c,b:c,r,i});nr&&S(Ltn,no?ad(c,no):c,nr,K(nc||0x537));return c},      // cellule : corps translucide, noyau opaque
 prc=(a,b,r,col,i)=>{Cy(Ltk,a,b,r,K(col));S(Lts,b,r,K(col));i&&OX.push({a,b,r,i})},                                                  // prolongement
 pth=(P,r,col,i)=>P.forEach((q,k)=>k&&prc(P[k-1],q,r,col,i)),
 vsl=(A,d,R,th,col,i,o)=>{let[x,,y]=fr(d),v=Object.assign({a:ma(A,d,-75),b:ma(A,d,75),A,d,x,y,R,th,i},o);Cy(Ltw,v.a,v.b,R,K(col,.42));VS.push(v);return v},      // vaisseau : tube translucide
 vq=(v,s,e,h)=>ad(ma(v.A,v.d,s),ml(nm(e),h)),                                                                                        // point à l'abscisse s, à la distance h de l'axe dans la direction e
 sdS=q=>SH.reduce((m,o)=>{let c=o.c;if(o.a){let ab=sb(o.b,o.a);c=ma(o.a,ab,cl(dt(sb(q,o.a),ab)/(dt(ab,ab)||1),0,1))}return min(m,ds(q,c)-o.R)},1e9),      // distance à notre cellule
-rbc=(c,n,s=1)=>{let[x,,y]=fr(n),k,g,e;El(Ltr,c,ml(x,2.7*s),ml(n,.5*s),ml(y,2.7*s),K(0xb22));                                        // globule rouge : bourrelet + centre aminci
-  for(k=0;k<9;k++)g=k*TAU/9,e=ad(ml(x,cos(g)),ml(y,sin(g))),El(Lts,ma(c,e,2.65*s),ml(cr(n,e),1.45*s),ml(n,1.2*s),ml(e,1.2*s),K(0xc33));
+rbc=(c,n,s=1)=>{let[x,,y]=fr(n);El(Lrb,c,ml(x,s),ml(n,s),ml(y,s),K(0xc22));                                        // globule rouge : disque biconcave (MRB)
   OX.push({a:ma(c,x,-2.7*s),b:ma(c,x,2.7*s),r:1.15*s,i:'trb'},{a:ma(c,y,-2.7*s),b:ma(c,y,2.7*s),r:1.15*s,i:'trb'})},
+rbp=(c,n)=>{let[x,,y]=fr(n);El(Lrp,c,x,n,y,K(0xc22));OX.push({a:ma(c,n,-1.5),b:ma(c,n,1.5),r:2.1,i:'trb'})},      // le même, déformé en parachute dans un capillaire étroit
 plt=q=>{let[x,n,y]=fr(rd());El(Lts,q,ml(x,1.3),ml(n,.45),ml(y,1.3),K(0xdbe));OX.push({a:q,b:q,r:.9,i:'tpl'})},
 lum=(v,n,rm,f)=>{let P=[],k=0,q;while(P.length<n&&k++<n*40){q=vq(v,rr(-48,48),ad(ml(v.x,rr(-1,1)),ml(v.y,rr(-1,1))),rm*sqrt(R()));if(ds(q,S0[0])>8.5&&P.every(o=>ds(o,q)>8)&&OX.every(o=>o.r<2.5||ds(o.a,q)>o.r+4.5))P.push(q),f(q)}};
 let TC=Cc,TR=58,TCY=0,S0=[ma(e0,v0,.3),ml(v0,-1)],RL='';
@@ -92,8 +92,8 @@ if(CT==2){let X=dax,Y=v0,Z=nm(cr(dax,v0)),o=(a,b,c)=>ad(Cb,ad(ad(ml(X,a),ml(Y,b)
    [[1,-.6,-1],[-.8,-1,-.6],[.3,-1,.8],[-1,.2,-1],[1,.4,-.9],[-.3,.5,-1]].forEach(([a,b,c])=>{d=nm(ad(ad(ml(X,a),ml(Y,b)),ml(Z,c)));let m=ad(ma(As,d,8.5),ml(rd(),1.5));pth([ma(As,d,3.8),m,ad(ma(As,d,13),ml(rd(),2.5))],.3,0x7b9,'tas');prc(m,ad(m,ml(rd(),4)),.18,0x7b9,'tas')})}
   {let Ol=cel(o(-5,-10,7),3.3,0x9a6,'tol',2.5,0x436),m=nm(ad(Z,ml(X,.35)));                                                          // oligodendrocyte et axones myélinisés, avec leurs nœuds de Ranvier
    [[4,-3,-9],[-4.5,-2.5,5],[1,-7,12],[-3,4.5,-3]].forEach(([a,b,n])=>{let Q=ad(Ol,ad(ml(X,a),ml(Y,b))),e=x=>ma(Q,m,x);for(s=-56;s<57;s+=4)if(sdS(e(s))<2)return;
-     Cy(Ltk,e(-60),e(60),.32,K(0x8ac));for(k of[-1,1]){let u=e(n+k*.5),w=e(k*60);Cy(Ltk,u,w,.78,K(0xeec));OX.push({a:u,b:w,r:.78,i:'tmy'})}
-     OX.push({a:e(n),b:e(n),r:.42,i:'tnr'});prc(ma(Ol,nm(sb(e(n+9),Ol)),3.1),e(n+9),.2,0x9a6,'tol')})}
+     Cy(Ltk,e(-60),e(60),.32,K(0x8ac));for(k of[-1,1]){let u=e(n+k*.5),w=e(k*60);Cy(Ltk,u,w,.43,K(0xeec));OX.push({a:u,b:w,r:.43,i:'tmy'})}
+     OX.push({a:e(n),b:e(n),r:.52,i:'tnr'});prc(ma(Ol,nm(sb(e(n+9),Ol)),3.1),e(n+9),.2,0x9a6,'tol')})}
   {let Mg=cel(o(-9,5,-9),2.4,0xa8a,'tmg',1.8,0x436);for(k=0;k<6;k++){d=rd();let m=ad(ma(Mg,d,6),ml(rd(),1.4));pth([ma(Mg,d,2.2),m,ad(ma(Mg,d,rr(9,11)),ml(rd(),2))],.17,0xa8a,'tmg');prc(m,ad(m,ml(rd(),3)),.13,0xa8a,'tmg')}}      // microglie ramifiée
   for(s=27;sdS(q=ad(Cc,ad(ml(Z,s),ml(A0,3))))<10.5;s+=2);cel(q,8.5,CF.mc,'tn2',4,0x548);prc(ma(q,A0,8),ma(q,A0,34),1.1,CF.mc,'tn2');      // neurone pyramidal voisin
   for(k=0;k<3;k++)d=nm(ad(ml(A0,-.6),ad(ml(X,cos(k*2.1)),ml(Z,sin(k*2.1))))),prc(ma(q,d,8),ma(q,d,22),.55,CF.mc,'tn2');
@@ -102,7 +102,7 @@ if(CT==2){let X=dax,Y=v0,Z=nm(cr(dax,v0)),o=(a,b,c)=>ad(Cb,ad(ad(ml(X,a),ml(Y,b)
   for(k=0,g=0;k<34&&g<600;g++){let a=ma(TC,rd(),rr(8,46)),e=rd(),l=rr(25,55),r=rr(.15,.4),b=ma(a,e,l),ok=1;                          // neuropile : quelques axones et dendrites de passage
     for(s=0;s<=l&&ok;s+=2){let t=ma(a,e,s),w=sb(t,V.A);ok=sdS(t)>r+1.5&&ds(t,Cb)>4.5&&ln(sb(w,ml(Z,dt(w,Z))))>5&&ds(t,S0[0])>4&&OX.every(o=>o.r<2||ds(o.a,t)>o.r+.8)}
     if(ok)k++,Cy(Ltk,a,b,r,K([0x789,0x8a8,0x987][k%3])),OX.push({a,b,r,i:'tnl'})}
-  for(s=-36;s<37;s+=8.5)if(abs(s+4)>5){q=vq(V,s,X,0);El(Ltr,q,ml(V.x,2.1),ml(Z,3.3),ml(V.y,2.1),K(0xc33));OX.push({a:ma(q,Z,-1.3),b:ma(q,Z,1.3),r:2.1,i:'trb'})}      // globules rouges en file indienne, déformés
+  for(s=-37;s<37;s+=11)if(abs(s+4)>5)rbp(vq(V,s,X,0),Z)      // globules rouges en file indienne, déformés
   Object.assign(I,TX,{
    ext:['Neuropile — cortex cérébral','Entre les corps cellulaires s\'étend le neuropile : un feutrage d\'axones, de dendrites et de prolongements gliaux, avec de l\'ordre d\'un milliard de synapses par mm³. La cible ◎ est un bouton synaptique de notre neurone ; en face, de l\'autre côté d\'une fente de 20 nm, l\'épine dendritique d\'un autre neurone. Les petites paires de billes sont des dimères de BDNF. Licence : en réalité le tissu est compact — les membranes ne sont séparées que de ≈ 20 nm et l\'espace extracellulaire n\'occupe que ≈ 20 % du volume ; il a été très éclairci pour qu\'on puisse y circuler.'],
    tnl:['Neuropile — fibre de passage','Axone ou dendrite d\'un autre neurone. Le cortex en est tissé : chaque mm³ contient plusieurs kilomètres d\'axones et plusieurs centaines de mètres de dendrites. Seules quelques fibres sont dessinées.'],
@@ -123,8 +123,8 @@ if(CT==2){let X=dax,Y=v0,Z=nm(cr(dax,v0)),o=(a,b,c)=>ad(Cb,ad(ad(ml(X,a),ml(Y,b)
 
 CT>2&&cdTis();      // myocarde (cardio.js)
 // ---------- compléments du cytoplasme, communs à toutes les cellules
-for(let i=0;i<[260,420,140,160][CT];i++){let q=cyp(.03);if(!q)continue;let d=rd();Cy(Lprc,ma(q,d,-.0075),ma(q,d,.0075),.0056,K(0x8c8));S(Lr,ma(q,d,-.0155),.0068,K(0xc96));S(Lr,ma(q,d,.0155),.0068,K(0xc96));cS(CY,q,.024,'prt',{sf:1})}      // protéasomes 26S
-for(let i=0;i<[260,420,80,120][CT];i++){let q=cyp(.01);q&&(S(Lr,q,.006,K(0xb52)),cS(CY,q,.013,'frt',{sf:1}))}                            // ferritine
+for(let i=0;i<[260,420,140,160][CT];i++){let q=cyp(.03);if(!q)continue;let d=rd();pro(LYP('psm','',{g0:1.6}),q,d,rP(i));cS(CY,q,.024,'prt',{sf:1})}      // protéasomes 26S
+for(let i=0;i<[260,420,80,120][CT];i++){let q=cyp(.01);q&&(pro(LYP('fer','',{g0:1.6}),q,rP(i),rP(i+9)),cS(CY,q,.013,'frt',{sf:1}))}                            // ferritine
 org(3,.3,.42,(q,r)=>{S(La,q,r,K(0xbc8,.4));S(La,q,r*.9,K(0x9b7,.35));El(Lo,ma(q,rd(),r*.25),ml(tX,r*.5),ml(v0,r*.3),ml(tZ,r*.3),K(0x954));cS(CY,q,r,'aut')});      // autophagosomes (double membrane, cargaison)
 org(3,.16,.24,(q,r)=>{for(let k=0;k<26;k++)S(Lr,ma(q,rd(),r*cbrt(R())),.03,K(0xa7d));cS(CY,q,r,'pbd',{sf:1})});                      // P-bodies
 // cytosquelette : cortex d'actine sous la membrane, filaments intermédiaires du noyau à la membrane (les microtubules sont déjà là)
@@ -142,5 +142,5 @@ Object.assign(I,{
 // endosome précoce où aboutit la vésicule d'entrée : membrane translucide, tubules de recyclage, pompes à protons
 {El(La,ECN,[ERA,0,0],[0,ERA,0],[0,0,ERA],K(0x7be,.32));cS(CY,ECN,ERA,'end',{sf:1});let a=pp(v0),b=cr(v0,a);
  for(let i=0;i<3;i++){let d=nm(ad(ad(ml(a,cos(i*2.1+.5)),ml(b,sin(i*2.1+.5))),ml(v0,-.5))),e=ma(ECN,d,ERA+.28);Cy(Lt,ma(ECN,d,ERA-.01),e,.022,K(0x6ad));cC(CY,ma(ECN,d,ERA+.03),e,.022,'end')}
- for(let i=0;i<8;i++){let y=1-2*(i+.5)/8,r=sqrt(1-y*y),t=i*2.4,d=[r*cos(t),y,r*sin(t)];EVP.push(d);S(Lr,ma(ECN,d,ERA),.011,K(0xd94))}}
+ for(let i=0;i<8;i++){let y=1-2*(i+.5)/8,r=sqrt(1-y*y),t=i*2.4,d=[r*cos(t),y,r*sin(t)];EVP.push(d);pro(LYP('vat','',{g0:1.6}),ma(ECN,d,ERA),d,rP(i))}}
 fin();

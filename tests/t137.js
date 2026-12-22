@@ -29,13 +29,13 @@ const {open}=require('./tl.js');const lang=process.argv[2]||'fr',CT=process.argv
  ok('arrivée directe sur chaque destination (organite ouvert, noyau, gène ; repli sur le cytoplasme)',!R.some(x=>/✗/.test(x)),R);
  if(CT==2){await ev(()=>{ORG=0;OC=[];AP=0;goD('nxi');return 1});await pg.waitForTimeout(1500);o=await ev(()=>({d:$('pm').style.display,b:[...$('pmo').querySelectorAll('button')].length}));ok('neurone : la destination « influx nerveux » ouvre son écran d\'accueil',o.d=='block'&&o.b>=2,o);await click('#pmo button[data-r="Sx"]')}
  // --- 3. récit de l'influx cardiaque
- if(CT>2){const chan=()=>ev(()=>{let L=LY.flatMap(L=>L.ch),d=sb(p,Cc),s=dt(d,A0),w=sb(d,ml(A0,s));return{beads:L.filter(h=>h.cap==3400)[0].n,halo:L.filter(h=>h.cap==260)[0].n,ro:+ln(w).toFixed(3),s,face:+dt(f,nm(w)).toFixed(2),z:+z.toFixed(3),t:sT%7,
+ if(CT>2){const chan=()=>ev(()=>{let L=LY.flatMap(L=>L.ch),d=sb(p,Cc),s=dt(d,A0),w=sb(d,ml(A0,s));return{beads:L.filter(h=>h.cap==3400)[0].n,halo:L.filter(h=>h.cap==260)[0].n,prot:DPL.filter(h=>h.cap==90).map(h=>h.n),ro:+ln(w).toFixed(3),s,face:+dt(f,nm(w)).toFixed(2),z:+z.toFixed(3),t:sT%7,
      st:$('st').textContent.split(' · ')[0],pmt:$('pmt').textContent,osc:osc.style.display,hl:parseInt($('hl').style.top)||0,pmb:$('pm').getBoundingClientRect().bottom|0,cap:$('cap').textContent,it:$('it').textContent,XK:XK&&I[XK][0],poi:POI[poi][0]}}),wv=s=>1+(s+51)/102*.3;
    await ev(()=>{ORG=0;OC=[];AP=0;reg=1;p=ma(Cc,A0,3);z=.1;$('nxb').onclick();return 1});await pg.waitForTimeout(300);
    o=await ev(()=>({t:$('pmt').textContent,b:[...$('pmo').querySelectorAll('button')].map(b=>b.dataset.r)}));ok('écran d\'accueil du récit',o.b.join()=='Yg,Sihb,Sx',o);
    await click('#pmo button[data-r="Yg"]');await pg.waitForTimeout(600);await land();await pg.waitForTimeout(600);o=await chan();let lead=((wv(o.s)-o.t)%7+7)%7;
    ok('étape 1 : le vaisseau est contre le sarcolemme, tourné vers lui',Math.abs(o.ro-8.6)<.15&&o.face>.8&&Math.abs(o.z-.02)<.003&&/^1\/5/.test(o.pmt)&&/sarcolem/i.test(o.st),{ro:o.ro,face:o.face,z:o.z,st:o.st,pmt:o.pmt});
-   ok('canaux dessinés, vague recalée pour passer peu après l\'arrivée',o.beads>300&&lead<1.6,{beads:o.beads,vagueDans:+lead.toFixed(2)});
+   ok('canaux dessinés, vague recalée pour passer peu après l\'arrivée',o.prot.reduce((a,b)=>a+b,0)>40&&o.prot.filter(n=>n).length>=5&&lead<1.6,{prot:o.prot,vagueDans:+lead.toFixed(2)});
    ok('oscilloscope affiché, fiche du lieu sous le panneau, fiche du canal le plus proche',o.osc=='block'&&o.hl>=o.pmb&&o.XK&&o.it==o.XK,{osc:o.osc,hl:o.hl,pmb:o.pmb,XK:o.XK,it:o.it});
    let rest=o,na;for(let i=0;i<6;i++){await ev(()=>{let s=dt(sb(p,Cc),A0);sT=1+(s+51)/102*.3+.1;return 1});await pg.waitForTimeout(350);na=await chan();if(/Phase 0/.test(na.cap))break}
    await pg.screenshot({path:'gs_'+lang+'_na.png'});await ev(()=>{sT=5.5;return 1});await pg.waitForTimeout(900);rest=await chan();

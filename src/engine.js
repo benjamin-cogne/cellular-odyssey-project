@@ -4,7 +4,7 @@ MEN=0;          // focus « génétique mendélienne » (case de l'écran d'accu
 const BRAIN=1;  // 1 : le mode « Cerveau » est proposé (bouton de l'écran d'accueil, bouton « 🧠 Explorer le cerveau », ses références) ; 0 : il est masqué. C'est la seule ligne qui diffère entre les branches dev (1) et main (0).
 BRAIN||document.body.classList.add('nb');
 // ================= utilitaires =================
-const {sin,cos,sqrt,PI,min,max,abs,floor,hypot,cbrt,atan2,acos,asin,ceil,atan,tan,sign}=Math,TAU=2*PI,$=i=>document.getElementById(i);
+const {sin,cos,sqrt,PI,min,max,abs,floor,hypot,cbrt,atan2,acos,asin,ceil,atan,tan,sign,log2}=Math,TAU=2*PI,$=i=>document.getElementById(i);
 let sd=4242;
 const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
 rr=(a,b)=>a+(b-a)*R(),
@@ -38,25 +38,24 @@ function ico(l){
 function cylc(n){let o=cyl(n),c=i=>[cos(i/n*TAU),sin(i/n*TAU)];for(let i=1;i<n-1;i++)for(let y of[0,1]){let[a,b]=c(i),[d,e]=c(i+1);o.push(1,y,0,a,y,b,d,y,e)}return o}      // cylindre fermé aux deux bouts
 function cyla(n,k){let o=cyl(n),c=i=>[cos(i/n*TAU),sin(i/n*TAU)];for(let i=0;i<n;i++)for(let y of[0,1]){let[a,b]=c(i),[d,e]=c(i+1);o.push(a,y,b,d,y,e,a*k,y,b*k,a*k,y,b*k,d,y,e,d*k,y,e*k)}return o}      // cylindre dont les bouts sont des anneaux (ouvert au centre)
 function cyl(n){let o=[];for(let i=0;i<n;i++){let a=i/n*TAU,b=(i+1)/n*TAU,x=cos(a),z=sin(a),X=cos(b),Z=sin(b);o.push(x,0,z,x,1,z,X,0,Z,X,0,Z,x,1,z,X,1,Z)}return o}
-const mesh=(a,t)=>{let b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,new Float32Array(a.flat(2)),35044);return{b,n:a.flat(2).length/3,t}};
-const I1F=ico(1),M0=mesh(ico(0),0),M1=mesh(I1F,0),M2=mesh(ico(2),0),M3=mesh(ico(3),0),M4=mesh(ico(4),0),M5=mesh(ico(5),0),MC=mesh(cyl(7),1),MD=mesh(cyl(5),1),MW=mesh(cyl(28),1),MK=mesh(cylc(18),1),MKa=mesh(cyla(18,.78),1),MO=mesh([1,0,0,0,1,0,0,0,1,0,1,0,-1,0,0,0,0,1,-1,0,0,0,-1,0,0,0,1,0,-1,0,1,0,0,0,0,1,0,1,0,1,0,0,0,0,-1,-1,0,0,0,1,0,0,0,-1,0,-1,0,-1,0,0,0,0,-1,1,0,0,0,-1,0,0,0,-1],0);
+const buf=a=>{let b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,new Float32Array(a),35044);return b},
+// br : rayon englobant du maillage. t : 0 sphère (normale = position), 1 cylindre, 2 maillage à normales propres (n). s : forme tracée par rayon qui le remplace en rendu soigné (1 sphère, 2 tube) ; voir gfx.js
+mesh=(a,t,s=0,n,c)=>{a=a.flat(2);let br=1;if(t>1){br=0;for(let i=0;i<a.length;i+=3)br=max(br,hypot(a[i],a[i+1],a[i+2]))}return{br,b:buf(a),n:a.length/3,t,s,nb:n&&buf(n.flat(2)),cb:c&&buf(c)}};
+// surface de révolution autour de y : P = profil fermé [[rayon, hauteur], …], n secteurs ; normales tirées du profil
+function lathe(P,n,col){let A=[],B=[],D=[],N=P.map((_,i)=>{let a=P[max(0,i-1)],b=P[min(P.length-1,i+1)];let x=b[1]-a[1],y=a[0]-b[0],l=hypot(x,y)||1;return[x/l,y/l]});
+  for(let i=1;i<P.length;i++)for(let k=0;k<n;k++){let q=[[i-1,k],[i,k],[i,k+1],[i-1,k],[i,k+1],[i-1,k+1]];if(!P[i-1][0])q=q.slice(0,3);else if(!P[i][0])q=[q[0],q[1],q[5]];
+    for(let[u,v]of q){let g=v/n*TAU,c=cos(g),s=sin(g);A.push(P[u][0]*c,P[u][1],P[u][0]*s);B.push(N[u][0]*c,N[u][1],N[u][0]*s);col&&D.push(...col(P[u][1],v/n),1)}}
+  return mesh(A,2,0,B,col&&D)}
+const I1F=ico(1),M0=mesh(ico(0),0,1),M1=mesh(I1F,0,1),M2=mesh(ico(2),0,1),M3=mesh(ico(3),0),M4=mesh(ico(4),0),M5=mesh(ico(5),0),MC=mesh(cyl(7),1,2),MD=mesh(cyl(5),1,2),MW=mesh(cyl(28),1),MK=mesh(cylc(18),1),MKa=mesh(cyla(18,.78),1),MO=mesh([1,0,0,0,1,0,0,0,1,0,1,0,-1,0,0,0,0,1,-1,0,0,0,-1,0,0,0,1,0,-1,0,1,0,0,0,0,1,0,1,0,1,0,0,0,0,-1,-1,0,0,0,1,0,0,0,-1,0,-1,0,-1,0,0,0,0,-1,1,0,0,0,-1,0,0,0,-1],0);
+// globule rouge au repos : profil biconcave mesuré par Evans et Fung (1972), rayon 3,91 µm, volume 94 fL. En µm.
+const MRB=lathe([...Array(49)].map((_,i)=>{let g=i/48*PI,r=sin(g),q=r*r;return[i%48?3.91*r:0,sign(-cos(g))*abs(cos(g))*3.91*.5*(.207+2.003*q-1.123*q*q)]}),40),
+// coque du vaisseau Nautile : profil de goutte, nez sombre, liseré safran ; et ses nacelles. y vers l'avant.
+MHU=lathe([...Array(41)].map((_,i)=>{let t=i/40,y=.52-t*.98;return[i%40?.158*sin(PI*t**.62)**.72*(1-.18*t)+(t>.9?.02:0):0,y]}).reverse(),36,y=>y>.44?[.09,.12,.16]:abs(y-.405)<.012||abs(y+.2)<.016||y<-.4?[1,.55,.13]:y<-.33&&y>-.36?[.2,.26,.32]:[.93,.95,.96]),
+MNA=lathe([[0,-.2],[.03,-.2],[.046,-.17],[.05,-.06],[.05,.04],[.04,.12],[.022,.17],[0,.185]],20,y=>y<-.13?[1,.55,.13]:y>.1?[.09,.12,.16]:[.4,.62,.78]),
+// globule rouge dans un capillaire de 5 µm : forme en parachute, creusée à l'arrière ; rayon 2,25 µm, longueur 7,5 µm, ≈ 83 fL
+MRP=lathe([...Array(41)].map((_,i)=>{let u=i/40,L=7.5,R=2.25,v=1-u,t,c=2.2,ro=v=>v<.62?R*sqrt(max(0,1-(1-v/.62)**2.2)):R*(1-.1*((v-.62)/.38)**2);
+  if(i<13){t=i/12;return[i?ro(1)*.8*t:0,L/2-L+c*(1-t*t)]}u=(i-13)/27;v=(1-u)**1.6;return[i<40?ro(v):0,L/2-L*v]}),32);
 
-const sh=(t,s)=>{let o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+s);gl.compileShader(o);return o},PG=gl.createProgram();
-gl.attachShader(PG,sh(35633,`layout(location=0)in vec3 p;layout(location=1)in vec4 a;layout(location=2)in vec4 b;layout(location=3)in vec4 c;layout(location=4)in vec4 k;
-uniform mat4 V,M;uniform float T;out vec3 n,w;out vec4 q;
-void main(){vec4 h=vec4(p,1);vec3 N=T>0.?vec3(p.x,0,p.z):p;
-N/=vec3(a.x*a.x+b.x*b.x+c.x*c.x,a.y*a.y+b.y*b.y+c.y*c.y,a.z*a.z+b.z*b.z+c.z*c.z);
-n=mat3(M)*vec3(dot(a.xyz,N),dot(b.xyz,N),dot(c.xyz,N));
-w=(M*vec4(dot(a,h),dot(b,h),dot(c,h),1)).xyz;gl_Position=V*vec4(w,1);q=k;}`));
-gl.attachShader(PG,sh(35632,`in vec3 n,w;in vec4 q;uniform vec3 F;uniform vec4 P,C,Q,H[6],S[4];uniform float D,G,A,B,N;out vec4 o;
-void main(){if(G==3.&&(length(w)<N||distance(w,Q.xyz)<Q.w))discard;if(G==1.){if(distance(w,P.xyz)<P.w)discard;for(int i=0;i<6;i++)if(distance(w,H[i].xyz)<H[i].w)discard;}if(G==2.&&distance(w,C.xyz)>C.w)discard;if(G>3.5){int i=G>5.5?2:0;if(mod(G,2.)<.5?distance(w,S[i].xyz)<S[i].w:distance(w,S[i+1].xyz)>S[i+1].w)discard;}
-vec3 N=normalize(n),v=normalize(-w);float s=dot(N,v);if(s<0.){N=-N;s=-s;}
-float r=1.-s,l=max(dot(N,normalize(vec3(.4,.8,.45))),0.);
-vec3 c=(q.rgb*(.3+.5*s+.3*l)+vec3(.5,.7,.8)*r*r*r*.35+vec3(.2)*pow(max(dot(N,normalize(v+normalize(vec3(.4,.8,.45)))),0.),40.))*B;
-float e=q.a*A;if(q.a<1.)e=min(1.,e*(1.+2.2*r*r));
-o=vec4(mix(F,c,exp(-length(w)*D)),e);}`));
-gl.linkProgram(PG);gl.useProgram(PG);
-const U={};for(let n of'VMTFPCDGABNQHS')U[n]=gl.getUniformLocation(PG,n);
 let GEN=0;
 
 // couches -> blocs spatiaux (LOD + culling par bloc)
@@ -70,15 +69,19 @@ function mkch(L,a,cap,org,rad){
   let n=a?a.length/16:0,f=new Float32Array(a||cap*16),c=org||[0,0,0],r=rad||0,i,o;
   if(a){if(!org){for(i=0;i<n;i++)o=i*16,c[0]+=f[o+3]/n,c[1]+=f[o+7]/n,c[2]+=f[o+11]/n}
     for(i=0;i<n;i++){o=i*16;let x=a[o+3]-c[0],y=a[o+7]-c[1],z=a[o+11]-c[2];f[o+3]=x;f[o+7]=y;f[o+11]=z;
-      r=max(r,hypot(x,y,z)+sqrt(max(a[o]**2+a[o+4]**2+a[o+8]**2,a[o+1]**2+a[o+5]**2+a[o+9]**2,a[o+2]**2+a[o+6]**2+a[o+10]**2)))}}
-  let v=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(v);
-  gl.bindBuffer(34962,L.m.b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,5126,false,0,0);
-  gl.bindBuffer(34962,b);gl.bufferData(34962,f,a?35044:35048);
-  for(i=1;i<5;i++)gl.enableVertexAttribArray(i),gl.vertexAttribPointer(i,4,5126,false,64,i*16-16),gl.vertexAttribDivisor(i,1);
-  let h={L,n,N:n,f:a?0:f,c,r,A:1,m:0,v,b,cap};L.ch.push(h);return h}
-const fin=()=>{for(let L of LY)if(L.k){for(let a of L.k.values())mkch(L,a,0,L.z0&&[0,0,0]);L.k=0}},
+      r=max(r,hypot(x,y,z)+L.m.br*sqrt(max(a[o]**2+a[o+4]**2+a[o+8]**2,a[o+1]**2+a[o+5]**2+a[o+9]**2,a[o+2]**2+a[o+6]**2+a[o+10]**2)))}}
+  let b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,f,a?35044:35048);
+  let h={L,n,N:n,f:a?0:f,c,r,A:1,m:0,v:[],b,cap};L.ch.push(h);return h}
+// tableau de sommets d'un bloc, créé au premier dessin : i = 0 maillage, 1 forme tracée par rayon, 2 et 3 versions allégées d'une protéine
+function vao(h,i){let v=h.v[i];if(v)return gl.bindVertexArray(v);let m=i>1?h.L.m.lod[i-2]:i?[0,MQ,MB][h.L.m.s]:h.L.m;gl.bindVertexArray(h.v[i]=gl.createVertexArray());
+  gl.bindBuffer(34962,m.b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,5126,false,0,0);
+  if(m.nb)gl.bindBuffer(34962,m.nb),gl.enableVertexAttribArray(5),gl.vertexAttribPointer(5,3,5126,false,0,0);
+  if(m.cb)gl.bindBuffer(34962,m.cb),gl.enableVertexAttribArray(6),gl.vertexAttribPointer(6,4,5126,false,0,0);
+  gl.bindBuffer(34962,h.b);for(i=1;i<5;i++)gl.enableVertexAttribArray(i),gl.vertexAttribPointer(i,4,5126,false,64,i*16-16),gl.vertexAttribDivisor(i,1)}
+const delc=h=>{gl.deleteBuffer(h.b);h.v.forEach(v=>gl.deleteVertexArray(v))},
+fin=()=>{for(let L of LY)if(L.k){for(let a of L.k.values())mkch(L,a,0,L.z0&&[0,0,0]);L.k=0}},
 dy=(L,cap,org,rad)=>mkch(L,0,cap,org,rad),
-clr=L=>{L.ch.forEach(h=>{gl.deleteBuffer(h.b);gl.deleteVertexArray(h.v)});L.ch=[];L.k=new Map},
+clr=L=>{L.ch.forEach(delc);L.ch=[];L.k=new Map},
 up=h=>{h.n&&(gl.bindBuffer(34962,h.b),gl.bufferSubData(34962,0,h.f,0,h.n*16))};
 function dS(h,p,r,c){if(h.n>=h.cap)return;let f=h.f,o=h.n++*16,q=h.c;f[o]=f[o+5]=f[o+10]=r;f[o+3]=p[0]-q[0];f[o+7]=p[1]-q[1];f[o+11]=p[2]-q[2];f[o+12]=c[0];f[o+13]=c[1];f[o+14]=c[2];f[o+15]=c[3]}
 function dCy(h,a,b,r,c){if(h.n>=h.cap)return;let y=sb(b,a),x=pp(y),w=cr(x,nm(y)),f=h.f,o=h.n++*16,q=h.c;
