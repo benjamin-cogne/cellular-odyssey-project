@@ -2,8 +2,9 @@
 const MM=new Float32Array(16),VV=new Float32Array(16),TGT=[CF.fg,[.02,.08,.12],[.07,.04,.14]],
 OTG={mit:[.24,.08,.06],rer:[.06,.14,.26],gol:[.21,.07,.21],lys:[.17,.19,.13],dya:[.2,.16,.09],icd:[.07,.18,.2],myf:[.15,.06,.12],nol:[.08,.05,.15]},HB=new Float32Array(24);
 const ev=L=>min(L.vis,L.vz*z)*(GQ<2&&L.m.lod?.65:1);
+// une couche de vue guidée (sx) se voit d'où que l'on vienne : on peut ouvrir une vue depuis le sang, avant d'être entré dans la cellule (ct < 1,5)
 function vis(h){if(!h.n||h.A<=0||SX&&SX.solo&&!h.L.sx||h.L.zn&&z<h.L.zn||h.L.zx&&z>=h.L.zx)return 0;let m=h.m,d=sb(m?[m[12],m[13],m[14]]:h.c,E),l=ln(d),s=l-h.r,L=h.L;h.d=d;h.k=l+h.r;
-  let g=L.rg,q=ds(p,Nc);if(L.io&&(L.io>0)!=(ORG&&ORG.i=='nol')||L.tx&&TXH||!L.ex&&!h.ex&&!reg&&ct<1.5&&!NX||g==1&&reg>1&&q<Rn-.35||g==2&&reg<2&&q>Rn+.3||g==3&&(reg>1||q<Rn+.25))return 0;if(m)return 1;if(L.G==3&&q>Rn+.4&&dt(d,sb(Nc,E))>q*q+.4*q)return 0;       // vue de l'extérieur, la moitié arrière de la chromatine est cachée par celle de devant
+  let g=L.rg,q=ds(p,Nc);if(L.io&&(L.io>0)!=(ORG&&ORG.i=='nol')||L.tx&&TXH||!L.ex&&!h.ex&&!reg&&ct<1.5&&!NX&&!(SX&&L.sx)||g==1&&reg>1&&q<Rn-.35||g==2&&reg<2&&q>Rn+.3||g==3&&(reg>1||q<Rn+.25))return 0;if(m)return 1;if(L.G==3&&q>Rn+.4&&dt(d,sb(Nc,E))>q*q+.4*q)return 0;       // vue de l'extérieur, la moitié arrière de la chromatine est cachée par celle de devant
   if(s>ev(L)||s>FAR||s>4.5*FR()||L.nl&&s<.85*ev(L.nl))return 0;
   return!(l>h.r&&acos(cl(dt(d,vf)/l,-1,1))-asin(h.r/l)>HF)}
 // programme courant et réglages communs de l'image, envoyés une fois par programme
