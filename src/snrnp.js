@@ -163,10 +163,11 @@ function sxGo(q){let Q=SXQ[q],X=nm(cr(f,u)),O;AP=0;SXK=[];O=Q.o();document.body.
   $('pm').style.display='block';$('pm').classList.remove('mn');$('pmc').style.display='none';sxN(1)}
 function sxEnd(){let M=SX;M.Q.en&&M.Q.en(M);document.body.classList.remove('rx');z=M.z0;p=M.p0;f=M.fs;u=M.us;SX=0;dSx0.n=dSx1.n=0;QL.forEach(e=>e.style.display='none');shp.forEach(h=>h.A=1);SXK.forEach(h=>h.A=1);SXK=[];
   $('pm').style.display='none';$('hl').style.display='flex';$('hr').style.display=mk.style.display='';hT=0}
+// M.of : décalage de la scène à l'écran calculé par la vue (voir ndFit) ; sinon, décalage fixe à côté du panneau
 function sxS(d){let M=SX,S=M.Q.S[M.st];if(M.Q.fs)return M.Q.fs(d,M);M.yaw-=(tjx+(keys.ArrowRight|0)-(keys.ArrowLeft|0))*d*1.5;M.pit=cl(M.pit+(tjy+(keys.ArrowUp|0)-(keys.ArrowDown|0))*d,-1.3,1.3);
   if(tzm)M.zt=0,z=cl(z*2**(tzm*1.5*d),M.Q.zn||.0015,M.zx);if(M.zt){z*=(M.zt/z)**min(1,d*2.6);abs(z/M.zt-1)<.01&&(M.zt=0)}
   M.pz||(M.t+=d);if(S){M.ta=min(M.t/S.T,1);if(M.t>S.T*(S.h||1.45))M.t=0}        // l'état final reste affiché un moment, puis la boucle se rejoue
-  M.Cc=lp(M.Cc,M.Ct,min(1,d*4.5));let v=rot(M.fb,M.ub,M.yaw),r=nm(cr(M.ub,v));v=rot(v,r,M.pit*.8);f=v;u=nm(cr(v,r));p=ad(M.Cc,innerWidth>innerHeight?ml(vr,-z*1.6):ml(vu,z*.9));vel=0;nI=0}
+  M.Cc=lp(M.Cc,M.Ct,min(1,d*4.5));let v=rot(M.fb,M.ub,M.yaw),r=nm(cr(M.ub,v));v=rot(v,r,M.pit*.8);f=v;u=nm(cr(v,r));p=ad(M.Cc,M.of?ad(ml(vr,-M.of[0]*z),ml(vu,-M.of[1]*z)):innerWidth>innerHeight?ml(vr,-z*1.6):ml(vu,z*.9));vel=0;nI=0}
 function sxD(){let M=SX,S=M.Q.S[M.st];nxl=0;dSx0.n=dSx1.n=0;dSx0.c=dSx1.c=M.O;
   if(M.Q.fd)M.Q.fd(M);else if(S)S.d(M.ta,S);else M.Q.sd();
   for(let i=nxl;i<QL.length;i++)QL[i].style.display='none';up(dSx0);up(dSx1)}

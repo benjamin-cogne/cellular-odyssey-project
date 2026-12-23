@@ -38,7 +38,7 @@ function lbin(h,lv,s,K){let f=h.sf,n=h.n,d=h.d,i,j,k,c=Array(lv.length).fill(0),
 function drl(h,i,v,M,fc,cf,lo,hi,K=0,o=0,n=h.n){let L=h.L,nc=!L.G&&!(L.pf>1)&&(!i||i==3||i==4&&!h.op&&!h.f&&!L.al),U=use(nc?i?i+3:5:i),P=PC;gl.uniformMatrix4fv(U.M,false,MM);gl.uniform3f(U.LR,lo,hi,K);u1(P,'G',L.G);u1(P,'A',h.A);u1(P,'gs',L.gs==null?1:L.gs);u1(P,'B',SX&&!L.sx?.22:RX&&!L.rx?.7:NX&&L.nxd?NX.dm:L.dim&&TG.on?.3:1);
   if(i&&i!=2&&i<4)u1(P,'ic',ORG||ct>=0||SX||RX||NX||PM||h.m?1:.25);
   if(i)u1(P,'Z',L.pf&&(i&1?L.pf>1?2:0:L.pf)||0);else u1(P,'T',M.t);
-  let c=i==1?0:i==2?1028:i==3?1029:i==4?L.al?1029:h.op||h.f?0:1029:!fc&&(M.t&&!M.lod&&!L.m.lod||L.al&&!cf||ORG&&!L.m.lod)?0:fc||cf==1?1028:1029;       // faces écartées : aucune, avant (1028) ou arrière (1029)
+  let c=i==1?0:i==2?1028:i==3?1029:i==4?L.al?1029:h.op||h.f?0:1029:!fc&&(M.t&&!M.lod&&!L.m.lod&&!L.cu||L.al&&!cf||ORG&&!L.m.lod)?0:fc||cf==1?1028:1029;       // faces écartées : aucune, avant (1028) ou arrière (1029)
   if(i==1)u1(P,'U',fc?1:0);if(c!=CFC){c?(gl.enable(2884),gl.cullFace(c)):gl.disable(2884);CFC=c}
   TRI+=n*M.n/3;DRW++;vao(h,v,M);
   if(((h.vo||(h.vo=[]))[v]||0)!=o){h.vo[v]=o;gl.bindBuffer(34962,h.b);for(let j=1;j<5;j++)gl.vertexAttribPointer(j,4,5126,false,64,o*64+j*16-16)}
