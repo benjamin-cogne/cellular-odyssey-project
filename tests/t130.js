@@ -3,8 +3,8 @@
 const {open}=require('./tl.js');const lang=process.argv[2]||'fr';
 (async()=>{const {b,pg,errs,ev}=await open(2,{vp:{width:1100,height:620},lang});await pg.waitForTimeout(400);
  await ev(()=>{bnGo(0);return 1});await pg.waitForTimeout(500);
- console.log('portals',await ev(()=>['m1','cb','st','hp','me','mu','ey','th'].map(k=>{let v=bnVw(k);p=bnA(v.q);f=v.f;u=nm(cr(cr(f,[0,1,0]),f));z=v.z;vel=0;for(let i=0;i<8;i++)bnS(.05,SX);let e=$('pmo').querySelector('button');return k+': '+(/^Sh2\d\d$/.test(e.dataset.r)?e.textContent:'—')}).join(' | ')));
- await pg.click('#pmo button[data-r="Sh13"]');console.log('map list',await ev(()=>[...$('pmo').querySelectorAll('button')].slice(0,6).map(b=>b.textContent).join(' | ')));await ev(()=>SXQ.bz.cl(SX,14));
+ console.log('portals',await ev(()=>['prg','cb','put','hpb','me','mu','ey','tmd'].map(k=>{bnSe(SX,k);for(let i=0;i<120;i++)bnS(.05,SX);let e=$('pmo').querySelector('button');return k+': '+(/^Sh2\d\d$/.test(e.dataset.r)?e.textContent:'—')}).join(' | ')));
+ await ev(()=>SXQ.bz.cl(SX,13));console.log('map list',await ev(()=>[...$('pmo').querySelectorAll('button')].slice(0,6).map(b=>b.textContent).join(' | ')));await ev(()=>SXQ.bz.cl(SX,14));
  for(const id of ['cx','cbm','stm','hpm','spm','rtm']){const r=await ev(id=>{let P=BPL[id];SX.pl&&SXQ.bz.cl(SX,16);SXQ.bz.cl(SX,200+P.ix);for(let i=0;i<6;i++)bpS(.05,SX);let K=bpKs(P),near=[];
     let o={title:$('pmt').textContent,spheres:P.L0.ch.map(h=>h.n).join(),tubes:P.L1.ch.map(h=>h.n).join(),colliders:P.C.length,noCard:[...new Set(P.C.map(c=>c.i))].filter(k=>!P.I[k]),nan:P.C.filter(c=>!c.a.every(isFinite)).length};
     for(let k of K){let v=bpVw(P,k);p=ad(P.O,v.q);f=v.f;u=nm(cr(cr(f,[0,1,0]),f));z=v.z;for(let i=0;i<7;i++)bpS(.05,SX);near.push(k+(SX.nk==k?'✓':'→'+SX.nk))}o.near=near.join(' ');

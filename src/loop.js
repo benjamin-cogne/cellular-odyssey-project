@@ -153,11 +153,11 @@ function tick(t){if(gen!=GEN)return;let d=min(.05,(t-last)/1e3)||0;last=t;
   sim(d,ln(E)<GR+1.1,ds(E,PS)<4);PM&&pmD();oT();nolT();lamT();vesi(d);bcn();flm();RX&&rxD();NX&&nxD();SX&&sxD();ntD();synT();mgD();[dA.t,dA.j,dA.s,dB,dC.t,dC.j,dC.s,dD,dV,dE,dG,dF,dQa,dQb,dQe,dLm,dLb].forEach(up);DPL.forEach(up);
   cam(d);FG=lp(FG,SX&&SX.Q.bg||ORG&&OTG[ORG.pl||ORG.i]||(reg?TGT[reg]:LU?FB:TGT[0]),min(1,d*2));draw();hud(d);requestAnimationFrame(tick)}
 onkeydown=e=>{if(e.target.id=='q')return;keys[e.code]=1;/Arrow|Space/.test(e.code)&&e.preventDefault()};onkeyup=e=>{keys[e.code]=0};
-const PT=new Map;let pd0=0;        // mode polymérase : glisser = tourner, pincer = zoomer
-cv.onpointerdown=e=>{if(PM||RX||NX||SX)cv.setPointerCapture(e.pointerId),PT.set(e.pointerId,[e.clientX,e.clientY]),pd0=0;else go&&!NV&&pick(e)};
+const PT=new Map;let pd0=0,PT0=0;        // mode polymérase : glisser = tourner, pincer = zoomer
+cv.onpointerdown=e=>{if(PM||RX||NX||SX)cv.setPointerCapture(e.pointerId),PT.set(e.pointerId,[e.clientX,e.clientY]),PT0=PT.size>1?0:[e.clientX,e.clientY,performance.now()],pd0=0;else go&&!NV&&pick(e)};
 cv.onpointermove=e=>{let a=PT.get(e.pointerId),x=e.clientX,y=e.clientY;if(!a||!(PM||RX||NX||SX))return;PT.set(e.pointerId,[x,y]);
   if(PT.size>1){let[q,r]=[...PT.values()],h=hypot(q[0]-r[0],q[1]-r[1])||1;pd0&&(z=cl(z*pd0/h,RX||NX?.0009:SX?SX.Q.zn||.0015:reg>1&&TG.nd<.03?.0005:.003,(RX||NX||SX).zx||.2),RX&&(RX.zt=0),NX&&(NX.zt=0),SX&&(SX.zt=0));pd0=h}else{let M=PM||RX||NX||SX;M.yaw+=(x-a[0])*.006;M.pit=cl(M.pit-(y-a[1])*.006,-1.2,1.2)}};
-cv.onpointerup=cv.onpointercancel=e=>{PT.delete(e.pointerId);pd0=0};
+cv.onpointerup=cv.onpointercancel=e=>{if(e.type=='pointerup'&&SX&&SX.Q.tp&&PT.size==1&&PT0&&hypot(e.clientX-PT0[0],e.clientY-PT0[1])<7&&performance.now()-PT0[2]<600)SX.Q.tp(SX,e.clientX,e.clientY);PT.delete(e.pointerId);pd0=0};       // toucher sans glisser : la vue peut désigner ce qui est sous le doigt (tp)
 onwheel=e=>{ct<0&&(reg||SX?(z=cl(z*2**(-e.deltaY*.002),RX||NX?.0009:SX?SX.Q.zn||.0015:reg>1&&TG.nd<.03?.0005:.002,(RX||NX||SX).zx||.4),RX&&(RX.zt=0),NX&&(NX.zt=0),SX&&(SX.zt=0)):ZM=cl(ZM*2**(-e.deltaY*.002),.35,4))};
 {let J=$('joy'),n=J.firstChild;
  J.onpointerdown=J.onpointermove=e=>{if(e.type[7]=='d')J.setPointerCapture(e.pointerId);else if(!J.hasPointerCapture(e.pointerId))return;

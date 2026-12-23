@@ -7,7 +7,7 @@ fs.mkdirSync(P('dist'),{recursive:true});
 (async()=>{
 const rd=f=>fs.readFileSync(P(f),'utf8'),seq=f=>rd(f).trim().toUpperCase();
 // ordre de concaténation à l'intérieur de boot(CT,GX) : il compte (déclarations const/let utilisées par les fichiers suivants)
-const ORDER=['cells','world','bands-data','nucleus','chromatin','cell-structures','cardio','synapses','tissues','physics','loop','genes','interact','nucleolus-lamina','reactions','impulse','snrnp','heartbeat','sarcomere','interiors','interiors-text','histone','decode','nucleotides','nucleosome-data','nucleosome','entry','chrfibre','brain','brainmap','places','glia','chromstate','territories','mitosis','ribosome','heartstory','mendel-data','mendel','goto','life'];
+const ORDER=['cells','world','bands-data','nucleus','chromatin','cell-structures','cardio','synapses','tissues','physics','loop','genes','interact','nucleolus-lamina','reactions','impulse','snrnp','heartbeat','sarcomere','interiors','interiors-text','histone','decode','nucleotides','nucleosome-data','nucleosome','entry','chrfibre','brain','brain-atlas','brainmap','neurogen','places','glia','chromstate','territories','mitosis','ribosome','heartstory','mendel-data','mendel','goto','life'];
 const inner=ORDER.map(f=>rd('src/'+f+'.js')).join('\n').replace('__SEQ0__',seq('src/seq/hbb.txt')).replace('__SEQ1__',seq('src/seq/hamp.txt')).replace('__SEQ2__',seq('src/seq/fos.txt')).replace('__SEQ3__',seq('src/seq/tnnc1.txt'));
 const {scan}=require('./i18n/ext.js'),EN=fs.existsSync(P('i18n/en.json'))?JSON.parse(rd('i18n/en.json')):{S:{},T:{}},TOK={'Glycogène':'Glycogen','Protéine':'Protein','ARNt':'tRNA','Cible':'Target','ARN':'RNA','ADN':'DNA','Pompe':'Pump','Myosine':'Myosin','Actine':'Actin'};
 let miss=[];
@@ -17,7 +17,7 @@ const tr=src=>{const it=scan(src).sort((a,b)=>b.s-a.s);miss=[];       // de la f
     else{en=(i.t?EN.T:EN.S)[i.k];if(en==null){miss.push(i.k);continue}if(en===''||en===i.k)continue;en=i.t?'`'+en+'`':JSON.stringify(en)}
     src=src.slice(0,i.s)+'(LG?'+en+':'+o+')'+src.slice(i.e)}
   return src};
-const mk=dev=>tr(rd('src/engine.js')+'\n'+rd('src/gfx.js')+'\n'+rd('src/protein-data.js')+'\n'+rd('src/proteins.js')+'\n'+rd('src/hero.js')+'\n'+rd('src/ui.js')+'\nfunction boot(CT,GX){\n'+inner+(dev?'\nwindow.__ev=c=>eval(c);':'')+'\n}\n'+rd('src/start.js'));
+const mk=dev=>tr(rd('src/engine.js')+'\n'+rd('src/gfx.js')+'\n'+rd('src/protein-data.js')+'\n'+rd('src/brain-data.js')+'\n'+rd('src/proteins.js')+'\n'+rd('src/hero.js')+'\n'+rd('src/ui.js')+'\nfunction boot(CT,GX){\n'+inner+(dev?'\nwindow.__ev=c=>eval(c);':'')+'\n}\n'+rd('src/start.js'));
 // feuille de style, polices (licence OFL) et vignettes sont incorporées : le jeu reste un seul fichier
 const b64=(f,t)=>fs.existsSync(P(f))?'data:'+t+';base64,'+fs.readFileSync(P(f)).toString('base64'):'';
 const css=rd('src/ui.css').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\n\s*/g,'').replace(/__F(\d)__/g,(m,i)=>b64('src/fonts/'+['title','title-italic','text','text-bold'][i]+'.woff2','font/woff2')).replace(/__T(\d)__/g,(m,i)=>b64('src/thumbs/'+i+'.webp','image/webp'));

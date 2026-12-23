@@ -762,3 +762,32 @@ rb:asm	RPL35A	612528	AD	Anémie de Diamond-Blackfan 5	Diamond-Blackfan anaemia 5
 rb:cyt	SBDS	260400	AR	Syndrome de Shwachman-Diamond	Shwachman-Diamond syndrome	12496757	Boocock GR, Nat Genet 2003
 rb:cyt	DNAJC21	617052	AR	Insuffisance médullaire 3	Bone marrow failure syndrome 3	27346687	Tummala H, Am J Hum Genet 2016
 rb:rib	RPSA	271400	AD	Asplénie congénitale isolée	Isolated congenital asplenia	23579497	Bolze A, Science 2013
+# Carte du cerveau (brainmap.js, vue bz : clé de la structure) et naissance du cortex (neurogen.js, vue bd : clé de l'étape)
+bd:d1	SHH	142945	AD	Holoprosencéphalie 3	Holoprosencephaly 3	8896572	Roessler E, Nat Genet 1996
+bd:d1	ZIC2	609637	AD	Holoprosencéphalie 5	Holoprosencephaly 5	9771712	Brown SA, Nat Genet 1998
+bd:d1	SIX3	157170	AD	Holoprosencéphalie 2	Holoprosencephaly 2	10369266	Wallis DE, Nat Genet 1999
+bd:d2	ASPM	608716	AR	Microcéphalie primaire 5	Primary microcephaly 5	12355089	Bond J, Nat Genet 2002
+bd:d2	MCPH1	251200	AR	Microcéphalie primaire 1	Primary microcephaly 1	12046007	Jackson AP, Am J Hum Genet 2002
+bd:d2	WDR62	604317	AR	Microcéphalie primaire 2, avec ou sans malformation du cortex	Primary microcephaly 2, with or without cortical malformations	20729831	Bilguvar K, Nature 2010
+bd:d2	CDK5RAP2	604804	AR	Microcéphalie primaire 3	Primary microcephaly 3	15793586	Bond J, Nat Genet 2005
+bd:d3	NDE1	614019	AR	Lissencéphalie 4, avec microcéphalie	Lissencephaly 4, with microcephaly	21529751	Alkuraya FS, Am J Hum Genet 2011
+bd:d5	PIK3R2	603387	AD	Mégalencéphalie, polymicrogyrie, polydactylie et hydrocéphalie 1	Megalencephaly-polymicrogyria-polydactyly-hydrocephalus syndrome 1	22729224	Riviere JB, Nat Genet 2012
+bd:d6	PAFAH1B1	607432	AD	Lissencéphalie 1	Lissencephaly 1	8355785	Reiner O, Nature 1993
+bd:d6	DCX	300067	XL	Lissencéphalie et hétérotopie en bande liées à l'X	X-linked lissencephaly and subcortical band heterotopia	9489699	des Portes V, Cell 1998
+bd:d6	RELN	257320	AR	Lissencéphalie 2, de type Norman-Roberts	Lissencephaly 2 (Norman-Roberts type)	10973257	Hong SE, Nat Genet 2000
+bd:d6	TUBA1A	611603	AD	Lissencéphalie 3	Lissencephaly 3	17218254	Keays DA, Cell 2007
+bd:d6	FLNA	300049	XL	Hétérotopie périventriculaire 1	Periventricular heterotopia 1	9883725	Fox JW, Neuron 1998
+bd:d6	ARFGEF2	608097	AR	Hétérotopie périventriculaire avec microcéphalie	Periventricular heterotopia with microcephaly	14647276	Sheen VL, Nat Genet 2004
+bd:d8	ARX	300215	XL	Lissencéphalie 2 liée à l'X	X-linked lissencephaly 2	12379852	Kitamura K, Nat Genet 2002
+bd:da	ADGRG1	606854	AR	Polymicrogyrie frontopariétale bilatérale	Bilateral frontoparietal polymicrogyria	15044805	Piao X, Science 2004
+bd:da	TUBB2B	610031	AD	Dysplasie corticale complexe avec autres malformations cérébrales 7	Complex cortical dysplasia with other brain malformations 7	19465910	Jaglin XH, Nat Genet 2009
+bd:da	LAMB1	615191	AR	Lissencéphalie 5	Lissencephaly 5	23472759	Radmanesh F, Am J Hum Genet 2013
+bz:aqd	L1CAM	307000	XL	Hydrocéphalie par sténose de l'aqueduc	Hydrocephalus due to aqueductal stenosis	1303258	Rosenthal A, Nat Genet 1992
+bz:cca	DCC	157600	AD	Mouvements en miroir 1, avec ou sans agénésie du corps calleux	Mirror movements 1 and/or agenesis of the corpus callosum	28250454	Marsh AP, Nat Genet 2017
+bz:scp	AHI1	608629	AR	Syndrome de Joubert 3	Joubert syndrome 3	15322546	Ferland RJ, Nat Genet 2004
+bz:olb	ANOS1	308700	XL	Syndrome de Kallmann 1	Kallmann syndrome 1	1922361	Franco B, Nature 1991
+bz:sn	PRKN	600116	AR	Maladie de Parkinson juvénile 2	Juvenile Parkinson disease 2	29644727	Kasten M, Mov Disord 2018
+bz:pha	PSEN1	607822	AD	Maladie d'Alzheimer 3	Alzheimer disease 3	7596406	Sherrington R, Nature 1995
+bz:n8	GJB2	220290	AR	Surdité autosomique récessive 1A	Autosomal recessive deafness 1A	9139825	Kelsell DP, Nature 1997
+bz:hso	AVP	125700	AD	Diabète insipide neurohypophysaire	Neurohypophyseal diabetes insipidus	1826300	Ito M, J Clin Invest 1991
+bz:n2	OPA1	165500	AD	Atrophie optique dominante 1	Optic atrophy 1	30165240	Ham M, Mitochondrion 2019

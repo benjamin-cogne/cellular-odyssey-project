@@ -1,19 +1,9 @@
 // ================= le cerveau : types de cellules, régions, circuits, et leurs effets dans le corps =================
 // Vues guidées (moteur de snrnp.js) ouvertes par le bouton « 🧠 Explorer le cerveau » : SXQ.bc (types de cellules, échelle du micromètre) et six circuits
-// dessinés sur une maquette du cerveau et du corps (échelle du centimètre) : bv vision, bm mouvement, bl mémoire, bb décision, bs stress, bh équilibre du corps.
-// La maquette est schématique : l'hémisphère droit vu par sa face interne, en nuage de billes ; les structures profondes sont des sphères ; les organes du corps
-// ne sont ni à l'échelle ni à leur place exacte. Les trajets sont justes dans leur ordre et leurs relais, pas dans leur tracé.
-const bX=q=>sxW([q[0]*1e3,q[1]*1e3,q[2]*1e3]),bS=(q,r,c)=>dS(dSx0,bX(q),r,c),bU=(a,b,r,c)=>dT(dSx1,bX(a),bX(b),r,c),bL=(q,t,c)=>sxL(bX(q),t,c),bK=h=>kc(h),bC=(x,y)=>[x*1e3,y*1e3],
-// ---------------- maquette du cerveau ----------------
-BRM=(()=>{let g=wyG(77),P=[],i,sp=()=>{let v=g()*2-1,a=g()*TAU,s=sqrt(1-v*v);return[s*cos(a),v,-abs(s*sin(a))]};
-  for(i=0;i<3000;i++){let d=sp(),x=d[0]*8.6,y=d[1]*5.4+.9;if(y<-2)y=-2-(-2-y)*.3;if(x>5)y-=(x-5)*.18;P.push([[x,y,d[2]*6.4],.34,0])}
-  for(i=0;i<420;i++){let d=sp();P.push([[1.4+d[0]*4.3,-3.3+d[1]*1.5,-3.5+d[2]*2.1],.34,3])}      // lobe temporal
-  for(i=0;i<520;i++){let d=sp();P.push([[-5.5+d[0]*2.9,-4.6+d[1]*2,d[2]*4.3],.3,4])}      // cervelet
-  P.forEach(e=>{let[x,y,z]=e[0],xc=.9-.32*y;if(!e[2])e[2]=x<-5.6?2:y<-1.3&&x<3.2&&z<-3?3:x>xc?0:1;e[3]=x-xc});      // lobes : 0 frontal, 1 pariétal, 2 occipital, 3 temporal, 4 cervelet ; e[3] : distance au sillon central
-  let R={m1:e=>e[2]<2&&e[3]>0&&e[3]<1.25&&e[0][1]>-1.6,s1:e=>e[2]==1&&e[3]>-1.25&&e[0][1]>-1.6,pm:e=>!e[2]&&e[3]>=1.25&&e[3]<2.7&&e[0][1]>-1,pfc:e=>!e[2]&&e[0][0]>4.4&&e[0][1]>-1.2,ofc:e=>!e[2]&&e[0][0]>3&&e[0][1]<=-1.2,
-    v1:e=>e[2]==2&&e[0][0]<-7.1&&e[0][2]>-3.4,ppc:e=>e[2]==1&&e[0][0]<-2.2&&e[0][1]>1.2,it:e=>e[2]==3&&e[0][1]<-3.3,cb:e=>e[2]==4};
-  P.forEach(e=>e[4]=Object.keys(R).filter(k=>R[k](e)));return P})(),
-BRC=[0xcf9d8a,0xc7ad84,0x9fb58a,0xb294c2,0xc49a76].map(h=>kd(kc(h),.5)),
+// que l'on suit sur la carte en vol libre (brainmap.js, échelle du centimètre) : bv vision, bm mouvement, bl mémoire, bb décision, bs stress, bh équilibre du corps.
+// Le cerveau vient de l'atlas ; les organes du corps ne sont ni à l'échelle ni à leur place exacte. Les trajets sont justes dans leur ordre et leurs relais, pas dans leur tracé.
+const bX=q=>{if(SX.fly&&!SX.pl)q=bW(q);return sxW([q[0]*1e3,q[1]*1e3,q[2]*1e3])},bS=(q,r,c)=>dS(dSx0,bX(q),r,c),bU=(a,b,r,c)=>dT(dSx1,bX(a),bX(b),r,c),bL=(q,t,c)=>sxL(bX(q),t,c),bK=h=>kc(h),bC=(x,y)=>[x*1e3,y*1e3],
+// ---------------- repères des parcours ----------------
 // structures profondes : [centre, rayon, couleur, nom]
 BRN={th:[[-.6,-.2,-1.1],1.25,0x8fa3c0,'thalamus'],hy:[[1.1,-1.7,-.4],.6,0xe8b04a,'hypothalamus'],pi:[[1.7,-2.9,0],.42,0xf29940,(LG?'pituitary':'hypophyse')],am:[[1.3,-2.6,-2.7],.55,0xe0607a,(LG?'amygdala':'amygdale')],st:[[1.6,.7,-2],1.25,0x7fb0e0,'striatum'],gp:[[.7,-.2,-2.3],.6,0x5a8cc8,'pallidum'],
  sn:[[-.5,-2.6,-.9],.36,0x8a7cf0,'substance noire et aire tegmentale ventrale'],lgn:[[-1.9,-1.1,-2.7],.42,0x6fbf8a,'corps genouillé latéral'],pt:[[-2.2,-1.5,-.4],.3,0x4fc4a0,'prétectum'],ew:[[-1.5,-2.2,-.2],.24,0x2bb8a8,'noyau d\'Edinger-Westphal'],
@@ -24,16 +14,20 @@ BRO={ht:[[2.6,-21,-1],2.1,0xd04a4a,(LG?'heart':'cœur')],lv:[[3.6,-27.5,-2.4],2.
  mu:[[8.6,-17.4,-3],1.5,0xc0504a,'muscle']},
 BRV=[[1.9,-3.4,0],[1.3,-9,-.6],[1.7,-17,-.9],[2.6,-21,-1],[1.5,-26,-1.6],[-.2,-29.4,-2.6],[-.2,-31.4,-2.6]],      // trajet du sang, de l'hypophyse au cœur puis aux surrénales et au rein
 BRE=[8.4,-2.3,-3.3],      // œil
-brD=(hl={},deep=[],body)=>{let i,F=SX.fly;for(let e of BRM){let k=e[4].find(k=>hl[k]);k?bS(e[0],e[1]*1.3,kd(bK(hl[k]),1.25)):F||bS(e[0],e[1],BRC[e[2]])}
-  if(F){for(let k of deep){if(k=='hp'){BRH.forEach(q=>bS(q,.46,kd(bK(0x4fc47a),1.5)));continue}let n=BRN[k];bS(n[0],n[1]*1.07,kd(bK(n[2]),1.5));sxL(ma(bX(n[0]),vu,n[1]+z*.5),n[3])}if(body)for(let k of body)if(k!='ey'){let o=BRO[k];sxL(ma(bX(o[0]),vu,-o[1]-z*.5),o[3],'r')}return}      // carte en vol libre : le modèle fixe est déjà là, on ne dessine que ce qui s'allume
-  [[[-.6,-1.6,0],[-.9,-3,0],1],[[-.9,-3,0],[-1.2,-4.7,0],1.3],[[-1.2,-4.7,0],[-2,-6.9,0],.8],[[-2,-6.9,0],[-2.3,body?-34:-9.5,0],.45]].forEach(([a,b,r])=>bU(a,b,r,[.62,.56,.52,1]));      // tronc cérébral et moelle
-  for(i=0;i<8;i++){let a=.35+i*.3,b=a+.3;bU([-.3+4*cos(a),-1+3.4*sin(a),0],[-.3+4*cos(b),-1+3.4*sin(b),0],.32,[.8,.8,.78,1])}      // corps calleux
-  for(let k in BRN){let n=BRN[k],on=deep.includes(k);if(k=='th'||k=='hy'||on)bS(n[0],n[1],kd(bK(n[2]),on?1.3:.55));on&&sxL(ma(bX(n[0]),vu,n[1]+z*.045),n[3])}
-  if(deep.includes('hp')){BRH.forEach(q=>bS(q,.42,kd(bK(0x4fc47a),1.3)));sxL(ma(bX(BRH[2]),vu,-.5-z*.05),(LG?'hippocampus':'hippocampe'))}
-  if(body)for(let k of body){if(k=='ey'){bS(BRE,1.15,[.9,.9,.94,1]);bS(ad(BRE,[1,0,0]),.52,[.3,.5,.7,1]);continue}let o=BRO[k];bS(o[0],o[1],bK(o[2]));k=='mu'&&(bS(ad(o[0],[1.6,-1.4,0]),1.2,bK(o[2])),bS(ad(o[0],[-1.4,1.3,0]),1.1,bK(o[2])));
-    sxL(ma(bX(o[0]),vu,-o[1]-z*.05),o[3],'r')}},
+// Les trajets ont été tracés sur une ancienne maquette ; bW les porte sur l'anatomie de l'atlas : chaque repère [ancien, réel] tombe exactement à sa place, et les points voisins suivent
+BWL=[[BRN.th[0],[-.5,-.15,-1]],[BRN.hy[0],[1.45,-1.25,-.35]],[BRN.pi[0],[1.9,-3,0]],[BRN.am[0],[1.5,-2.1,-2.1]],[BRN.st[0],[1.9,.2,-1.9]],[BRN.gp[0],[.95,-.6,-1.7]],[BRN.sn[0],[.16,-1.96,-.8]],[BRN.lgn[0],[-.64,-1.52,-2.14]],[BRN.pt[0],[-1.03,-1.37,-.6]],
+ [BRN.ew[0],[-.75,-1.95,-.12]],[BRN.scn[0],[2.35,-1.72,-.14]],[BRN.pn[0],[-1.52,-1.07,-.05]],[BRN.pb[0],[-.35,-6.2,-.75]],[BRN.os[0],[2.1,-1.15,0]],[BRN.lc[0],[-1.45,-3.95,-.45]],[BRH[0],[.9,-2.7,-2.2]],[BRH[1],[.2,-2.5,-2.5]],[BRH[2],[-.6,-2.2,-2.6]],[BRH[3],[-1.3,-1.8,-2.5]],[BRH[4],[-2,-1.2,-1.9]],
+ [BRE,[9,-3.1,-3.2]],[[7.3,-2.3,-3.3],[7.9,-3,-3.05]],[[4,-2.1,-1.6],[4.6,-2.45,-1.2]],[[2,-1.9,-.2],[2.6,-2.05,-.1]],[[2.2,2.6,-5.2],[-.5,3.9,-4.2]],[[3.4,3.6,-4.6],[1.8,4.3,-3.8]],[[6.4,2.4,-4],[6,2.4,-3.6]],[[7.4,4.6,-4],[6.6,4.4,-3.4]],[[-7.4,-.4,-1.4],[-7,-2,-1.1]],[[-4.5,-.6,-2.6],[-3.6,-1.3,-3.2]],[[-8.6,1.2,-1.4],[-9.4,-.6,-1.2]],
+ [[-5.5,2.6,-3.4],[-6.6,1.2,-2.8]],[[-3.4,4.6,-3.2],[-5.4,3.8,-2.8]],[[-4.6,-3,-4.6],[-4.4,-3.6,-3.9]],[[-.5,-4.2,-5],[-.9,-3.4,-5]],[[1.6,-3.6,-3.6],[1.4,-3.1,-2.7]],[[-5,-4.6,-2.4],[-2.9,-4.9,-2.6]],[[-7.6,-7.4,-2],[-5.4,-8.6,-2]],[[-2.6,-6,-.6],[-1.5,-5.6,-1]],[[.2,-.4,-2.2],[.6,0,-2.1]],[[-.8,-3,-.4],[.2,-2.2,-1.1]],[[-1.2,-4.7,0],[.3,-4.2,-.5]],[[-1.6,-6.2,-.2],[-.1,-6.4,-.4]],[[-2,-7.4,.3],[-.8,-7.9,.2]],[[1.9,-3.4,0],[1.9,-3.4,0]]]
+ .concat([[-2.3,-13,.3],[-2.3,-9.4,.3],[1.3,-9,-.6],[1.7,-17,-.9],[4.4,-2.9,0],[13,-1.6,-3.3],[6,-15.6,-2.4],[0,-12,0],[0,-20,0],[0,-30,0]].map(q=>[q,q]),Object.values(BRO).map(o=>[o[0],o[0]])),
+bW=q=>{let w=0,x=0,y=0,z=0;for(let[a,b]of BWL){let d=(a[0]-q[0])**2+(a[1]-q[1])**2+(a[2]-q[2])**2;if(d<1e-8)return b.slice();d=1/(d*d);w+=d;x+=d*(b[0]-a[0]);y+=d*(b[1]-a[1]);z+=d*(b[2]-a[2])}return[q[0]+x/w,q[1]+y/w,q[2]+z/w]},
+// ce qu'une étape allume : aires du cortex (couleur), structures profondes, organes nommés. La carte (bnUp) lit SX.hl et rend le reste transparent
+BWK={th:'tan tld tmd tre tlp pul tva tvl vpl vpm tcm',hy:'hpo hso htu hma',am:'aml abl amc amm ama',st:'cah cab put acb',gp:'gpe gpi',sn:'sn vta',hp:'hph hpb hpt',cb:'cb cbp cbv'},
+brD=(hl={},deep=[],body)=>{let H=SX.hl||(SX.hl={}),on=(k,c)=>(BWK[k]||k).split(' ').forEach(j=>H[j]=c);for(let k in hl)on(k,kd(bK(hl[k]),1));
+  for(let k of deep){on(k,k=='hp'?[.31,.77,.48,1]:kd(bK(BRN[k][2]),1.1));k=='hp'?sxL(ma(bX(BRH[2]),vu,-.5-z*.05),(LG?'hippocampus':'hippocampe')):sxL(ma(bX(BRN[k][0]),vu,min(BRN[k][1],.8)+z*.5),BRN[k][3])}
+  if(body)for(let k of body)if(k!='ey'&&(SX.bo=1)){let o=BRO[k];sxL(ma(bX(o[0]),vu,-o[1]-z*.5),o[3],'r')}},
 // trajet : ligne brisée P, impulsions lumineuses qui la parcourent (t : phase ; n : nombre ; nul : pas d'impulsion)
-brP=(P,t,c,r=.22,n=3)=>{let L=[0],i;if(t!=null&&SX.fly&&SX.rd&&!SX.rd.P)SX.rd.P=P.map(q=>q.slice());      // premier trajet parcouru de l'étape : c'est celui que suit le vaisseau
+brP=(P,t,c,r=.22,n=3)=>{let L=[0],i;if(t!=null&&SX.fly&&SX.rd&&!SX.rd.P)SX.rd.P=P.map(q=>bW(q));      // premier trajet parcouru de l'étape : c'est celui que suit le vaisseau
   for(i=1;i<P.length;i++)L[i]=L[i-1]+ds(P[i],P[i-1]),bU(P[i-1],P[i],r*.3,kd(c,.5));if(t==null)return;
   for(let k=0;k<n;k++){let s=(((t+k/n)%1)+1)%1*L[L.length-1];i=1;while(i<P.length-1&&L[i]<s)i++;bS(lp(P[i-1],P[i],(s-L[i-1])/(L[i]-L[i-1]||1)),r,[c[0]*2.6,c[1]*2.6,c[2]*2.6,1])}},
 bY=[1,.85,.25,1],bR=[1,.35,.3,1],bG=[.35,.9,.5,1],bB=[.4,.7,1,1],bV=[.75,.5,1,1],
@@ -51,7 +45,7 @@ BVS=[{k:'v0',T:8,z:1.6,c:bC(6,-2),d:(a,S)=>{brD({},[],['ey']);brP([[13,-1.6,-3.3
  {k:'v2',T:9,z:2.6,c:bC(-3,-.6),d:a=>{brD({v1:0xff5a4a},['lgn'],['ey']);brP(BVO.concat([brN('lgn')]),SX.t*.4,bG);brP(BVR,SX.t*.5,bG);bL([-8.6,1.2,-1.4],'cortex visuel primaire (V1)','e');bL([-4.6,.2,-2.6],'radiations optiques','r')}},
  {k:'v3',T:10,z:2.8,c:bC(-2.5,0),d:a=>{brD({v1:0xff5a4a,it:0xb48ad6,ppc:0xf2a03c},[],[]);brP([[-7.4,-.4,-1.4],[-5.5,2.6,-3.4],[-3.4,4.6,-3.2]],SX.t*.5,[.95,.63,.24,1]);brP([[-7.4,-.4,-1.4],[-4.6,-3,-4.6],[-.5,-4.2,-5]],SX.t*.5,bV);
    bL([-3.2,6.4,-3.2],'voie dorsale : où, comment','e');bL([-1,-5.6,-5],'voie ventrale : quoi','e')}},
- {k:'v4',T:10,z:1.9,c:bC(3.5,-2),d:a=>{let c=ss(sxA(a,.3,.4));brD({},['pt','ew'],[]);bS(BRE,1.15,[.9,.9,.94,1]);bS(ad(BRE,[1,0,0]),.52,[.3,.5,.7,1]);bS(ad(BRE,[1.34,0,0]),.3-.14*c,[.02,.02,.03,1]);
+ {k:'v4',T:10,z:1.9,c:bC(3.5,-2),d:a=>{let c=ss(sxA(a,.3,.4));brD({},['pt','ew'],[]);bS(ad(BRE,[1.13,0,0]),.34-.14*c,[.02,.02,.03,1]);bS(ad(BRE,[.76,0,0]),.63,[.3,.5,.7,1]);
    brP(BVO.concat([brN('pt')]),SX.t*.4,bG);brP([brN('pt'),brN('ew')],SX.t*.6,bB,.16,2);brP([brN('ew'),[3.5,-2.6,-2.2],[6.4,-2.5,-3.2],[9.2,-2.3,-3.3]],SX.t*.45,bB,.16);bL([6.2,-3.6,-3.2],'ganglion ciliaire','r');bL([10.6,-1,-3.3],c>.5?'pupille resserrée':(LG?'pupil':'pupille'),'e')}},
  {k:'v5',T:10,z:1.9,c:bC(1,-1.2),d:a=>{brD({},['scn','pn'],['ey']);brP(BVO.concat([brN('scn')]),SX.t*.4,[.3,.78,.95,1]);brP([brN('scn'),[.2,-2.6,-.4],[-1.6,-1.2,-.2],brN('pn')],SX.t*.3,bV,.16);bL([4.6,-3.4,-1.8],'cellules à mélanopsine','r');bL([-3,1.4,0],'moins de mélatonine','e')}}],
 BMT=[['L\'intention','cortex frontal','Un geste volontaire se prépare avant de se voir. Le cortex préfrontal fixe le but ; les aires prémotrices assemblent le plan. Les noyaux gris de la base font le tri : leur voie directe facilite le mouvement choisi, leur voie indirecte retient les autres.'],
@@ -154,18 +148,18 @@ BCS=[{k:'c0',T:9,z:66,c:bC(0,20),d:a=>{bDr(bPy(),bK(0x6f9be8));bDr(bAx(),bK(0xe8
    for(let i=-5;i<=5;i++){bS([i*20,-60,0],9,bK(0x8fb6c8));for(let k=-1;k<2;k++){let w=.6*sin(SX.t*5+i*.6+k);bU([i*20+k*5,-51,0],[i*20+k*5+6*w,-39,0],.5,[.9,.95,1,1])}}
    bL([-110,60,0],'endothélium, jonctions serrées');bL([56,62,0],'péricyte','r');bL([112,18,0],'pied d\'astrocyte','r');bL([-100,-84,0],'cellules épendymaires et leurs cils');bL([60,-30,0],'liquide cérébrospinal','r')}}],
 BQ=[['bc','Les cellules du cerveau',BCS,BCT,66,[0,20],'Huit étapes à l\'échelle du micromètre : les grands types de neurones, puis les cellules qui les entourent, les nourrissent et les défendent. Formes dessinées d\'après leur allure réelle, par un tirage au hasard : aucun neurone n\'a exactement cette forme.','Le cerveau n\'est pas fait que de neurones, et les neurones ne se ressemblent pas : chaque forme est l\'outil d\'une fonction. Chez l\'adulte, l\'ajout de nouveaux neurones dans l\'hippocampe, net chez le rongeur, reste débattu chez l\'humain.',200],
- ['bv','Voir',BVS,BVT,2.8,[-1,-.6],'De la lumière au cortex, puis du cortex au corps : six étapes sur une maquette du cerveau. L\'hémisphère droit est vu par sa face interne ; les trajets sont justes par leurs relais, schématiques par leur tracé.','La vision n\'est pas une image projetée dans le cerveau : c\'est une analyse en étapes, de la rétine au cortex, et plusieurs sorties vers le corps, qui règlent la pupille, le regard, le geste et l\'horloge.',30],
+ ['bv','Voir',BVS,BVT,2.8,[-1,-.6],'De la lumière au cortex, puis du cortex au corps : six étapes sur la carte du cerveau. L\'hémisphère gauche est vu par sa face interne ; les trajets sont justes par leurs relais, schématiques par leur tracé.','La vision n\'est pas une image projetée dans le cerveau : c\'est une analyse en étapes, de la rétine au cortex, et plusieurs sorties vers le corps, qui règlent la pupille, le regard, le geste et l\'horloge.',30],
  ['bm','Bouger',BMS,BMT,7,[1,-9],'De l\'intention à la contraction d\'un muscle, puis à sa correction : six étapes, du cortex frontal à la main.','Un geste simple mobilise le cortex, les noyaux gris de la base, le tronc cérébral, la moelle, le nerf, le muscle et le cervelet. La synapse entre neurones se visite dans ce jeu : bouton « ⚡ Suivre un influx nerveux », dans le neurone.',30],
  ['bl','Apprendre et se souvenir',BLS,BLT,2.6,[-1,-1.4],'De l\'hippocampe au cortex, et du corps à l\'hippocampe : cinq étapes.','Apprendre, c\'est changer la force de synapses, puis la structure de circuits. Le corps y prend part : sommeil, hormones du stress, émotions.',30],
  ['bb','Décider et se contrôler',BBS,BBT,2.8,[1,.4],'Cortex préfrontal, dopamine et noyaux gris de la base : cinq étapes sur ce qui fait choisir une action et retenir les autres.','Décider n\'est pas l\'affaire d\'une seule région : le cortex frontal propose et retient, la dopamine apprend ce qui vaut la peine, les noyaux gris de la base tranchent. La sortie, c\'est un mouvement — ou son absence.',30],
  ['bs','Stress : du cerveau au corps',BSS,BST,8,[1,-15],'Une alarme dans l\'amygdale, deux voies vers le corps, et un frein : six étapes, jusqu\'au cœur et au foie.','Très vite par les nerfs, plus lentement par les hormones, le cerveau met le corps entier en état de faire face ; puis le cortisol referme la boucle. Les récepteurs du glucagon et de l\'insuline de l\'hépatocyte se voient dans « ⇲ Voies d\'entrée », devant l\'hépatocyte.',30],
  ['bh','Tenir le corps en équilibre',BHS,BHT,7,[0,-14],'Soif, eau, respiration : quatre étapes sur des réglages qui ne passent pas par la conscience.','L\'hypothalamus et le tronc cérébral tiennent le corps dans d\'étroites limites, par des nerfs et par des hormones, sans que l\'on ait à y penser.',30]];
-BQ.forEach(([k,ti,S,T,sz,sc,inn,su,zx])=>{S.forEach(s=>{s.leg=s.leg||[];s.z*=k=='bc'?1.5:s.z<5?2.1:1.3});sz*=k=='bc'?1.5:sz<5?2.1:1.3;zx*=2.1;SXQ[k]={S,T,ti,solo:1,zx,bg:[.035,.04,.07],sc:bC(sc[0],sc[1]),sz,in:inn,su,o:()=>p.slice(),pit:k=='bc'?0:.06,xb:rxBtn('🧠 Autres parcours','Wb'),
-  sd:()=>k=='bc'?(bDr(bPy(),bK(0x6f9be8)),bDr(bAx(),bK(0xe8b04a),[0,0,0],1,.6),bS([0,0,0],9,bK(0x5a86d8))):brD({m1:0xff5a4a,v1:0xff5a4a,pfc:0x9a7cf0,cb:0x4fc4a0},['hp','am','st'],k=='bv'||k=='bb'||k=='bl'?[]:['ht','lv','kd','ad','mu','lu'])}});
+BQ.forEach(([k,ti,S,T,sz,sc,inn,su,zx])=>{S.forEach(s=>{s.leg=s.leg||[];s.z*=k=='bc'?1.5:s.z<5?2.1:1.3});if(k!='bc')return;SXQ[k]={S,T,ti,solo:1,zx:zx*2.1,bg:[.035,.04,.07],sc:bC(sc[0],sc[1]),sz:sz*1.5,in:inn,su,o:()=>p.slice(),pit:0,xb:rxBtn('🧠 Autres parcours','Wb'),
+  sd:()=>{bDr(bPy(),bK(0x6f9be8));bDr(bAx(),bK(0xe8b04a),[0,0,0],1,.6);bS([0,0,0],9,bK(0x5a86d8))}}});      // les six circuits se suivent sur la carte (brainmap.js)
 // menu du cerveau
 function bnMenu(){if(!go||PM||RX||NX||AP)return;SX&&sxEnd();$('pm').style.display='block';$('pm').classList.remove('mn');$('pmc').style.display='none';$('pmt').textContent='Explorer le cerveau';
-  $('pmx').textContent='La carte du cerveau se parcourt en vaisseau : chaque région, chaque noyau, chaque organe a sa fiche. Six parcours y suivent un signal jusqu\'à ses effets dans le corps ; le vaisseau accompagne le signal, et vous pouvez reprendre les commandes à tout moment. Une vue à part présente les cellules du cerveau, à l\'échelle du micromètre.';
-  $('pmo').innerHTML=rxBtn('Carte du cerveau : vol libre','B0')+BQ.slice(1).map((q,i)=>rxBtn(q[1]+' ('+q[2].length+')','B'+(i+1))).join('')+rxBtn(BQ[0][1]+' ('+BQ[0][2].length+')','Sibc')+rxBtn('Fermer','Sx')}
+  $('pmx').textContent='Un cerveau humain à taille réelle, d\'après l\'atlas Allen, que l\'on parcourt en vaisseau : chaque gyrus, chaque noyau, chaque ventricule a sa fiche, et un quiz pour les apprendre. « Naissance du cortex » raconte sa construction chez le fœtus. Six parcours suivent un signal jusqu\'à ses effets dans le corps.';
+  $('pmo').innerHTML=rxBtn('Carte du cerveau : vol libre','B0')+rxBtn('Naissance du cortex','Sibd')+BQ.slice(1).map((q,i)=>rxBtn(q[1]+' ('+q[2].length+')','B'+(i+1))).join('')+rxBtn(BQ[0][1]+' ('+BQ[0][2].length+')','Sibc')+rxBtn('Fermer','Sx')}
 $('bnb').onclick=bnMenu;
 {const h0=$('pmo').onclick;$('pmo').onclick=e=>{let b=e.target.closest('button');if(!b||b.dataset.r!='Wb')return h0(e);bnMenu()}}
 {const b0=btT;btT=()=>{b0();if(RX||NX||SX)return;$('bnb').style.display=BRAIN&&go&&CT==2&&!AP&&!PM&&ct<0&&!ORG?'block':'none'}}

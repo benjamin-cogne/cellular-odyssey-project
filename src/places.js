@@ -14,9 +14,9 @@ bpMg=g=>{let o=[];for(let i=0;i<6;i++)bGr(g,[0,0,0],nm([cos(i*1.05),sin(i*1.05),
 // options X : zm taille minimale du vaisseau, ci séquences guidées [clé, titre, étapes, textes, bilan], lk fiches qui ouvrent un autre lieu {clé de fiche : lieu}, sh cartes partagées omises
 bpMk=(id,n,from,st,z0,R,I,lab,build,dyn,X)=>{let P=Object.assign({id,n,from,st,z0,R,I:Object.assign({},X&&X.own?{}:BPS,I),lab,build,dyn,C:[],O:[9000+BPK.length*5000,9000,0],L0:Ly(M2,1e9,0,{sx:1,ex:1}),L1:Ly(MD,1e9,0,{sx:1,ex:1}),
   L2:Ly(M3,1e9,0,{al:1,sx:1,ex:1}),L3:Ly(MW,1e9,0,{al:1,sx:1,ex:1}),ix:BPK.length,ci:[],lk:{}},X);BPL[id]=P;BPK.push(P)},
-bpOf=k=>BPK.find(P=>P.from.includes(k));
+bpOf=k=>BPK.find(P=>P.from.includes(k))||BPK.find(P=>P.from.includes((bnG(k)||{}).g));
 const cA=0x8fbf6a,cPV=0x2fd07a,cGd=0xe8b04a,cRd=[.55,.16,.16,1];
-bpMk('cx','Colonne du cortex','l0,l1,l2,l3,m1,s1,pm,pfc,ofc,v1,ppc,it'.split(','),[60,520,560],9,1500,
+bpMk('cx','Colonne du cortex','fr,pa,te,oc,li,m1,s1,pm,pfc,ofc,v1,ppc,it,brc,wer'.split(','),[60,520,560],9,1500,
  {cx:['Colonne du cortex','Une tranche du cortex cérébral, de la surface (en haut) à la substance blanche (en bas) : de 1 à 4,5 mm d\'épaisseur selon la région, six couches. La couche 4 reçoit le thalamus ; les couches 2 et 3 parlent aux autres aires du cortex ; la couche 5 commande les centres situés plus bas ; la couche 6 répond au thalamus. Le nombre de cellules est très réduit pour rester lisible.'],
   py3:['Neurone pyramidal des couches 2 et 3','Son axone rejoint surtout d\'autres aires du cortex ; sa dendrite apicale monte jusqu\'à la couche 1. Un neurone pyramidal humain de ces couches reçoit de l\'ordre de 30 000 synapses excitatrices.'],
   py5:['Neurone pyramidal de la couche 5','Les grands neurones de sortie du cortex : leur axone part vers le tronc cérébral et la moelle. Dans le cortex moteur, les plus grands sont les cellules de Betz. C\'est un neurone pyramidal que l\'on visite dans ce jeu.'],
@@ -52,7 +52,7 @@ bpMk('cbm','Cortex du cervelet',['cb'],[0,120,520],9,700,
   for(i=0;i<70;i++){let x=(g()-.5)*520,y=-60-g()*260,z=(g()-.5)*240,h=40+g()*250;A.s([x,y,z],3.4,kc(0x4fc4a0),'gr',1);A.t([x,y,z],[x,h,z],.45,kc(0x4fc4a0));A.t([x,h,-300],[x,h,300],.45,kc(0x7fdcc0),i%3?0:'pf');i<3&&P.ax.push([[x,y,z],[x,h,z],[x,h,300]])}
   for(i=0;i<4;i++){o=[(g()-.5)*400,60+g()*200,(g()-.5)*160];A.s(o,5,kc(cPV),'mli',1);A.tr(bGr(g,[0,0,0],nm([g()-.5,-.3,g()-.5]),22,.7,3,1.5,[]),o,kc(cPV),'mli')}},
  (P,t)=>{P.ax.forEach((a,i)=>brP(a,t*.5+i*.27,i?[.5,1,.85,1]:[1,.6,.2,1],3,2))});
-bpMk('stm','Striatum',['st'],[0,40,520],8,620,
+bpMk('stm','Striatum',['cah','cab','put','acb'],[0,40,520],8,620,
  {stm:['Striatum','Un tissu sans couches : des neurones épineux moyens, entre lesquels passent les axones du cortex et se ramifient ceux des neurones à dopamine.'],
   d1:['Neurone épineux moyen à récepteur D1','Voie directe : il facilite l\'action choisie. Environ 95 % des neurones du striatum sont des neurones épineux moyens (mesuré chez la souris).'],
   d2:['Neurone épineux moyen à récepteur D2','Voie indirecte : il retient les actions concurrentes.'],
@@ -63,7 +63,7 @@ bpMk('stm','Striatum',['st'],[0,40,520],8,620,
   for(i=0;i<6;i++){let y=(g()-.5)*300,z=(g()-.5)*240,a=[[-340,y,z],[340,y+(g()-.5)*80,z]];A.t(a[0],a[1],.6,kc(0xf2a03c),'cxa');i<3&&P.ax.push(a)}
   {let o=[150,-120,120];A.tr(bpAs(g),o,kc(cA),'ast',.4,3);A.s(o,6.5,kd(kc(cA),.8),'ast',1)}},
  (P,t)=>{P.ax.forEach((a,i)=>brP(a,t*.5+i*.3,[1,.63,.24,1],3,2))});
-bpMk('hpm','Hippocampe : aire CA1',['hp'],[0,120,470],8,620,
+bpMk('hpm','Hippocampe : aire CA1',['hph','hpb','hpt'],[0,120,470],8,620,
  {hpm:['Hippocampe : aire CA1','Les corps des neurones pyramidaux sont rangés en une seule couche. Au-dessus, leurs dendrites apicales reçoivent les collatérales de Schaffer ; en dessous s\'étalent leurs dendrites basales.'],
   ca1:['Neurone pyramidal de CA1','Dernière étape du circuit à trois synapses de l\'hippocampe ; son axone retourne vers le cortex. Chez le rat, certains de ces neurones ne s\'activent qu\'en un lieu précis : ce sont des cellules de lieu.'],
   sch:['Collatérales de Schaffer','Les axones des neurones pyramidaux de CA3 : ils font synapse sur les épines des dendrites apicales de CA1. La potentialisation à long terme s\'étudie sur ces synapses.'],
@@ -121,10 +121,10 @@ function bpIn(M,P,bk){if(!P.ok){P.ax=[];for(let L of[P.L0,P.L1,P.L2,P.L3])L.k=ne
     let g=wyG(P.ix*17+5),O=P.O,C=P.C;P.build({s:(q,r,c,k,sl)=>{S(P.L0,ad(O,q),r,c);k&&C.push({a:q,b:q,r,i:k,s:sl})},t:(a,b,r,c,k)=>{Cy(P.L1,ad(O,a),ad(O,b),r,c);k&&C.push({a,b,r,i:k})},
       tr:(T,o,c,k,mn=.5,ev=2)=>T.forEach(([a,b,r],j)=>{a=ad(o,a);b=ad(o,b);Cy(P.L1,ad(O,a),ad(O,b),max(r,mn),c);k&&j%ev==0&&C.push({a,b,r:max(r,mn),i:k})}),
       g:(q,r,c,k,sl)=>{S(P.L2,ad(O,q),r,c);k&&C.push({a:q,b:q,r,i:k,s:sl})},gt:(a,b,r,c,k)=>{Cy(P.L3,ad(O,a),ad(O,b),r,c);k&&C.push({a,b,r,i:k})}},g,P);fin();P.ch=P.L0.ch.concat(P.L1.ch,P.L2.ch,P.L3.ch);P.ok=1}
-  M.sk=M.sk||[];bk||M.sk.push({pl:M.pl,p,f,u,z});M.pl&&M.pl.ch.forEach(h=>h.A=0);M.pl=P;M.rd=0;M.ls=0;M.go=0;M.pk=0;M.nk=P.id;M.O=P.O.slice();bnCh.forEach(h=>h.A=0);P.ch.forEach(h=>h.A=1);
+  M.sk=M.sk||[];bk||M.sk.push({pl:M.pl,p,f,u,z});M.pl&&M.pl.ch.forEach(h=>h.A=0);M.pl=P;M.rd=0;M.ls=0;M.go=0;M.pk=0;M.nk=P.id;M.O=P.O.slice();bnShow(0);M.sl=0;M.qz=0;P.ch.forEach(h=>h.A=1);
   if(bk)p=bk.p,f=bk.f,u=bk.u,z=bk.z;else p=ad(P.O,P.st),f=nm(sb([0,P.st[1]*.6,0],P.st)),u=nm(cr(cr(f,[0,1,0]),f)),z=P.z0;cf=f;cu=u;vel=0;bpPn(M)}
 function bpOut(M){let P=M.pl,b=M.sk.pop();P.ch.forEach(h=>h.A=0);M.rd=0;M.ls=0;if(b&&b.pl)return bpIn(M,b.pl,b);M.pl=0;if(M.hm&&!M.sk.length)return sxEnd();
-  bnCh.forEach(h=>h.A=1);M.O=BNO.slice();p=b.p;f=b.f;u=b.u;z=b.z;cf=f;cu=u;vel=0;M.nk='';bnPn(M)}
+  bnShow(1);M.O=BNO.slice();p=b.p;f=b.f;u=b.u;z=b.z;cf=f;cu=u;vel=0;M.nk='';bnPn(M)}
 function bpPn(M){let P=M.pl,b=rxBtn,K=bpKs(P),R=M.rd,T=M.sk[M.sk.length-1];$('pm').scrollTop=0;
   if(M.ls==2){$('pmt').textContent=P.n;$('pmx').textContent='Touchez un nom : le vaisseau s\'y rend.';$('pmo').innerHTML=K.map((k,i)=>b(P.I[k][0],'Sh'+(100+i))).join('')+b('Retour','Sh14');return}
   if(M.ls==3){$('pmt').textContent=P.n+' : en action';$('pmx').textContent='Des séquences guidées : le vaisseau se place devant la scène, suit ce qui se déplace, puis revient ; « Suivant » passe à l\'étape d\'après. Dès que vous touchez aux commandes, vous reprenez la main.';
@@ -160,11 +160,11 @@ function bpGo(id){if(!go||PM||RX||NX||AP)return;SX&&sxEnd();SXQ.bz.p0=BPL[id];sx
 {const Q=SXQ.bz,fs0=Q.fs,fd0=Q.fd,cl0=Q.cl,en0=Q.en,pn0=bnPn,pi0=Q.pn;
  Q.pn=M=>{let P=Q.p0;if(P&&!M.fly){Q.p0=0;pi0(M);M.hm=1;M.sk=[];return bpIn(M,P)}pi0(M)};
  Q.fs=(d,M)=>M.pl?bpS(d,M):fs0(d,M);Q.fd=M=>{dSx0.r=dSx1.r=1e6;M.pl?bpD(M):fd0(M)};Q.en=M=>{en0(M);dSx0.r=dSx1.r=1;M.pl&&M.pl.ch.forEach(h=>h.A=0)};      // en vol, le lot animé couvre tout le lieu : sans cela il disparaît dès que son centre sort de l'écran
- Q.cl=(M,k)=>{let P=M.pl,R=M.rd;if(k>=200)return bpIn(M,BPK[k-200]);if(!P)return cl0(M,k);
+ Q.cl=(M,k)=>{let P=M.pl,R=M.rd;if(k>=200&&k<300)return bpIn(M,BPK[k-200]);if(!P)return cl0(M,k);
    if(k==16)return bpOut(M);if(k==13||k==30){M.ls=k==13?2:3;M.rd=0;return bpPn(M)}if(k==14){M.ls=0;return bpPn(M)}if(k>=100){M.ls=0;M.go=bpVw(P,bpKs(P)[k-100]);return bpPn(M)}
    if(k==18)return bpIn(M,BPL[P.lk[M.nk]]);if(k>=31)return bpRd(M,P.ci[k-31]);if(k==10)return bpRd(M,0);
    if(k==17){sxEnd();if(reg)return say('Vous voici de retour dans le neurone pyramidal de ce jeu.',8);vel=0;p=ma(e0,v0,.6);f=ml(v0,-1);u=pp(f);cf=f;cu=u;z=.06;return say('Voici le neurone pyramidal de ce jeu, vu depuis son bouton synaptique : « ⇲ Voies d\'entrée » propose plusieurs façons d\'y entrer.',10)}
    if(!R)return;if(k==15){R.fr=0;R.ph=0;R.pt=0;return bpPn(M)}if(k==11||k==12){R.i=cl(R.i+(k==11?1:-1),0,R.q[2].length);R.ph=0;R.pt=0;R.at=0;R.P=0;R.fr=0;bpPn(M)}};
- bnPn=M=>{if(M.pl)return bpPn(M);pn0(M);if(M.rd||M.ls==1)return;      // sur la carte : bouton d'entrée dans le quartier de la région survolée, et liste des lieux
+ bnPn=M=>{if(M.pl)return bpPn(M);pn0(M);if(M.rd||M.qz||M.ls&&M.ls!=2)return;      // sur la carte : bouton d'entrée dans le quartier de la région survolée, et liste des lieux
    if(M.ls==2)return $('pmo').insertAdjacentHTML('afterbegin',BPK.map(P=>rxBtn('⤓ '+P.n,'Sh'+(200+P.ix))).join(''));
    let P=bpOf(M.nk);P&&$('pmo').insertAdjacentHTML('afterbegin',rxBtn('⤓ Entrer : '+P.n,'Sh'+(200+P.ix)))}}

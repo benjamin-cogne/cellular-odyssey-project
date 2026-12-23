@@ -41,7 +41,7 @@ function cyl(n){let o=[];for(let i=0;i<n;i++){let a=i/n*TAU,b=(i+1)/n*TAU,x=cos(
 const buf=a=>{let b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,new Float32Array(a),35044);return b},
 // Maillages indexés : chaque sommet n'est calculé qu'une fois par la carte graphique. I : indices fournis ; sinon les sommets identiques sont réunis ici.
 // n : nombre d'indices (3 par triangle) ; br : rayon englobant du maillage. t : 0 sphère (normale = position), 1 cylindre, 2 maillage à normales propres (n). s : forme tracée par rayon qui le remplace en rendu soigné (1 sphère, 2 tube) ; voir gfx.js
-mesh=(a,t,s=0,n,c,I)=>{a=a.flat(2);n=n&&n.flat(2);let br=1;if(t>1){br=0;for(let i=0;i<a.length;i+=3)br=max(br,hypot(a[i],a[i+1],a[i+2]))}
+mesh=(a,t,s=0,n,c,I)=>{a=a.flat?a.flat(2):a;n=n&&(n.flat?n.flat(2):n);let br=1;if(t>1){br=0;for(let i=0;i<a.length;i+=3)br=max(br,hypot(a[i],a[i+1],a[i+2]))}
   if(!I){let M=new Map,A=[],B=[],C=[],e=max(1e-9,br)/4e4,q=x=>Math.round(x/e);I=[];for(let i=0,j=0;j<a.length;i++,j+=3){let k=q(a[j])+','+q(a[j+1])+','+q(a[j+2])+(n?','+(n[j]*99|0)+','+(n[j+1]*99|0)+','+(n[j+2]*99|0):'')+(c?','+c.slice(i*4,i*4+4):''),v=M.get(k);
       if(v==null){M.set(k,v=A.length/3);A.push(a[j],a[j+1],a[j+2]);n&&B.push(n[j],n[j+1],n[j+2]);c&&C.push(...c.slice(i*4,i*4+4))}I.push(v)}a=A;n=n&&B;c=c&&C}
   let ib=gl.createBuffer(),w=a.length/3>65535;gl.bindVertexArray(null);gl.bindBuffer(34963,ib);gl.bufferData(34963,w?new Uint32Array(I):new Uint16Array(I),35044);
